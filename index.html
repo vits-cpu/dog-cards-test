@@ -3,49 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>February Birth Dog: Chihuahua | The Giant Heart</title>
-  <meta name="description" content="Discover your birth month dog personality card. February is the Chihuahua: The Giant Heart. Free to discover and share, or personalise as a keepsake gift for A$4.95." />
+  <title>Birth Month Dog Cards | Discover Your Dog</title>
+  <meta name="description" content="Discover which dog breed matches your birth month. Free celestial personality cards to discover and share, or personalise as a keepsake gift for A$4.95." />
 
-  <!-- =========================================================
-       AGENTIC COMMERCE LAYER (JSON-LD Structured Product Data)
-       Readable by search engines and future AI shopping agents.
-       ========================================================= -->
-  <script type="application/ld+json">
+  <!-- Agentic Commerce structured data (updated dynamically per selected month) -->
+  <script type="application/ld+json" id="productSchema">
   {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "February Birth Dog Personalised Card: Chihuahua (The Giant Heart)",
-    "description": "A feel-good celestial birth-month dog personality card for people born in February. Free to view and share; upgrade to add a recipient name, occasion heading, and personal message.",
-    "category": "Digital Greeting Cards > Dog Lovers > Birth Month",
-    "audience": {
-      "@type": "PeopleAudience",
-      "suggestedGender": "unisex",
-      "audienceType": "Dog lovers born in February"
-    },
-    "additionalProperty": [
-      { "@type": "PropertyValue", "name": "Collection", "value": "Dogs" },
-      { "@type": "PropertyValue", "name": "BirthMonth", "value": "February" },
-      { "@type": "PropertyValue", "name": "Breed", "value": "Chihuahua" },
-      { "@type": "PropertyValue", "name": "Archetype", "value": "The Giant Heart" },
-      { "@type": "PropertyValue", "name": "Traits", "value": "Devoted, Spirited, Full of Love" },
-      { "@type": "PropertyValue", "name": "PersonalisationFields", "value": "recipientName, occasion, personalMessage, signOff" }
-    ],
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Free Discovery Card",
-        "price": "0.00",
-        "priceCurrency": "AUD",
-        "availability": "https://schema.org/InStock"
-      },
-      {
-        "@type": "Offer",
-        "name": "Personalised Keepsake Card",
-        "price": "4.95",
-        "priceCurrency": "AUD",
-        "availability": "https://schema.org/InStock"
-      }
-    ]
+    "@type": "CollectionPage",
+    "name": "Birth Month Dog Cards",
+    "description": "12 celestial feel-good birth-month dog personality cards. Free to discover and share, or personalise as a gift for A$4.95.",
+    "url": "https://vits-cpu.github.io/dog-cards-test/"
   }
   </script>
 
@@ -77,28 +45,91 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px 16px 40px;
+      padding: 20px 16px 48px;
       line-height: 1.55;
     }
 
-    /* Top prototype bar */
-    .toolbar {
+    /* Top Brand Header & Month Picker */
+    .site-header {
       width: 100%;
-      max-width: 880px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      color: var(--text-muted);
+      max-width: 900px;
+      text-align: center;
+      margin-bottom: 18px;
     }
 
-    .toolbar-right {
+    .site-kicker {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .site-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 22px;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .month-nav {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .month-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(231, 201, 136, 0.22);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .month-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .month-btn.active {
+      background: linear-gradient(135deg, #f0d79a, #cfa75c);
+      color: #161026;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Recipient Preview Banner */
+    .recipient-banner {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      background: rgba(231, 201, 136, 0.1);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    body.recipient-mode .recipient-banner {
+      display: flex;
+    }
+
+    body.recipient-mode .site-header,
+    body.recipient-mode .actions,
+    body.recipient-mode .customiser {
+      display: none !important;
     }
 
     .pill-btn {
@@ -111,20 +142,17 @@
       font-size: 12px;
       font-family: inherit;
       transition: background 0.2s;
+      white-space: nowrap;
     }
 
     .pill-btn:hover {
       background: rgba(231, 201, 136, 0.16);
     }
 
-    #imageInput {
-      display: none;
-    }
-
-    /* Stage container */
+    /* Main Stage */
     .stage {
       width: 100%;
-      max-width: 880px;
+      max-width: 900px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -148,16 +176,78 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 4.6;
-      background: #1b1538;
+      background: radial-gradient(circle at center, #2d1f54 0%, #15112b 78%);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .art-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 45%;
+      object-position: center 46%;
       display: block;
+    }
+
+    /* Graceful placeholder when a breed image is not uploaded yet */
+    .art-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 28px 32px;
+      width: 100%;
+      height: 100%;
+      color: var(--gold);
+    }
+
+    .art-placeholder.visible {
+      display: flex;
+    }
+
+    .placeholder-ring {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(231, 201, 136, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: rgba(231, 201, 136, 0.05);
+      box-shadow: 0 0 36px rgba(130, 88, 196, 0.25);
+    }
+
+    .placeholder-star {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .placeholder-breed {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .placeholder-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      max-width: 240px;
+    }
+
+    .placeholder-file {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--gold);
+      opacity: 0.85;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .art-fade {
@@ -167,7 +257,7 @@
         to bottom,
         rgba(13, 11, 29, 0.28) 0%,
         transparent 20%,
-        transparent 72%,
+        transparent 74%,
         var(--card-bg) 100%
       );
       pointer-events: none;
@@ -189,10 +279,11 @@
       padding: 6px 15px;
       border-radius: 999px;
       white-space: nowrap;
+      z-index: 2;
     }
 
     .card-body {
-      padding: 10px 26px 26px;
+      padding: 12px 26px 26px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -425,7 +516,7 @@
 
     .field textarea {
       resize: vertical;
-      min-height: 84px;
+      min-height: 80px;
     }
 
     .editor-actions {
@@ -435,38 +526,33 @@
       margin-top: 16px;
     }
 
-    /* Recipient Preview Mode */
-    body.recipient-mode .actions,
-    body.recipient-mode .customiser,
-    body.recipient-mode #loadImgLabel,
-    body.recipient-mode #protoLabel {
-      display: none !important;
-    }
-
-    .recipient-banner {
-      display: none;
-      width: 100%;
-      max-width: 880px;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(231, 201, 136, 0.1);
-      border: 1px solid var(--gold-soft);
-      border-radius: 14px;
-      padding: 10px 16px;
-      margin-bottom: 14px;
-      font-size: 13px;
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #221a40;
+      border: 1px solid var(--gold);
       color: var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
     }
 
-    body.recipient-mode .recipient-banner {
-      display: flex;
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    /* Desktop wide layout: fits cleanly on one screen without scrolling */
+    /* Desktop wide layout */
     @media (min-width: 860px) {
       .card {
-        max-width: 880px;
-        grid-template-columns: 380px 1fr;
+        max-width: 900px;
+        grid-template-columns: 390px 1fr;
         min-height: 555px;
       }
 
@@ -478,42 +564,37 @@
       .art-fade {
         background: linear-gradient(
           to right,
-          transparent 72%,
+          transparent 75%,
           var(--card-bg) 100%
         );
       }
 
       .card-body {
-        padding: 28px 34px;
+        padding: 26px 34px;
       }
 
-      /* Side-by-side live editing mode on desktop */
       .stage.editing {
-        max-width: 1080px;
+        max-width: 1180px;
         display: grid;
-        grid-template-columns: 1fr 370px;
+        grid-template-columns: 1fr 350px;
         align-items: start;
-        gap: 24px;
+        gap: 22px;
       }
 
       .stage.editing .card {
         max-width: none;
-        grid-template-columns: 290px 1fr;
-        min-height: 520px;
+        grid-template-columns: 350px 1fr;
+        min-height: 530px;
       }
 
       .stage.editing .card-body {
-        padding: 22px 24px;
+        padding: 22px 26px;
       }
 
       .stage.editing .customiser {
         max-width: none;
         position: sticky;
         top: 20px;
-      }
-
-      body.editing-active .toolbar {
-        max-width: 1080px;
       }
     }
   </style>
@@ -522,18 +603,16 @@
 
   <!-- Recipient Preview Banner -->
   <div class="recipient-banner">
-    <span>Recipient View: This is what the birthday person opens when they receive their keepsake link.</span>
+    <span>Recipient View: This is what the birthday person sees when they open their gift link.</span>
     <button class="pill-btn" id="exitPreviewBtn">Back to Editor</button>
   </div>
 
-  <!-- Prototype Helper Bar -->
-  <div class="toolbar">
-    <span id="protoLabel">Prototype Card #02 (February: Chihuahua)</span>
-    <div class="toolbar-right">
-      <label class="pill-btn" id="loadImgLabel" for="imageInput">Load Image</label>
-      <input type="file" id="imageInput" accept="image/*" />
-    </div>
-  </div>
+  <!-- Brand Header & 12-Month Picker -->
+  <header class="site-header">
+    <div class="site-kicker">Discover Your Birth Month Dog</div>
+    <h1 class="site-title">Which Dog Matches Your Birth Month?</h1>
+    <nav class="month-nav" id="monthNav" aria-label="Choose birth month"></nav>
+  </header>
 
   <!-- Main Stage -->
   <main class="stage" id="stage">
@@ -541,37 +620,38 @@
     <!-- Birth Month Card -->
     <article class="card" id="birthCard">
       <div class="art-wrapper">
-        <img id="cardArt" src="february-chihuahua.png" alt="February Birth Dog: Chihuahua celestial illustration" />
+        <img id="cardArt" src="" alt="" />
+        <div class="art-placeholder" id="artPlaceholder">
+          <div class="placeholder-ring">
+            <div class="placeholder-star">&#10022;</div>
+            <div class="placeholder-breed" id="placeholderBreed">Breed</div>
+          </div>
+          <div class="placeholder-note">Artwork coming soon! Upload this image file to GitHub and it appears automatically:</div>
+          <div class="placeholder-file" id="placeholderFile"></div>
+        </div>
         <div class="art-fade"></div>
-        <div class="top-badge">February Birth Dog</div>
+        <div class="top-badge" id="monthBadge">February Birth Dog</div>
       </div>
 
       <div class="card-body">
-        <!-- Shown when personalised -->
         <div class="personal-header" id="personalHeader">
           <div class="personal-occasion" id="displayOccasion">Happy Birthday</div>
           <div class="personal-recipient" id="displayRecipient">For Someone Special</div>
         </div>
 
-        <h1 class="breed-title">Chihuahua</h1>
-        <div class="archetype">The Giant Heart</div>
-        <div class="traits">Devoted &middot; Spirited &middot; Full of Love</div>
+        <h2 class="breed-title" id="breedTitle">Chihuahua</h2>
+        <div class="archetype" id="archetypeTitle">The Giant Heart</div>
+        <div class="traits" id="traitsLine">Devoted &middot; Spirited &middot; Full of Love</div>
 
         <div class="divider"></div>
 
-        <p class="bio">
-          You prove that the biggest hearts come in the most unforgettable packages.
-          Deeply affectionate and fiercely loyal to the people you cherish, you bring
-          warmth, personality, and undeniable spark into every room. When you love
-          someone, you love them completely and without hesitation.
-        </p>
+        <p class="bio" id="bioText"></p>
 
         <div class="highlights">
-          <p><strong>What people love about you:</strong> Your wholehearted devotion and the vibrant joy you bring to the people closest to you.</p>
-          <p><strong>Happiness is:</strong> Being curled up somewhere warm with your favourite people.</p>
+          <p><strong>What people love about you:</strong> <span id="lovedForText"></span></p>
+          <p><strong>Happiness is:</strong> <span id="happinessText"></span></p>
         </div>
 
-        <!-- Shown when personalised -->
         <div class="personal-note-box" id="personalNoteBox">
           <div class="personal-note-text" id="displayMessage"></div>
           <div class="personal-note-sender" id="displaySender"></div>
@@ -635,22 +715,147 @@
 
   </main>
 
+  <div class="toast" id="toast">Link copied to clipboard!</div>
+
   <script>
-    // 1. Load local image file if needed
-    const imageInput = document.getElementById('imageInput');
+    // Fallback copy used only if opened directly via file:// on a computer
+    // Live on GitHub Pages, the app always reads directly from dogs.json
+    const FALLBACK_CARDS = [
+      { monthNumber: 1, slug: "january", month: "January", shortMonth: "Jan", breed: "German Shepherd", archetype: "The Loyal Protector", traits: ["Steady", "Dependable", "Deeply Devoted"], bio: "You are the person everyone turns to when it really matters. Calm under pressure and true to your word, you bring a quiet sense of safety into every room you enter. Once someone earns a place in your heart, they have a friend for life.", lovedFor: "You always show up, without needing to be asked twice.", happinessIs: "Knowing the people you care about are safe and well.", image: "january-german-shepherd.png" },
+      { monthNumber: 2, slug: "february", month: "February", shortMonth: "Feb", breed: "Chihuahua", archetype: "The Giant Heart", traits: ["Devoted", "Spirited", "Full of Love"], bio: "You prove that the biggest hearts come in the most unforgettable packages. Deeply affectionate and fiercely loyal to the people you cherish, you bring warmth, personality, and undeniable spark into every room. When you love someone, you love them completely and without hesitation.", lovedFor: "Your wholehearted devotion and the vibrant joy you bring to the people closest to you.", happinessIs: "Being curled up somewhere warm with your favourite people.", image: "february-chihuahua.png" },
+      { monthNumber: 3, slug: "march", month: "March", shortMonth: "Mar", breed: "Border Collie", archetype: "The Bright Spark", traits: ["Clever", "Attentive", "Full of Purpose"], bio: "Your mind is sharp, curious, and always looking for better ways to help the people around you. You notice things others miss and bring energy and clarity to whatever you set your hand to. When you care about something, you give it your whole heart.", lovedFor: "You have a knack for solving problems and lifting everyone up.", happinessIs: "A rewarding project and fresh air at the end of the day.", image: "march-border-collie.png" },
+      { monthNumber: 4, slug: "april", month: "April", shortMonth: "Apr", breed: "Beagle", archetype: "The Joyful Explorer", traits: ["Cheerful", "Curious", "Easy to Love"], bio: "You bring lightness and curiosity wherever you go. Always ready to follow a good story, a new path, or a spontaneous invitation, you remind everyone not to take life too seriously. Being around you feels like a breath of fresh air.", lovedFor: "Your easygoing spirit and the way you make ordinary days feel like an adventure.", happinessIs: "Good company, good food, and something new to discover.", image: "april-beagle.png" },
+      { monthNumber: 5, slug: "may", month: "May", shortMonth: "May", breed: "Australian Kelpie", archetype: "The Tireless Heart", traits: ["Dedicated", "Capable", "Fiercely Loyal"], bio: "You have quiet grit and a heart built for the long haul. Humble and hardworking, you never make a fuss about how much you carry for the people you love. You are the steady strength behind the scenes, and everyone who knows you is grateful to have you on their team.", lovedFor: "Your reliability and the quiet pride you take in doing things properly.", happinessIs: "Wide open spaces and the satisfaction of a day well spent.", image: "may-kelpie.png" },
+      { monthNumber: 6, slug: "june", month: "June", shortMonth: "Jun", breed: "Dachshund", archetype: "The Brave Original", traits: ["Bold", "Warmhearted", "Unmistakably Yourself"], bio: "You carry a big spirit and a wonderful sense of self. You are funny, deeply affectionate with your favourite people, and brave enough to walk your own path with confidence. You bring character and warmth to every gathering you join.", lovedFor: "Your honesty, your humour, and the fierce loyalty you show your inner circle.", happinessIs: "Cosy evenings and laughing with the people who know you best.", image: "june-dachshund.png" },
+      { monthNumber: 7, slug: "july", month: "July", shortMonth: "Jul", breed: "Siberian Husky", archetype: "The Free Spirit", traits: ["Adventurous", "Expressive", "Full of Wonder"], bio: "You were made for wide horizons and a life lived with enthusiasm. Independent yet deeply connected to your pack, you inspire others to stay curious, dream bigger, and enjoy the journey. Your energy is contagious in the very best way.", lovedFor: "You bring excitement, honesty, and a spark of adventure into their lives.", happinessIs: "Exploring somewhere new with the people you trust most.", image: "july-husky.png" },
+      { monthNumber: 8, slug: "august", month: "August", shortMonth: "Aug", breed: "Labrador Retriever", archetype: "The True Friend", traits: ["Generous", "Upbeat", "Always Welcome"], bio: "You are pure warmth in human form. Friendly, loyal, and quick to see the good in others, you have a natural way of turning strangers into friends and everyday moments into fond memories. Wherever you go, people are genuinely glad to see you walk through the door.", lovedFor: "Your big smile, your generous nature, and your gift for putting everyone at ease.", happinessIs: "Sunshine, good laughs, and a full table of friends and family.", image: "august-labrador.png" },
+      { monthNumber: 9, slug: "september", month: "September", shortMonth: "Sep", breed: "Australian Shepherd", archetype: "The Spirited Guide", traits: ["Vibrant", "Thoughtful", "Deeply Connected"], bio: "You balance bright energy with genuine care for the people around you. Creative, perceptive, and always ready to lend a hand, you bring momentum and heart to every group you belong to. You notice when someone needs encouragement and never hesitate to offer it.", lovedFor: "Your enthusiasm and the way you bring people together.", happinessIs: "Moving outdoors and sharing the trail with someone you love.", image: "september-australian-shepherd.png" },
+      { monthNumber: 10, slug: "october", month: "October", shortMonth: "Oct", breed: "Greyhound", archetype: "The Gentle Soul", traits: ["Calm", "Graceful", "Quietly Brilliant"], bio: "You have a peaceful presence that instantly slows down a busy room. Thoughtful and perceptive, you know when to give your all and when to savour a quiet moment. Your affection may be gentle, but it runs deep and lasts a lifetime.", lovedFor: "Your soothing nature and the calm wisdom you share without ever needing to shout.", happinessIs: "A peaceful afternoon, warm sunshine, and the comfort of home.", image: "october-greyhound.png" },
+      { monthNumber: 11, slug: "november", month: "November", shortMonth: "Nov", breed: "Poodle", archetype: "The Bright Companion", traits: ["Graceful", "Sharp", "Warmly Attentive"], bio: "You blend quick intelligence with genuine charm and good taste. Thoughtful, adaptable, and delightfully witty, you make life richer for the people lucky enough to share it with you. Beneath your polished style is a playful, affectionate heart that loves deeply.", lovedFor: "Your clever humour, your thoughtfulness, and the effortless warmth you bring to every room.", happinessIs: "Great conversation, a touch of beauty, and time with your favourite people.", image: "november-poodle.png" },
+      { monthNumber: 12, slug: "december", month: "December", shortMonth: "Dec", breed: "Jack Russell Terrier", archetype: "The Spark of Life", traits: ["Lively", "Courageous", "Endlessly Young at Heart"], bio: "You pack more heart, curiosity, and joy into a single day than most people manage in a week. Bold, cheerful, and endlessly resourceful, you greet life with bright eyes and a ready laugh. You remind everyone around you to stay playful and never stop exploring.", lovedFor: "Your fearless optimism and the way you light up a room the moment you arrive.", happinessIs: "A new adventure, a good laugh, and staying curious every single day.", image: "december-jack-russell.png" }
+    ];
+
+    let allCards = [];
+    let currentCard = null;
+
+    const monthNav = document.getElementById('monthNav');
     const cardArt = document.getElementById('cardArt');
+    const artPlaceholder = document.getElementById('artPlaceholder');
+    const placeholderBreed = document.getElementById('placeholderBreed');
+    const placeholderFile = document.getElementById('placeholderFile');
+    const monthBadge = document.getElementById('monthBadge');
+    const breedTitle = document.getElementById('breedTitle');
+    const archetypeTitle = document.getElementById('archetypeTitle');
+    const traitsLine = document.getElementById('traitsLine');
+    const bioText = document.getElementById('bioText');
+    const lovedForText = document.getElementById('lovedForText');
+    const happinessText = document.getElementById('happinessText');
+    const productSchema = document.getElementById('productSchema');
+    const toast = document.getElementById('toast');
 
-    imageInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        cardArt.src = event.target.result;
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function updateStructuredData(card) {
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": `${card.month} Birth Dog Card: ${card.breed} (${card.archetype})`,
+        "description": card.bio,
+        "category": "Digital Greeting Cards > Dog Lovers > Birth Month",
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "Collection", "value": "Dogs" },
+          { "@type": "PropertyValue", "name": "BirthMonth", "value": card.month },
+          { "@type": "PropertyValue", "name": "Breed", "value": card.breed },
+          { "@type": "PropertyValue", "name": "Archetype", "value": card.archetype },
+          { "@type": "PropertyValue", "name": "Traits", "value": card.traits.join(", ") }
+        ],
+        "offers": [
+          { "@type": "Offer", "name": "Free Discovery Card", "price": "0.00", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" },
+          { "@type": "Offer", "name": "Personalised Keepsake Card", "price": "4.95", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
+        ]
       };
-      reader.readAsDataURL(file);
-    });
+      productSchema.textContent = JSON.stringify(schema, null, 2);
+    }
 
-    // 2. Toggle side-by-side personalisation studio
+    function renderCard(slug, updateUrl = true) {
+      const card = allCards.find((c) => c.slug === slug) || allCards[1];
+      currentCard = card;
+
+      // Update active month pill
+      document.querySelectorAll('.month-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.slug === card.slug);
+      });
+
+      // Update text content
+      monthBadge.textContent = `${card.month} Birth Dog`;
+      breedTitle.textContent = card.breed;
+      archetypeTitle.textContent = card.archetype;
+      traitsLine.innerHTML = card.traits.join(' &middot; ');
+      bioText.textContent = card.bio;
+      lovedForText.textContent = card.lovedFor;
+      happinessText.textContent = card.happinessIs;
+      document.title = `${card.month} Birth Dog: ${card.breed} | ${card.archetype}`;
+
+      // Load image or show graceful placeholder if image is not uploaded yet
+      placeholderBreed.textContent = card.breed;
+      placeholderFile.textContent = card.image;
+      cardArt.style.display = 'block';
+      artPlaceholder.classList.remove('visible');
+      cardArt.alt = `${card.month} Birth Dog: ${card.breed} celestial illustration`;
+
+      cardArt.onerror = () => {
+        cardArt.style.display = 'none';
+        artPlaceholder.classList.add('visible');
+      };
+
+      cardArt.src = card.image;
+
+      // Update URL cleanly so every month has its own shareable link
+      if (updateUrl && window.location.protocol !== 'file:') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('month', card.slug);
+        window.history.replaceState({}, '', url);
+      }
+
+      updateStructuredData(card);
+    }
+
+    function buildMonthNav() {
+      monthNav.innerHTML = '';
+      allCards.forEach((card) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'month-btn';
+        btn.dataset.slug = card.slug;
+        btn.textContent = card.shortMonth;
+        btn.title = `${card.month}: ${card.breed}`;
+        btn.addEventListener('click', () => renderCard(card.slug));
+        monthNav.appendChild(btn);
+      });
+    }
+
+    async function init() {
+      try {
+        const response = await fetch('./dogs.json');
+        if (!response.ok) throw new Error('Could not load dogs.json');
+        const data = await response.json();
+        allCards = data.cards;
+      } catch (err) {
+        allCards = FALLBACK_CARDS;
+      }
+
+      buildMonthNav();
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedMonth = (params.get('month') || 'february').toLowerCase();
+      renderCard(requestedMonth, false);
+    }
+
+    // Personalisation Studio Logic
     const stage = document.getElementById('stage');
     const toggleBtn = document.getElementById('toggleCustomiserBtn');
     const closeEditorBtn = document.getElementById('closeEditorBtn');
@@ -659,7 +864,6 @@
     function setEditorOpen(isOpen) {
       panel.classList.toggle('open', isOpen);
       stage.classList.toggle('editing', isOpen);
-      document.body.classList.toggle('editing-active', isOpen);
       toggleBtn.textContent = isOpen
         ? 'Hide Personalisation Editor'
         : 'Personalise This Card as a Gift (A$4.95)';
@@ -673,7 +877,6 @@
       setEditorOpen(false);
     });
 
-    // 3. Live preview updates
     const occasionInput = document.getElementById('occasionInput');
     const recipientInput = document.getElementById('recipientInput');
     const messageInput = document.getElementById('messageInput');
@@ -713,7 +916,6 @@
       el.addEventListener('input', updatePreview);
     });
 
-    // 4. One-click sample birthday test
     document.getElementById('sampleBtn').addEventListener('click', () => {
       occasionInput.value = 'Happy Birthday';
       recipientInput.value = 'For Sarah';
@@ -722,7 +924,6 @@
       updatePreview();
     });
 
-    // 5. Reset button
     document.getElementById('resetBtn').addEventListener('click', () => {
       recipientInput.value = '';
       messageInput.value = '';
@@ -731,13 +932,11 @@
       updatePreview();
     });
 
-    // 6. Recipient Preview mode
     document.getElementById('previewRecipientBtn').addEventListener('click', () => {
       if (!recipientInput.value.trim() && !messageInput.value.trim()) {
         document.getElementById('sampleBtn').click();
       }
       stage.classList.remove('editing');
-      document.body.classList.remove('editing-active');
       document.body.classList.add('recipient-mode');
     });
 
@@ -746,10 +945,28 @@
       setEditorOpen(true);
     });
 
-    // 7. Demo share button
-    document.getElementById('shareBtn').addEventListener('click', () => {
-      alert('Once this page is live on the web, this button copies the share link or opens the phone share menu!');
+    // Real Mobile & Desktop Share Button
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      if (!currentCard) return;
+      const shareUrl = window.location.href;
+      const shareTitle = `${currentCard.month} Birth Dog: ${currentCard.breed}`;
+      const shareText = `My birth month dog is the ${currentCard.breed} (${currentCard.archetype})! Discover yours:`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        } catch (err) {
+          // User cancelled share sheet
+        }
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast(`Copied link for ${currentCard.month} (${currentCard.breed})!`);
+      } else {
+        showToast('Copy the address bar link to share!');
+      }
     });
+
+    init();
   </script>
 </body>
 </html>
