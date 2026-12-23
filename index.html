@@ -6,7 +6,7 @@
   <title>Birth Month Dog Cards | Discover Your Dog</title>
   <meta name="description" content="Which dog breed matches your birth month? Discover your free celestial birth-month dog personality card, share with friends, or personalise as a keepsake gift." />
 
-  <!-- Social Share Preview Tags (WhatsApp, Facebook, Pinterest, iMessage) -->
+  <!-- Social Share Preview Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vits-cpu.github.io/dog-cards-test/" />
   <meta property="og:title" content="Which Dog Matches Your Birth Month?" />
@@ -40,6 +40,9 @@
       --gold-soft: rgba(231, 201, 136, 0.28);
       --text-main: #f6f1e7;
       --text-muted: #c8bfd8;
+      --success-bg: rgba(74, 222, 128, 0.12);
+      --success-border: rgba(74, 222, 128, 0.42);
+      --success-text: #bbf7d0;
     }
 
     * {
@@ -115,34 +118,79 @@
       font-weight: 600;
     }
 
-    .recipient-banner {
+    .status-banner {
       display: none;
       width: 100%;
       max-width: 900px;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
       background: rgba(231, 201, 136, 0.1);
       border: 1px solid var(--gold-soft);
       border-radius: 14px;
-      padding: 10px 16px;
-      margin-bottom: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
       font-size: 13px;
       color: var(--gold);
     }
 
-    body.recipient-mode .recipient-banner {
+    .status-banner.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.recipient-mode #recipientPreviewBanner {
+      display: flex;
+    }
+
+    body.gift-success #giftSuccessBanner {
       display: flex;
     }
 
     body.recipient-mode .site-header,
     body.recipient-mode .actions,
-    body.recipient-mode .customiser {
+    body.recipient-mode .customiser,
+    body.gift-mode .site-header,
+    body.gift-mode .actions,
+    body.gift-mode .customiser {
       display: none !important;
     }
 
+    .gift-footer-actions {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 6px;
+    }
+
+    body.gift-mode .gift-footer-actions {
+      display: flex;
+    }
+
+    .discover-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(231, 201, 136, 0.4);
+      padding-bottom: 1px;
+    }
+
+    .discover-link:hover {
+      border-bottom-color: var(--gold);
+    }
+
     .pill-btn {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--gold-soft);
       color: var(--gold);
       padding: 6px 13px;
@@ -156,6 +204,13 @@
 
     .pill-btn:hover {
       background: rgba(231, 201, 136, 0.16);
+    }
+
+    .pill-btn.solid {
+      background: linear-gradient(135deg, #f0d79a, #cfa75c);
+      color: #161026;
+      border-color: transparent;
+      font-weight: 600;
     }
 
     .stage {
@@ -435,6 +490,11 @@
       transform: scale(0.99);
     }
 
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, #f0d79a, #cfa75c);
       color: #161026;
@@ -528,6 +588,30 @@
       min-height: 80px;
     }
 
+    .editor-error {
+      display: none;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .editor-error.show {
+      display: block;
+    }
+
+    .test-mode-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      opacity: 0.85;
+    }
+
     .editor-actions {
       display: flex;
       flex-direction: column;
@@ -550,6 +634,8 @@
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 99;
+      text-align: center;
+      max-width: 90vw;
     }
 
     .toast.show {
@@ -584,14 +670,14 @@
       .stage.editing {
         max-width: 1180px;
         display: grid;
-        grid-template-columns: 1fr 350px;
+        grid-template-columns: 1fr 360px;
         align-items: start;
         gap: 22px;
       }
 
       .stage.editing .card {
         max-width: none;
-        grid-template-columns: 350px 1fr;
+        grid-template-columns: 345px 1fr;
         min-height: 530px;
       }
 
@@ -609,9 +695,17 @@
 </head>
 <body>
 
-  <div class="recipient-banner">
-    <span>Recipient View: This is what the birthday person sees when they open their gift link.</span>
-    <button class="pill-btn" id="exitPreviewBtn">Back to Editor</button>
+  <div class="status-banner" id="recipientPreviewBanner">
+    <span>Preview Mode: This is how your finished keepsake link will look to the recipient.</span>
+    <button class="pill-btn" id="exitPreviewBtn" type="button">Back to Editor</button>
+  </div>
+
+  <div class="status-banner success" id="giftSuccessBanner">
+    <span>Gift created! (Stripe Test Mode) Your permanent keepsake link is ready to share.</span>
+    <div class="banner-actions">
+      <button class="pill-btn solid" id="copyGiftLinkTopBtn" type="button">Copy Gift Link</button>
+      <a class="pill-btn" href="./" style="text-decoration:none;">Make Another Card</a>
+    </div>
   </div>
 
   <header class="site-header">
@@ -662,12 +756,19 @@
         </div>
 
         <div class="actions">
-          <button class="btn btn-primary" id="toggleCustomiserBtn">
+          <button class="btn btn-primary" id="toggleCustomiserBtn" type="button">
             Personalise This Card as a Gift (A$4.95)
           </button>
-          <button class="btn btn-secondary" id="shareBtn">
+          <button class="btn btn-secondary" id="shareBtn" type="button">
             Share This Free Card
           </button>
+        </div>
+
+        <div class="gift-footer-actions">
+          <button class="btn btn-secondary" id="shareGiftBtn" type="button">
+            Share This Keepsake Link
+          </button>
+          <a class="discover-link" href="./">Discover your own birth month dog &rarr;</a>
         </div>
 
         <div class="card-footer">
@@ -703,8 +804,13 @@
         <input id="senderInput" type="text" placeholder="e.g. With love, Vit" />
       </div>
 
+      <div class="editor-error" id="editorError"></div>
+
       <div class="editor-actions">
-        <button class="btn btn-primary" id="previewRecipientBtn" type="button">
+        <button class="btn btn-primary" id="checkoutBtn" type="button">
+          Pay A$4.95 &amp; Create Gift Link
+        </button>
+        <button class="btn btn-secondary" id="previewRecipientBtn" type="button">
           Preview Final Gift Card
         </button>
         <button class="btn btn-secondary" id="resetBtn" type="button">
@@ -714,6 +820,10 @@
           Close Editor
         </button>
       </div>
+
+      <div class="test-mode-note">
+        Stripe Sandbox Test Mode: no real money is charged.
+      </div>
     </section>
 
   </main>
@@ -721,6 +831,8 @@
   <div class="toast" id="toast">Link copied to clipboard!</div>
 
   <script>
+    const API_URL = "https://dog-card-api.vits-cb6.workers.dev";
+
     const FALLBACK_CARDS = [
       { monthNumber: 1, slug: "january", month: "January", shortMonth: "Jan", breed: "German Shepherd", archetype: "The Loyal Protector", traits: ["Steady", "Dependable", "Deeply Devoted"], bio: "You are the person everyone turns to when it really matters. Calm under pressure and true to your word, you bring a quiet sense of safety into every room you enter. Once someone earns a place in your heart, they have a friend for life.", lovedFor: "You always show up, without needing to be asked twice.", happinessIs: "Knowing the people you care about are safe and well.", image: "january-german-shepherd.jpg" },
       { monthNumber: 2, slug: "february", month: "February", shortMonth: "Feb", breed: "Chihuahua", archetype: "The Giant Heart", traits: ["Devoted", "Spirited", "Full of Love"], bio: "You prove that the biggest hearts come in the most unforgettable packages. Deeply affectionate and fiercely loyal to the people you cherish, you bring warmth, personality, and undeniable spark into every room. When you love someone, you love them completely and without hesitation.", lovedFor: "Your wholehearted devotion and the vibrant joy you bring to the people closest to you.", happinessIs: "Being curled up somewhere warm with your favourite people.", image: "february-chihuahua.jpg" },
@@ -738,6 +850,7 @@
 
     let allCards = [];
     let currentCard = null;
+    let activeGiftUrl = "";
     const preloadedImages = new Set();
 
     const monthNav = document.getElementById('monthNav');
@@ -754,14 +867,36 @@
     const happinessText = document.getElementById('happinessText');
     const productSchema = document.getElementById('productSchema');
     const toast = document.getElementById('toast');
+    const editorError = document.getElementById('editorError');
+
+    const occasionInput = document.getElementById('occasionInput');
+    const recipientInput = document.getElementById('recipientInput');
+    const messageInput = document.getElementById('messageInput');
+    const senderInput = document.getElementById('senderInput');
+
+    const personalHeader = document.getElementById('personalHeader');
+    const displayOccasion = document.getElementById('displayOccasion');
+    const displayRecipient = document.getElementById('displayRecipient');
+    const personalNoteBox = document.getElementById('personalNoteBox');
+    const displayMessage = document.getElementById('displayMessage');
+    const displaySender = document.getElementById('displaySender');
 
     function showToast(text) {
       toast.textContent = text;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2400);
+      setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    // Quietly preload all 12 lightweight JPGs in the background for instant switching
+    function showEditorError(msg) {
+      if (!msg) {
+        editorError.textContent = "";
+        editorError.classList.remove('show');
+        return;
+      }
+      editorError.textContent = msg;
+      editorError.classList.add('show');
+    }
+
     function preloadAllImages() {
       allCards.forEach((card) => {
         if (preloadedImages.has(card.image)) return;
@@ -793,6 +928,24 @@
       productSchema.textContent = JSON.stringify(schema, null, 2);
     }
 
+    function applyPersonalisation(occasion, recipient, message, sender) {
+      if (recipient) {
+        displayOccasion.textContent = occasion || 'A Special Keepsake';
+        displayRecipient.textContent = recipient;
+        personalHeader.classList.add('active');
+      } else {
+        personalHeader.classList.remove('active');
+      }
+
+      if (message || sender) {
+        displayMessage.textContent = message ? `"${message}"` : '';
+        displaySender.textContent = sender || '';
+        personalNoteBox.classList.add('active');
+      } else {
+        personalNoteBox.classList.remove('active');
+      }
+    }
+
     function renderCard(slug, updateUrl = true) {
       const card = allCards.find((c) => c.slug === slug) || allCards[1];
       currentCard = card;
@@ -817,9 +970,7 @@
       cardArt.alt = `${card.month} Birth Dog: ${card.breed} celestial illustration`;
 
       cardArt.classList.add('loading');
-      cardArt.onload = () => {
-        cardArt.classList.remove('loading');
-      };
+      cardArt.onload = () => cardArt.classList.remove('loading');
       cardArt.onerror = () => {
         cardArt.classList.remove('loading');
         cardArt.style.display = 'none';
@@ -831,6 +982,8 @@
       if (updateUrl && window.location.protocol !== 'file:') {
         const url = new URL(window.location.href);
         url.searchParams.set('month', card.slug);
+        url.searchParams.delete('gift');
+        url.searchParams.delete('session_id');
         window.history.replaceState({}, '', url);
       }
 
@@ -851,6 +1004,42 @@
       });
     }
 
+    async function loadGiftView(giftId, sessionId) {
+      try {
+        showToast('Opening keepsake card...');
+        const query = new URLSearchParams({ id: giftId });
+        if (sessionId) query.set('session_id', sessionId);
+
+        const res = await fetch(`${API_URL}/api/gift?${query.toString()}`);
+        const data = await res.json();
+
+        if (!res.ok || !data.gift) {
+          showToast(data.error || 'Could not load this gift card.');
+          renderCard('february', false);
+          return;
+        }
+
+        const gift = data.gift;
+        renderCard(gift.monthSlug, false);
+        applyPersonalisation(gift.occasion, gift.recipientName, gift.personalMessage, gift.signOff);
+        document.title = `${gift.occasion}: ${gift.recipientName || gift.breed} | Birth Month Dog Card`;
+
+        const cleanUrl = `${window.location.origin}${window.location.pathname}?gift=${encodeURIComponent(gift.id)}`;
+        activeGiftUrl = cleanUrl;
+        if (window.location.protocol !== 'file:') {
+          window.history.replaceState({}, '', cleanUrl);
+        }
+
+        document.body.classList.add('gift-mode');
+        if (sessionId) {
+          document.body.classList.add('gift-success');
+        }
+      } catch (err) {
+        showToast('Could not connect to the gift server.');
+        renderCard('february', false);
+      }
+    }
+
     async function init() {
       try {
         const response = await fetch('./dogs.json');
@@ -864,10 +1053,16 @@
       buildMonthNav();
 
       const params = new URLSearchParams(window.location.search);
+      const giftId = params.get('gift');
+      const sessionId = params.get('session_id');
+
+      if (giftId) {
+        await loadGiftView(giftId, sessionId);
+        return;
+      }
+
       const requestedMonth = (params.get('month') || 'february').toLowerCase();
       renderCard(requestedMonth, false);
-
-      // Warm up the other 11 lightweight images shortly after initial load
       setTimeout(preloadAllImages, 400);
     }
 
@@ -875,6 +1070,7 @@
     const toggleBtn = document.getElementById('toggleCustomiserBtn');
     const closeEditorBtn = document.getElementById('closeEditorBtn');
     const panel = document.getElementById('customiserPanel');
+    const checkoutBtn = document.getElementById('checkoutBtn');
 
     function setEditorOpen(isOpen) {
       panel.classList.toggle('open', isOpen);
@@ -892,43 +1088,18 @@
       setEditorOpen(false);
     });
 
-    const occasionInput = document.getElementById('occasionInput');
-    const recipientInput = document.getElementById('recipientInput');
-    const messageInput = document.getElementById('messageInput');
-    const senderInput = document.getElementById('senderInput');
-
-    const personalHeader = document.getElementById('personalHeader');
-    const displayOccasion = document.getElementById('displayOccasion');
-    const displayRecipient = document.getElementById('displayRecipient');
-    const personalNoteBox = document.getElementById('personalNoteBox');
-    const displayMessage = document.getElementById('displayMessage');
-    const displaySender = document.getElementById('displaySender');
-
-    function updatePreview() {
-      const recipient = recipientInput.value.trim();
-      const occasion = occasionInput.value.trim();
-      const message = messageInput.value.trim();
-      const sender = senderInput.value.trim();
-
-      if (recipient) {
-        displayOccasion.textContent = occasion || 'A Special Keepsake';
-        displayRecipient.textContent = recipient;
-        personalHeader.classList.add('active');
-      } else {
-        personalHeader.classList.remove('active');
-      }
-
-      if (message || sender) {
-        displayMessage.textContent = message ? `"${message}"` : '';
-        displaySender.textContent = sender;
-        personalNoteBox.classList.add('active');
-      } else {
-        personalNoteBox.classList.remove('active');
-      }
+    function updatePreviewFromInputs() {
+      showEditorError("");
+      applyPersonalisation(
+        occasionInput.value.trim(),
+        recipientInput.value.trim(),
+        messageInput.value.trim(),
+        senderInput.value.trim()
+      );
     }
 
     [occasionInput, recipientInput, messageInput, senderInput].forEach((el) => {
-      el.addEventListener('input', updatePreview);
+      el.addEventListener('input', updatePreviewFromInputs);
     });
 
     document.getElementById('sampleBtn').addEventListener('click', () => {
@@ -936,7 +1107,7 @@
       recipientInput.value = 'For Sarah';
       messageInput.value = 'Thank you for filling every room with warmth and laughter. Wishing you a wonderful year ahead!';
       senderInput.value = 'With love, Vit';
-      updatePreview();
+      updatePreviewFromInputs();
     });
 
     document.getElementById('resetBtn').addEventListener('click', () => {
@@ -944,7 +1115,49 @@
       messageInput.value = '';
       senderInput.value = '';
       occasionInput.value = 'Happy Birthday';
-      updatePreview();
+      updatePreviewFromInputs();
+    });
+
+    checkoutBtn.addEventListener('click', async () => {
+      showEditorError("");
+      const recipientName = recipientInput.value.trim();
+      const personalMessage = messageInput.value.trim();
+
+      if (!recipientName && !personalMessage) {
+        showEditorError("Please enter a recipient name or personal message first (or tap Fill Sample).");
+        return;
+      }
+
+      const originalText = checkoutBtn.textContent;
+      checkoutBtn.disabled = true;
+      checkoutBtn.textContent = "Opening Stripe Checkout...";
+
+      try {
+        const res = await fetch(`${API_URL}/api/create-checkout`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            monthSlug: currentCard.slug,
+            breed: currentCard.breed,
+            occasion: occasionInput.value.trim() || 'Happy Birthday',
+            recipientName,
+            personalMessage,
+            signOff: senderInput.value.trim()
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.checkoutUrl) {
+          throw new Error(data.error || 'Could not start Stripe Checkout.');
+        }
+
+        window.location.href = data.checkoutUrl;
+      } catch (err) {
+        showEditorError(err.message || 'Something went wrong connecting to the payment server.');
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = originalText;
+      }
     });
 
     document.getElementById('previewRecipientBtn').addEventListener('click', () => {
@@ -960,23 +1173,47 @@
       setEditorOpen(true);
     });
 
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-      if (!currentCard) return;
-      const shareUrl = window.location.href;
-      const shareTitle = `${currentCard.month} Birth Dog: ${currentCard.breed}`;
-      const shareText = `My birth month dog is the ${currentCard.breed} (${currentCard.archetype})! Discover yours:`;
-
+    async function shareLink(url, title, text) {
       if (navigator.share) {
         try {
-          await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+          await navigator.share({ title, text, url });
+          return;
         } catch (err) {
           // User cancelled share sheet
         }
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast(`Copied link for ${currentCard.month} (${currentCard.breed})!`);
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        showToast('Link copied to clipboard!');
       } else {
-        showToast('Copy the address bar link to share!');
+        showToast('Copy the link from your address bar!');
+      }
+    }
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      if (!currentCard) return;
+      shareLink(
+        window.location.href,
+        `${currentCard.month} Birth Dog: ${currentCard.breed}`,
+        `My birth month dog is the ${currentCard.breed} (${currentCard.archetype})! Discover yours:`
+      );
+    });
+
+    document.getElementById('shareGiftBtn').addEventListener('click', () => {
+      shareLink(
+        activeGiftUrl || window.location.href,
+        document.title,
+        'I made a personalised Birth Month Dog keepsake card for you:'
+      );
+    });
+
+    document.getElementById('copyGiftLinkTopBtn').addEventListener('click', async () => {
+      const link = activeGiftUrl || window.location.href;
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(link);
+        showToast('Permanent gift link copied!');
+      } else {
+        showToast('Copy the link from your address bar!');
       }
     });
 
