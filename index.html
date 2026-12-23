@@ -59,15 +59,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 48px;
-      line-height: 1.55;
+      padding: 16px 14px 36px;
+      line-height: 1.5;
+    }
+
+    body.gift-mode,
+    body.recipient-mode {
+      justify-content: center;
+      padding: 14px 14px 24px;
     }
 
     .site-header {
       width: 100%;
       max-width: 900px;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .site-kicker {
@@ -75,14 +81,14 @@
       letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .site-title {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 22px;
+      font-size: 21px;
       color: var(--text-main);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 500;
     }
 
@@ -97,7 +103,7 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(231, 201, 136, 0.22);
       color: var(--text-muted);
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 500;
@@ -121,17 +127,17 @@
     .status-banner {
       display: none;
       width: 100%;
-      max-width: 900px;
+      max-width: 880px;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       background: rgba(231, 201, 136, 0.1);
       border: 1px solid var(--gold-soft);
       border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      font-size: 13px;
+      padding: 10px 15px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
       color: var(--gold);
     }
 
@@ -167,22 +173,30 @@
     .gift-footer-actions {
       display: none;
       flex-direction: column;
-      gap: 9px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: 2px;
     }
 
-    body.gift-mode .gift-footer-actions {
+    body.gift-mode .gift-footer-actions,
+    body.recipient-mode .gift-footer-actions {
       display: flex;
+    }
+
+    .gift-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .discover-link {
       display: inline-block;
-      margin-top: 12px;
-      font-size: 12.5px;
+      margin-top: 6px;
+      font-size: 12px;
       color: var(--gold);
       text-decoration: none;
       border-bottom: 1px solid rgba(231, 201, 136, 0.4);
       padding-bottom: 1px;
+      align-self: center;
     }
 
     .discover-link:hover {
@@ -193,7 +207,7 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--gold-soft);
       color: var(--gold);
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 12px;
@@ -213,13 +227,17 @@
       font-weight: 600;
     }
 
+    .mobile-only-btn {
+      display: inline-block;
+    }
+
     .stage {
       width: 100%;
-      max-width: 900px;
+      max-width: 880px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .card {
@@ -227,9 +245,9 @@
       max-width: 440px;
       background: var(--card-bg);
       border: 1px solid var(--gold-soft);
-      border-radius: 24px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(130, 88, 196, 0.18);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 38px rgba(130, 88, 196, 0.18);
       display: grid;
       grid-template-columns: 1fr;
     }
@@ -237,7 +255,7 @@
     .art-wrapper {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 4.6;
+      aspect-ratio: 4 / 4.5;
       background: radial-gradient(circle at center, #2d1f54 0%, #15112b 78%);
       overflow: hidden;
       display: flex;
@@ -249,7 +267,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 46%;
+      object-position: center 45%;
       display: block;
       transition: opacity 0.22s ease;
     }
@@ -330,10 +348,10 @@
 
     .top-badge {
       position: absolute;
-      top: 16px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(13, 11, 29, 0.68);
+      background: rgba(13, 11, 29, 0.72);
       backdrop-filter: blur(6px);
       border: 1px solid var(--gold-soft);
       color: var(--gold);
@@ -341,14 +359,14 @@
       font-size: 11px;
       letter-spacing: 2.2px;
       text-transform: uppercase;
-      padding: 6px 15px;
+      padding: 6px 14px;
       border-radius: 999px;
       white-space: nowrap;
       z-index: 2;
     }
 
     .card-body {
-      padding: 12px 26px 26px;
+      padding: 12px 22px 22px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -357,9 +375,9 @@
 
     .personal-header {
       display: none;
-      margin-bottom: 12px;
-      padding: 9px 14px;
-      border-radius: 14px;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
       background: rgba(231, 201, 136, 0.09);
       border: 1px solid var(--gold-soft);
     }
@@ -369,22 +387,22 @@
     }
 
     .personal-occasion {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 2px;
       color: var(--gold);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .personal-recipient {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 19px;
+      font-size: 18px;
       color: var(--text-main);
     }
 
     .breed-title {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 27px;
+      font-size: 25px;
       font-weight: 600;
       letter-spacing: 1px;
       color: var(--gold);
@@ -392,33 +410,33 @@
     }
 
     .archetype {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--text-main);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .traits {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--gold);
       opacity: 0.92;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: 0.5px;
     }
 
     .divider {
-      width: 68px;
+      width: 64px;
       height: 1px;
       background: linear-gradient(to right, transparent, var(--gold), transparent);
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
 
     .bio {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-main);
-      margin-bottom: 16px;
+      margin-bottom: 13px;
       font-weight: 300;
     }
 
@@ -426,14 +444,14 @@
       text-align: left;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(231, 201, 136, 0.16);
-      border-radius: 14px;
-      padding: 13px 16px;
-      margin-bottom: 16px;
-      font-size: 13.5px;
+      border-radius: 13px;
+      padding: 11px 14px;
+      margin-bottom: 13px;
+      font-size: 13px;
     }
 
     .highlights p + p {
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .highlights strong {
@@ -445,9 +463,9 @@
       display: none;
       background: linear-gradient(145deg, rgba(231, 201, 136, 0.12), rgba(130, 88, 196, 0.16));
       border: 1px solid var(--gold-soft);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      border-radius: 13px;
+      padding: 11px 15px;
+      margin-bottom: 13px;
       text-align: center;
     }
 
@@ -456,14 +474,14 @@
     }
 
     .personal-note-text {
-      font-size: 14.5px;
+      font-size: 14px;
       font-style: italic;
       color: var(--text-main);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .personal-note-sender {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--gold);
       font-weight: 500;
     }
@@ -471,14 +489,14 @@
     .actions {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .btn {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -511,10 +529,10 @@
     }
 
     .card-footer {
-      margin-top: 14px;
-      font-size: 12px;
+      margin-top: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      opacity: 0.85;
+      opacity: 0.82;
     }
 
     .customiser {
@@ -523,9 +541,10 @@
       max-width: 440px;
       background: var(--card-bg);
       border: 1px solid var(--gold-soft);
-      border-radius: 24px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      scroll-margin-top: 16px;
     }
 
     .customiser.open {
@@ -537,23 +556,29 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .customiser-head-btns {
+      display: flex;
+      gap: 6px;
     }
 
     .customiser h2 {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--gold);
     }
 
     .customiser p {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .field {
-      margin-bottom: 13px;
+      margin-bottom: 11px;
       text-align: left;
     }
 
@@ -561,13 +586,13 @@
       display: block;
       font-size: 12px;
       color: var(--gold);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .field input,
     .field textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--gold-soft);
       background: rgba(255, 255, 255, 0.05);
@@ -585,7 +610,7 @@
 
     .field textarea {
       resize: vertical;
-      min-height: 80px;
+      min-height: 74px;
     }
 
     .editor-error {
@@ -605,7 +630,7 @@
     }
 
     .test-mode-note {
-      margin-top: 10px;
+      margin-top: 9px;
       font-size: 11.5px;
       color: var(--text-muted);
       text-align: center;
@@ -615,8 +640,8 @@
     .editor-actions {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .toast {
@@ -643,11 +668,21 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    @media (max-width: 480px) {
+      .gift-btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (min-width: 860px) {
+      .mobile-only-btn {
+        display: none;
+      }
+
       .card {
-        max-width: 900px;
-        grid-template-columns: 390px 1fr;
-        min-height: 555px;
+        max-width: 880px;
+        grid-template-columns: 375px 1fr;
+        min-height: 510px;
       }
 
       .art-wrapper {
@@ -658,37 +693,37 @@
       .art-fade {
         background: linear-gradient(
           to right,
-          transparent 75%,
+          transparent 76%,
           var(--card-bg) 100%
         );
       }
 
       .card-body {
-        padding: 26px 34px;
+        padding: 18px 28px;
       }
 
       .stage.editing {
-        max-width: 1180px;
+        max-width: 1160px;
         display: grid;
-        grid-template-columns: 1fr 360px;
+        grid-template-columns: 1fr 355px;
         align-items: start;
-        gap: 22px;
+        gap: 20px;
       }
 
       .stage.editing .card {
         max-width: none;
-        grid-template-columns: 345px 1fr;
-        min-height: 530px;
+        grid-template-columns: 340px 1fr;
+        min-height: 505px;
       }
 
       .stage.editing .card-body {
-        padding: 22px 26px;
+        padding: 18px 24px;
       }
 
       .stage.editing .customiser {
         max-width: none;
         position: sticky;
-        top: 20px;
+        top: 16px;
       }
     }
   </style>
@@ -718,7 +753,7 @@
 
     <article class="card" id="birthCard">
       <div class="art-wrapper">
-        <img id="cardArt" src="" alt="" />
+        <img id="cardArt" src="" alt="" crossorigin="anonymous" />
         <div class="art-placeholder" id="artPlaceholder">
           <div class="placeholder-ring">
             <div class="placeholder-star">&#10022;</div>
@@ -765,9 +800,14 @@
         </div>
 
         <div class="gift-footer-actions">
-          <button class="btn btn-secondary" id="shareGiftBtn" type="button">
-            Share This Keepsake Link
-          </button>
+          <div class="gift-btn-row">
+            <button class="btn btn-primary" id="downloadKeepsakeBtn" type="button">
+              Download Keepsake Image
+            </button>
+            <button class="btn btn-secondary" id="shareGiftBtn" type="button">
+              Share Keepsake Link
+            </button>
+          </div>
           <a class="discover-link" href="./">Discover your own birth month dog &rarr;</a>
         </div>
 
@@ -780,9 +820,12 @@
     <section class="customiser" id="customiserPanel">
       <div class="customiser-head">
         <h2>Personalise Gift</h2>
-        <button class="pill-btn" id="sampleBtn" type="button">Fill Sample</button>
+        <div class="customiser-head-btns">
+          <button class="pill-btn mobile-only-btn" id="scrollToCardBtn" type="button">&uarr; View Card</button>
+          <button class="pill-btn" id="sampleBtn" type="button">Fill Sample</button>
+        </div>
       </div>
-      <p>Type below and watch the card update live right beside you.</p>
+      <p>Type below and watch your personalised card update live.</p>
 
       <div class="field">
         <label for="occasionInput">Occasion</label>
@@ -851,8 +894,10 @@
     let allCards = [];
     let currentCard = null;
     let activeGiftUrl = "";
+    let activePersonal = { occasion: "", recipientName: "", personalMessage: "", signOff: "" };
     const preloadedImages = new Set();
 
+    const birthCard = document.getElementById('birthCard');
     const monthNav = document.getElementById('monthNav');
     const cardArt = document.getElementById('cardArt');
     const artPlaceholder = document.getElementById('artPlaceholder');
@@ -929,6 +974,13 @@
     }
 
     function applyPersonalisation(occasion, recipient, message, sender) {
+      activePersonal = {
+        occasion: occasion || "",
+        recipientName: recipient || "",
+        personalMessage: message || "",
+        signOff: sender || ""
+      };
+
       if (recipient) {
         displayOccasion.textContent = occasion || 'A Special Keepsake';
         displayRecipient.textContent = recipient;
@@ -1066,18 +1118,26 @@
       setTimeout(preloadAllImages, 400);
     }
 
+    // Personalisation Studio Logic
     const stage = document.getElementById('stage');
     const toggleBtn = document.getElementById('toggleCustomiserBtn');
     const closeEditorBtn = document.getElementById('closeEditorBtn');
     const panel = document.getElementById('customiserPanel');
     const checkoutBtn = document.getElementById('checkoutBtn');
 
-    function setEditorOpen(isOpen) {
+    function setEditorOpen(isOpen, scrollMobile = true) {
       panel.classList.toggle('open', isOpen);
       stage.classList.toggle('editing', isOpen);
       toggleBtn.textContent = isOpen
         ? 'Hide Personalisation Editor'
         : 'Personalise This Card as a Gift (A$4.95)';
+
+      // On mobile phones, smoothly scroll straight to the editor so it is unmistakable
+      if (isOpen && scrollMobile && window.innerWidth < 860) {
+        setTimeout(() => {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
     }
 
     toggleBtn.addEventListener('click', () => {
@@ -1085,7 +1145,14 @@
     });
 
     closeEditorBtn.addEventListener('click', () => {
-      setEditorOpen(false);
+      setEditorOpen(false, false);
+      if (window.innerWidth < 860) {
+        birthCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.getElementById('scrollToCardBtn').addEventListener('click', () => {
+      birthCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     function updatePreviewFromInputs() {
@@ -1166,12 +1233,229 @@
       }
       stage.classList.remove('editing');
       document.body.classList.add('recipient-mode');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     document.getElementById('exitPreviewBtn').addEventListener('click', () => {
       document.body.classList.remove('recipient-mode');
-      setEditorOpen(true);
+      setEditorOpen(true, false);
     });
+
+    // High-resolution Keepsake Image Generator (1080 x 1720 JPG)
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    async function downloadKeepsakeImage() {
+      if (!currentCard) return;
+      const btn = document.getElementById('downloadKeepsakeBtn');
+      const originalLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Creating Keepsake...";
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = currentCard.image;
+        });
+
+        const W = 1080;
+        const H = 1720;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Cosmic background gradient
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#211842');
+        bg.addColorStop(0.5, '#130f26');
+        bg.addColorStop(1, '#0d0b1d');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer gold border
+        ctx.strokeStyle = 'rgba(231, 201, 136, 0.38)';
+        ctx.lineWidth = 2;
+        drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 36);
+        ctx.stroke();
+
+        // Top month badge text
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#e7c988';
+        ctx.font = '600 24px Cinzel, Georgia, serif';
+        ctx.fillText(`${currentCard.month.toUpperCase()} BIRTH DOG`, W / 2, 86);
+
+        // Framed uncropped 2:3 dog portrait
+        const artW = 520;
+        const artH = 780;
+        const artX = (W - artW) / 2;
+        const artY = 112;
+
+        ctx.save();
+        drawRoundedRect(ctx, artX, artY, artW, artH, 26);
+        ctx.clip();
+        ctx.drawImage(img, artX, artY, artW, artH);
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(231, 201, 136, 0.45)';
+        ctx.lineWidth = 2;
+        drawRoundedRect(ctx, artX, artY, artW, artH, 26);
+        ctx.stroke();
+
+        let y = artY + artH + 56;
+
+        // Personal header (Occasion + Recipient)
+        if (activePersonal.recipientName) {
+          ctx.fillStyle = '#e7c988';
+          ctx.font = '500 22px Inter, sans-serif';
+          ctx.fillText((activePersonal.occasion || 'A SPECIAL KEEPSAKE').toUpperCase(), W / 2, y);
+          y += 48;
+
+          ctx.fillStyle = '#f6f1e7';
+          ctx.font = '600 44px Cinzel, Georgia, serif';
+          ctx.fillText(activePersonal.recipientName, W / 2, y);
+          y += 56;
+        }
+
+        // Breed & Archetype
+        ctx.fillStyle = '#e7c988';
+        ctx.font = '600 46px Cinzel, Georgia, serif';
+        ctx.fillText(currentCard.breed.toUpperCase(), W / 2, y);
+        y += 38;
+
+        ctx.fillStyle = '#f6f1e7';
+        ctx.font = '500 24px Inter, sans-serif';
+        ctx.fillText(currentCard.archetype.toUpperCase(), W / 2, y);
+        y += 36;
+
+        ctx.fillStyle = 'rgba(231, 201, 136, 0.92)';
+        ctx.font = '400 22px Inter, sans-serif';
+        ctx.fillText(currentCard.traits.join('  ·  '), W / 2, y);
+        y += 28;
+
+        // Subtle gold divider
+        const divGrad = ctx.createLinearGradient(W / 2 - 90, y, W / 2 + 90, y);
+        divGrad.addColorStop(0, 'rgba(231, 201, 136, 0)');
+        divGrad.addColorStop(0.5, 'rgba(231, 201, 136, 0.9)');
+        divGrad.addColorStop(1, 'rgba(231, 201, 136, 0)');
+        ctx.strokeStyle = divGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 90, y);
+        ctx.lineTo(W / 2 + 90, y);
+        ctx.stroke();
+        y += 42;
+
+        // Feel-good bio
+        ctx.fillStyle = '#f6f1e7';
+        ctx.font = '300 24px Inter, sans-serif';
+        const bioLines = wrapText(ctx, currentCard.bio, 860);
+        for (const line of bioLines) {
+          ctx.fillText(line, W / 2, y);
+          y += 34;
+        }
+        y += 24;
+
+        // Personal Note Box
+        if (activePersonal.personalMessage || activePersonal.signOff) {
+          ctx.font = 'italic 400 26px Inter, sans-serif';
+          const msgLines = activePersonal.personalMessage
+            ? wrapText(ctx, `"${activePersonal.personalMessage}"`, 780)
+            : [];
+          const boxHeight = 54 + (msgLines.length * 36) + (activePersonal.signOff ? 40 : 0);
+          const boxX = 100;
+          const boxW = W - 200;
+
+          ctx.fillStyle = 'rgba(231, 201, 136, 0.11)';
+          drawRoundedRect(ctx, boxX, y, boxW, boxHeight, 22);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(231, 201, 136, 0.35)';
+          ctx.lineWidth = 1.5;
+          drawRoundedRect(ctx, boxX, y, boxW, boxHeight, 22);
+          ctx.stroke();
+
+          let noteY = y + 48;
+          ctx.fillStyle = '#f6f1e7';
+          ctx.font = 'italic 400 26px Inter, sans-serif';
+          for (const line of msgLines) {
+            ctx.fillText(line, W / 2, noteY);
+            noteY += 36;
+          }
+
+          if (activePersonal.signOff) {
+            ctx.fillStyle = '#e7c988';
+            ctx.font = '500 24px Inter, sans-serif';
+            ctx.fillText(activePersonal.signOff, W / 2, noteY + 8);
+          }
+        }
+
+        // Subtle preview watermark if not a verified paid gift
+        if (document.body.classList.contains('recipient-mode') && !document.body.classList.contains('gift-mode')) {
+          ctx.fillStyle = 'rgba(231, 201, 136, 0.45)';
+          ctx.font = '600 22px Inter, sans-serif';
+          ctx.fillText('PREVIEW SAMPLE', W / 2, H - 92);
+        }
+
+        // Footer tagline
+        ctx.fillStyle = 'rgba(200, 191, 216, 0.72)';
+        ctx.font = '400 20px Inter, sans-serif';
+        ctx.fillText('Free to discover. Delightful to share. Personal to give.', W / 2, H - 54);
+
+        const safeName = (activePersonal.recipientName || currentCard.breed)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+
+        const link = document.createElement('a');
+        link.download = `${currentCard.slug}-${safeName}-keepsake.jpg`;
+        link.href = canvas.toDataURL('image/jpeg', 0.92);
+        link.click();
+        showToast('Keepsake image saved!');
+      } catch (err) {
+        showToast('Could not create keepsake image right now.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+      }
+    }
+
+    document.getElementById('downloadKeepsakeBtn').addEventListener('click', downloadKeepsakeImage);
 
     async function shareLink(url, title, text) {
       if (navigator.share) {
