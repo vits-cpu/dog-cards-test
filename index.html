@@ -69,7 +69,6 @@
       overflow-x: hidden;
     }
 
-    /* Top Navigation Bar */
     .topbar {
       width: 100%;
       max-width: 980px;
@@ -143,11 +142,10 @@
       background: rgba(231, 201, 136, 0.16);
     }
 
-    /* Status Banners */
     .status-banner {
       display: none;
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
@@ -181,7 +179,6 @@
       display: flex;
     }
 
-    /* Month Selector */
     .month-wrap {
       width: 100%;
       max-width: 760px;
@@ -230,7 +227,6 @@
       font-weight: 600;
     }
 
-    /* 3D Flip Card Stage */
     .card-stage {
       flex: 1;
       width: 100%;
@@ -273,7 +269,6 @@
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6), 0 0 42px rgba(130, 88, 196, 0.22);
     }
 
-    /* FRONT FACE: Cosmic Dog Artwork */
     .card-front {
       background: #140f28;
       border: 1.5px solid var(--gold-line);
@@ -407,7 +402,6 @@
       background: rgba(231, 201, 136, 0.65);
     }
 
-    /* BACK FACE: Warm Ivory Stationery */
     .card-back {
       transform: rotateY(180deg);
       background: var(--ivory);
@@ -436,7 +430,6 @@
       background: radial-gradient(circle at top, #fffdf8 0%, var(--ivory) 85%);
     }
 
-    /* High-contrast Personal Dedication Box (Top of Back) */
     .back-personal-header {
       display: none;
       background: #ffffff;
@@ -541,7 +534,6 @@
       font-weight: 600;
     }
 
-    /* High-contrast Personal Message Note Box (Bottom of Back) */
     .back-personal-note {
       display: none;
       background: #ffffff;
@@ -579,7 +571,6 @@
       margin-top: 4px;
     }
 
-    /* Below-card flip hint & actions */
     .flip-hint {
       display: inline-flex;
       align-items: center;
@@ -654,7 +645,6 @@
       padding-bottom: 1px;
     }
 
-    /* Send as a Gift Modal (Tidekind-style clean ivory dialog) */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -673,14 +663,14 @@
 
     .modal-box {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       max-height: 92dvh;
       overflow-y: auto;
       background: var(--ivory);
       color: var(--ink);
       border: 1.5px solid var(--gold);
       border-radius: 22px;
-      padding: 24px 24px 22px;
+      padding: 22px 24px 20px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
       position: relative;
     }
@@ -704,16 +694,16 @@
 
     .modal-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 600;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .modal-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-row {
@@ -723,7 +713,7 @@
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       text-align: left;
     }
 
@@ -740,7 +730,8 @@
       color: var(--ink);
     }
 
-    .char-count {
+    .char-count,
+    .field-hint {
       font-size: 11px;
       color: var(--ink-muted);
     }
@@ -748,7 +739,7 @@
     .field input,
     .field textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1.5px solid #d9ccb2;
       background: #ffffff;
@@ -765,7 +756,7 @@
 
     .field textarea {
       resize: vertical;
-      min-height: 82px;
+      min-height: 76px;
     }
 
     .modal-error {
@@ -787,7 +778,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .text-link-btn {
@@ -812,7 +803,7 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       transition: background 0.15s ease;
     }
 
@@ -827,13 +818,13 @@
 
     .modal-secondary-btn {
       width: 100%;
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
       border: 1.5px solid #1b1433;
       background: transparent;
       color: #1b1433;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -843,9 +834,9 @@
     }
 
     .modal-footnote {
-      margin-top: 12px;
+      margin-top: 10px;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-muted);
       line-height: 1.45;
     }
@@ -897,7 +888,6 @@
 </head>
 <body>
 
-  <!-- Top Bar -->
   <header class="topbar">
     <a class="brand" href="./">
       <span class="brand-star">&#10022;</span>
@@ -911,7 +901,6 @@
     </div>
   </header>
 
-  <!-- Preview Mode Banner -->
   <div class="status-banner" id="previewBanner">
     <span>Previewing your personalised gift! Flip the card to see both sides.</span>
     <div class="banner-btns">
@@ -920,27 +909,23 @@
     </div>
   </div>
 
-  <!-- Paid Success Banner -->
   <div class="status-banner success" id="giftSuccessBanner">
-    <span>Gift created! (Stripe Test Mode) Copy this permanent link to send.</span>
+    <span id="giftSuccessText">Gift created! (Stripe Test Mode) Copy this permanent link to send.</span>
     <div class="banner-btns">
       <button class="btn-gold" id="copyGiftLinkTopBtn" type="button" style="padding:6px 14px; font-size:12px;">Copy Gift Link</button>
       <a class="ghost-pill" href="./">Make Another</a>
     </div>
   </div>
 
-  <!-- 12-Month Picker -->
   <div class="month-wrap">
     <nav class="month-nav" id="monthNav" aria-label="Choose birth month"></nav>
   </div>
 
-  <!-- Main 3D Flip Card Stage -->
   <main class="card-stage">
 
     <div class="flip-scene" id="flipScene" role="button" tabindex="0" aria-label="Flip birth month dog card">
       <div class="flip-card" id="flipCard">
 
-        <!-- FRONT OF CARD -->
         <section class="card-face card-front">
           <img id="cardArt" src="" alt="" crossorigin="anonymous" />
           <div class="front-scrim"></div>
@@ -957,11 +942,9 @@
           </div>
         </section>
 
-        <!-- BACK OF CARD (Warm Ivory Stationery) -->
         <section class="card-face card-back">
           <div class="back-inner">
             <div>
-              <!-- High-contrast Dedication Box -->
               <div class="back-personal-header" id="backPersonalHeader">
                 <div class="back-occasion" id="displayOccasion">Happy Birthday</div>
                 <div class="back-recipient" id="displayRecipient">Sun</div>
@@ -981,7 +964,6 @@
             </div>
 
             <div>
-              <!-- High-contrast Personal Message Note -->
               <div class="back-personal-note" id="backPersonalNote">
                 <div class="back-note-text" id="displayMessage"></div>
                 <div class="back-note-sender" id="displaySender"></div>
@@ -995,19 +977,16 @@
       </div>
     </div>
 
-    <!-- Flip Cue -->
     <button class="flip-hint" id="flipHintBtn" type="button">
       <span>&#8635;</span>
       <span id="flipHintText">Click or swipe card to flip</span>
     </button>
 
-    <!-- Discovery Controls -->
     <div class="bottom-actions discovery-only-controls">
       <button class="btn-gold" id="openGiftBottomBtn" type="button">Personalise &amp; Send (A$4.95)</button>
       <button class="ghost-pill" id="shareFreeBtn" type="button">Share Free Card</button>
     </div>
 
-    <!-- Paid Gift / Preview Controls -->
     <div class="gift-only-controls">
       <div class="bottom-actions">
         <button class="btn-gold" id="downloadKeepsakeBtn" type="button">Download Keepsake Image</button>
@@ -1018,7 +997,6 @@
 
   </main>
 
-  <!-- Send as a Gift Modal (Tidekind-style crisp ivory popup) -->
   <div class="modal-backdrop" id="giftModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
@@ -1057,6 +1035,14 @@
         <textarea id="messageInput" maxlength="240" placeholder="I thought of you when I saw this."></textarea>
       </div>
 
+      <div class="field">
+        <div class="field-label-row">
+          <label for="recipientEmailInput">Recipient's email</label>
+          <span class="field-hint">Optional</span>
+        </div>
+        <input id="recipientEmailInput" type="email" maxlength="120" placeholder="Leave blank to send link yourself via text or WhatsApp" />
+      </div>
+
       <div class="modal-error" id="modalError"></div>
 
       <div class="modal-links-row">
@@ -1073,8 +1059,8 @@
       </button>
 
       <p class="modal-footnote">
-        Creates a permanent private flip-card link + downloadable keepsake image.
-        (Currently in Stripe Sandbox Test Mode: no real money is charged.)
+        We email the recipient automatically if you enter their email, plus give you a permanent share link &amp; keepsake image.
+        (Stripe Sandbox Test Mode: no real money is charged.)
       </p>
     </div>
   </div>
@@ -1110,6 +1096,7 @@
     const flipCard = document.getElementById('flipCard');
     const flipHintBtn = document.getElementById('flipHintBtn');
     const flipHintText = document.getElementById('flipHintText');
+    const giftSuccessText = document.getElementById('giftSuccessText');
 
     const cardArt = document.getElementById('cardArt');
     const monthBadge = document.getElementById('monthBadge');
@@ -1136,6 +1123,7 @@
     const recipientInput = document.getElementById('recipientInput');
     const senderInput = document.getElementById('senderInput');
     const messageInput = document.getElementById('messageInput');
+    const recipientEmailInput = document.getElementById('recipientEmailInput');
     const charCount = document.getElementById('charCount');
     const modalError = document.getElementById('modalError');
     const checkoutBtn = document.getElementById('checkoutBtn');
@@ -1172,7 +1160,6 @@
       setFlipped(!flipCard.classList.contains('is-flipped'));
     }
 
-    // Click and swipe to flip
     flipScene.addEventListener('click', toggleFlip);
     flipScene.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -1342,11 +1329,18 @@
 
         document.body.classList.add('gift-mode');
         if (sessionId) {
+          const sentTo = gift.emailSummary?.sentTo || [];
+          const emailErrors = gift.emailSummary?.emailErrors || [];
+          if (sentTo.length > 0) {
+            giftSuccessText.textContent = `Gift created & emailed to ${sentTo.join(', ')}! You can also copy the link below.`;
+          } else if (emailErrors.length > 0) {
+            giftSuccessText.textContent = `Gift created! Copy link below. (Email note: ${emailErrors[0]})`;
+          } else {
+            giftSuccessText.textContent = 'Gift created! (Stripe Test Mode) Copy this permanent link to send.';
+          }
           document.body.classList.add('gift-success');
-          // Show back immediately to the buyer right after payment so they verify their message
           setFlipped(true);
         } else {
-          // Recipients start on the gorgeous front face with a prompt to flip open
           setFlipped(false);
         }
       } catch (err) {
@@ -1382,7 +1376,6 @@
       setTimeout(preloadAllImages, 400);
     }
 
-    // Gift Modal Controls
     function openModal() {
       showModalError("");
       giftModal.classList.add('open');
@@ -1408,7 +1401,7 @@
       showModalError("");
     });
 
-    [occasionInput, recipientInput, senderInput].forEach((el) => {
+    [occasionInput, recipientInput, senderInput, recipientEmailInput].forEach((el) => {
       el.addEventListener('input', () => showModalError(""));
     });
 
@@ -1421,7 +1414,6 @@
       showModalError("");
     });
 
-    // Preview on back of card
     document.getElementById('previewFlipBtn').addEventListener('click', () => {
       if (!recipientInput.value.trim() && !messageInput.value.trim()) {
         document.getElementById('sampleBtn').click();
@@ -1447,14 +1439,19 @@
       setFlipped(false);
     });
 
-    // Real Stripe Test Mode Checkout
     checkoutBtn.addEventListener('click', async () => {
       showModalError("");
       const recipientName = recipientInput.value.trim();
       const personalMessage = messageInput.value.trim();
+      const recipientEmail = recipientEmailInput.value.trim();
 
       if (!recipientName && !personalMessage) {
         showModalError("Please enter a recipient name or personal note first (or tap Fill sample).");
+        return;
+      }
+
+      if (recipientEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
+        showModalError("Please enter a valid recipient email address (or leave it blank).");
         return;
       }
 
@@ -1472,7 +1469,8 @@
             occasion: occasionInput.value.trim() || 'Happy Birthday',
             recipientName,
             personalMessage,
-            signOff: senderInput.value.trim()
+            signOff: senderInput.value.trim(),
+            recipientEmail
           })
         });
 
@@ -1490,7 +1488,6 @@
       }
     });
 
-    // High-resolution Keepsake Image Generator (1080 x 1760 JPG with warm ivory bottom stationery)
     function drawRoundedRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -1549,7 +1546,6 @@
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // Cosmic background
         const bg = ctx.createLinearGradient(0, 0, 0, H);
         bg.addColorStop(0, '#221747');
         bg.addColorStop(0.55, '#120e25');
@@ -1557,19 +1553,16 @@
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
-        // Outer gold border
         ctx.strokeStyle = 'rgba(231, 201, 136, 0.42)';
         ctx.lineWidth = 2;
         drawRoundedRect(ctx, 26, 26, W - 52, H - 52, 34);
         ctx.stroke();
 
-        // Top month header
         ctx.textAlign = 'center';
         ctx.fillStyle = '#e7c988';
         ctx.font = '600 24px Cinzel, Georgia, serif';
         ctx.fillText(`${currentCard.month.toUpperCase()} BIRTH DOG`, W / 2, 80);
 
-        // Framed uncropped 2:3 dog portrait
         const artW = 490;
         const artH = 735;
         const artX = (W - artW) / 2;
@@ -1586,7 +1579,6 @@
         drawRoundedRect(ctx, artX, artY, artW, artH, 24);
         ctx.stroke();
 
-        // Warm Ivory Stationery Panel underneath (high contrast!)
         const panelX = 64;
         const panelY = artY + artH + 34;
         const panelW = W - 128;
@@ -1608,7 +1600,6 @@
 
         let y = panelY + 64;
 
-        // High-contrast Dedication Box
         if (activePersonal.recipientName) {
           const dedW = panelW - 120;
           const dedX = (W - dedW) / 2;
@@ -1633,7 +1624,6 @@
           y += dedH + 22;
         }
 
-        // Breed & Archetype
         ctx.fillStyle = '#947129';
         ctx.font = '600 22px Inter, sans-serif';
         ctx.fillText(`${currentCard.month.toUpperCase()}  ·  ${currentCard.breed.toUpperCase()}`, W / 2, y);
@@ -1649,7 +1639,6 @@
         ctx.fillText(currentCard.traits.join('  ·  '), W / 2, y);
         y += 40;
 
-        // Bio
         ctx.fillStyle = '#241c40';
         ctx.font = '500 28px "Cormorant Garamond", Georgia, serif';
         const bioLines = wrapText(ctx, currentCard.bio, panelW - 110);
@@ -1659,7 +1648,6 @@
         }
         y += 22;
 
-        // Personal Message Box
         if (activePersonal.personalMessage || activePersonal.signOff) {
           ctx.font = 'italic 600 30px "Cormorant Garamond", Georgia, serif';
           const msgLines = activePersonal.personalMessage
@@ -1690,14 +1678,12 @@
           }
         }
 
-        // Preview watermark if unpaid preview
         if (document.body.classList.contains('preview-mode') && !document.body.classList.contains('gift-mode')) {
           ctx.fillStyle = 'rgba(148, 113, 41, 0.55)';
           ctx.font = '600 20px Inter, sans-serif';
           ctx.fillText('PREVIEW SAMPLE', W / 2, panelY + panelH - 28);
         }
 
-        // Bottom cosmic tagline
         ctx.fillStyle = 'rgba(200, 191, 216, 0.78)';
         ctx.font = '400 20px Inter, sans-serif';
         ctx.fillText('Free to discover. Delightful to share. Personal to give.', W / 2, H - 30);
