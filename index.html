@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Birth Month Dog Cards | Discover Your Dog</title>
-  <meta name="description" content="Which dog breed matches your birth month? Discover your free celestial birth-month dog personality card, share with friends, or personalise as a keepsake gift." />
+  <meta name="description" content="Which dog breed matches your birth month? Flip your free celestial birth-month dog card, share with friends, or send a personalised keepsake gift." />
 
   <!-- Social Share Preview Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vits-cpu.github.io/dog-cards-test/" />
   <meta property="og:title" content="Which Dog Matches Your Birth Month?" />
-  <meta property="og:description" content="Discover your celestial birth-month dog personality card for free, share with friends, or personalise as a thoughtful keepsake." />
+  <meta property="og:description" content="Discover and flip your celestial birth-month dog card for free, or personalise it as a thoughtful keepsake gift." />
   <meta property="og:image" content="https://vits-cpu.github.io/dog-cards-test/february-chihuahua.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Which Dog Matches Your Birth Month?" />
-  <meta name="twitter:description" content="Discover your celestial birth-month dog personality card for free!" />
+  <meta name="twitter:description" content="Discover your celestial birth-month dog card for free!" />
   <meta name="twitter:image" content="https://vits-cpu.github.io/dog-cards-test/february-chihuahua.jpg" />
 
   <!-- Agentic Commerce structured data (updated dynamically per selected month) -->
@@ -23,26 +23,28 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Birth Month Dog Cards",
-    "description": "12 celestial feel-good birth-month dog personality cards. Free to discover and share, or personalise as a gift for A$4.95.",
+    "description": "12 celestial feel-good birth-month dog personality flip cards. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
     "url": "https://vits-cpu.github.io/dog-cards-test/"
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-deep: #0d0b1d;
-      --card-bg: #15112b;
+      --bg-deep: #0c0a1b;
+      --bg-glow: #221747;
       --gold: #e7c988;
-      --gold-soft: rgba(231, 201, 136, 0.28);
-      --text-main: #f6f1e7;
+      --gold-dark: #947129;
+      --gold-line: rgba(231, 201, 136, 0.48);
+      --ivory: #fcf7ec;
+      --ivory-soft: #f3e9d2;
+      --ink: #1b1433;
+      --ink-muted: #4c4266;
+      --text-light: #f6f1e7;
       --text-muted: #c8bfd8;
-      --success-bg: rgba(74, 222, 128, 0.12);
-      --success-border: rgba(74, 222, 128, 0.42);
-      --success-text: #bbf7d0;
     }
 
     * {
@@ -53,63 +55,167 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #211842 0%, var(--bg-deep) 68%);
-      color: var(--text-main);
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(124, 83, 194, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(231, 201, 136, 0.12), transparent 45%),
+        radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg-deep) 72%);
+      color: var(--text-light);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 14px 36px;
-      line-height: 1.5;
+      padding: 14px 16px 26px;
+      overflow-x: hidden;
     }
 
-    body.gift-mode,
-    body.recipient-mode {
-      justify-content: center;
-      padding: 14px 14px 24px;
-    }
-
-    .site-header {
+    /* Top Navigation Bar */
+    .topbar {
       width: 100%;
-      max-width: 900px;
-      text-align: center;
+      max-width: 980px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-light);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-star {
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gift-cta-pill {
+      background: var(--ivory);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .gift-cta-pill:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .ghost-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+      border: 1px solid rgba(231, 201, 136, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .ghost-pill:hover {
+      background: rgba(231, 201, 136, 0.16);
+    }
+
+    /* Status Banners */
+    .status-banner {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(252, 247, 236, 0.12);
+      border: 1px solid var(--gold-line);
+      border-radius: 14px;
+      padding: 9px 14px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--gold);
+    }
+
+    .status-banner.success {
+      background: rgba(74, 222, 128, 0.13);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .banner-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.preview-mode #previewBanner {
+      display: flex;
+    }
+
+    body.gift-success #giftSuccessBanner {
+      display: flex;
+    }
+
+    /* Month Selector */
+    .month-wrap {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       margin-bottom: 14px;
     }
 
-    .site-kicker {
-      font-size: 11px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 3px;
-    }
-
-    .site-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 21px;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      font-weight: 500;
+    body.gift-mode .month-wrap,
+    body.gift-mode #openGiftModalBtn,
+    body.preview-mode .month-wrap,
+    body.preview-mode #openGiftModalBtn {
+      display: none !important;
     }
 
     .month-nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .month-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(231, 201, 136, 0.22);
       color: var(--text-muted);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .month-btn:hover {
@@ -118,485 +224,535 @@
     }
 
     .month-btn.active {
-      background: linear-gradient(135deg, #f0d79a, #cfa75c);
+      background: linear-gradient(135deg, #f3dca4, #cfa75c);
       color: #161026;
       border-color: transparent;
       font-weight: 600;
     }
 
-    .status-banner {
-      display: none;
+    /* 3D Flip Card Stage */
+    .card-stage {
+      flex: 1;
       width: 100%;
-      max-width: 880px;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: rgba(231, 201, 136, 0.1);
-      border: 1px solid var(--gold-soft);
-      border-radius: 14px;
-      padding: 10px 15px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      color: var(--gold);
-    }
-
-    .status-banner.success {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
-    }
-
-    .banner-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    body.recipient-mode #recipientPreviewBanner {
-      display: flex;
-    }
-
-    body.gift-success #giftSuccessBanner {
-      display: flex;
-    }
-
-    body.recipient-mode .site-header,
-    body.recipient-mode .actions,
-    body.recipient-mode .customiser,
-    body.gift-mode .site-header,
-    body.gift-mode .actions,
-    body.gift-mode .customiser {
-      display: none !important;
-    }
-
-    .gift-footer-actions {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    body.gift-mode .gift-footer-actions,
-    body.recipient-mode .gift-footer-actions {
-      display: flex;
-    }
-
-    .gift-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .discover-link {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--gold);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(231, 201, 136, 0.4);
-      padding-bottom: 1px;
-      align-self: center;
-    }
-
-    .discover-link:hover {
-      border-bottom-color: var(--gold);
-    }
-
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--gold-soft);
-      color: var(--gold);
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 12px;
-      font-family: inherit;
-      transition: background 0.2s;
-      white-space: nowrap;
-    }
-
-    .pill-btn:hover {
-      background: rgba(231, 201, 136, 0.16);
-    }
-
-    .pill-btn.solid {
-      background: linear-gradient(135deg, #f0d79a, #cfa75c);
-      color: #161026;
-      border-color: transparent;
-      font-weight: 600;
-    }
-
-    .mobile-only-btn {
-      display: inline-block;
-    }
-
-    .stage {
-      width: 100%;
-      max-width: 880px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      border: 1px solid var(--gold-soft);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 38px rgba(130, 88, 196, 0.18);
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    .art-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.5;
-      background: radial-gradient(circle at center, #2d1f54 0%, #15112b 78%);
-      overflow: hidden;
-      display: flex;
       align-items: center;
       justify-content: center;
+      gap: 14px;
     }
 
-    .art-wrapper img {
+    .flip-scene {
+      width: min(385px, 90vw);
+      height: min(565px, 70dvh);
+      min-height: 495px;
+      perspective: 1500px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6), 0 0 42px rgba(130, 88, 196, 0.22);
+    }
+
+    /* FRONT FACE: Cosmic Dog Artwork */
+    .card-front {
+      background: #140f28;
+      border: 1.5px solid var(--gold-line);
+      pointer-events: auto;
+    }
+
+    .flip-card.is-flipped .card-front {
+      pointer-events: none;
+    }
+
+    .card-front img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 45%;
       display: block;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
 
-    .art-wrapper img.loading {
+    .card-front img.loading {
       opacity: 0.25;
     }
 
-    .art-placeholder {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 64px 28px 32px;
-      width: 100%;
-      height: 100%;
-      color: var(--gold);
+    .front-frame {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(231, 201, 136, 0.45);
+      border-radius: 15px;
+      pointer-events: none;
+      z-index: 2;
     }
 
-    .art-placeholder.visible {
-      display: flex;
-    }
-
-    .placeholder-ring {
-      width: 168px;
-      height: 168px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(231, 201, 136, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      margin-bottom: 16px;
-      background: rgba(231, 201, 136, 0.05);
-    }
-
-    .placeholder-star {
-      font-size: 28px;
-      margin-bottom: 6px;
-    }
-
-    .placeholder-breed {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 16px;
-      color: var(--text-main);
-    }
-
-    .placeholder-note {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      max-width: 240px;
-    }
-
-    .placeholder-file {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--gold);
-      opacity: 0.85;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .art-fade {
+    .front-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(13, 11, 29, 0.28) 0%,
-        transparent 20%,
-        transparent 74%,
-        var(--card-bg) 100%
+        rgba(12, 10, 27, 0.5) 0%,
+        transparent 22%,
+        transparent 66%,
+        rgba(12, 10, 27, 0.92) 100%
       );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .front-top {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 3;
       pointer-events: none;
     }
 
-    .top-badge {
-      position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(13, 11, 29, 0.72);
+    .month-tag {
+      background: rgba(12, 10, 27, 0.68);
       backdrop-filter: blur(6px);
-      border: 1px solid var(--gold-soft);
+      border: 1px solid rgba(231, 201, 136, 0.42);
       color: var(--gold);
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 2.2px;
       text-transform: uppercase;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      white-space: nowrap;
-      z-index: 2;
     }
 
-    .card-body {
-      padding: 12px 22px 22px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .personal-header {
+    .front-gift-ribbon {
       display: none;
-      margin-bottom: 10px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: rgba(231, 201, 136, 0.09);
-      border: 1px solid var(--gold-soft);
-    }
-
-    .personal-header.active {
-      display: block;
-    }
-
-    .personal-occasion {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--gold);
-      margin-bottom: 1px;
-    }
-
-    .personal-recipient {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 18px;
-      color: var(--text-main);
-    }
-
-    .breed-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 25px;
+      background: var(--ivory);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 1px;
-      color: var(--gold);
-      margin-bottom: 2px;
-    }
-
-    .archetype {
-      font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .traits {
-      font-size: 12.5px;
-      color: var(--gold);
-      opacity: 0.92;
-      margin-bottom: 12px;
       letter-spacing: 0.5px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      max-width: 92%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .divider {
-      width: 64px;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold), transparent);
-      margin: 0 auto 12px;
+    .front-gift-ribbon.active {
+      display: inline-block;
     }
 
-    .bio {
-      font-size: 14px;
-      color: var(--text-main);
-      margin-bottom: 13px;
-      font-weight: 300;
-    }
-
-    .highlights {
-      text-align: left;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(231, 201, 136, 0.16);
-      border-radius: 13px;
-      padding: 11px 14px;
-      margin-bottom: 13px;
-      font-size: 13px;
-    }
-
-    .highlights p + p {
-      margin-top: 6px;
-    }
-
-    .highlights strong {
-      color: var(--gold);
-      font-weight: 500;
-    }
-
-    .personal-note-box {
-      display: none;
-      background: linear-gradient(145deg, rgba(231, 201, 136, 0.12), rgba(130, 88, 196, 0.16));
-      border: 1px solid var(--gold-soft);
-      border-radius: 13px;
-      padding: 11px 15px;
-      margin-bottom: 13px;
+    .front-bottom {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      right: 22px;
       text-align: center;
+      z-index: 3;
+      pointer-events: none;
     }
 
-    .personal-note-box.active {
-      display: block;
-    }
-
-    .personal-note-text {
-      font-size: 14px;
-      font-style: italic;
-      color: var(--text-main);
+    .front-breed {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 27px;
+      font-weight: 600;
+      color: #fffaf0;
+      letter-spacing: 0.8px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
       margin-bottom: 4px;
     }
 
-    .personal-note-sender {
-      font-size: 12.5px;
+    .front-archetype {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
       color: var(--gold);
+    }
+
+    .front-archetype::before,
+    .front-archetype::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: rgba(231, 201, 136, 0.65);
+    }
+
+    /* BACK FACE: Warm Ivory Stationery */
+    .card-back {
+      transform: rotateY(180deg);
+      background: var(--ivory);
+      color: var(--ink);
+      border: 2px solid #d5b268;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .flip-card.is-flipped .card-back {
+      pointer-events: auto;
+    }
+
+    .back-inner {
+      flex: 1;
+      border: 1px solid rgba(180, 140, 62, 0.45);
+      border-radius: 14px;
+      padding: 16px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      overflow-y: auto;
+      background: radial-gradient(circle at top, #fffdf8 0%, var(--ivory) 85%);
+    }
+
+    /* High-contrast Personal Dedication Box (Top of Back) */
+    .back-personal-header {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #d6b267;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(27, 20, 51, 0.06);
+    }
+
+    .back-personal-header.active {
+      display: block;
+    }
+
+    .back-occasion {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 1px;
+    }
+
+    .back-recipient {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .back-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 2.1px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 2px;
+    }
+
+    .back-archetype {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .back-traits {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #6b4e8d;
+      letter-spacing: 0.4px;
+      margin-bottom: 9px;
+    }
+
+    .back-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #c29b4b;
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .back-ornament::before,
+    .back-ornament::after {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: rgba(194, 155, 75, 0.55);
+    }
+
+    .back-bio {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.42;
+      color: var(--ink);
+      margin-bottom: 10px;
       font-weight: 500;
     }
 
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .back-highlights {
+      text-align: left;
+      background: rgba(243, 233, 210, 0.58);
+      border: 1px solid rgba(194, 155, 75, 0.32);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #2c2348;
+      margin-bottom: 10px;
     }
 
-    .btn {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 11px;
-      font-size: 13.5px;
+    .back-highlights p + p {
+      margin-top: 5px;
+    }
+
+    .back-highlights strong {
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    /* High-contrast Personal Message Note Box (Bottom of Back) */
+    .back-personal-note {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #d6b267;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 14px rgba(27, 20, 51, 0.08);
+    }
+
+    .back-personal-note.active {
+      display: block;
+    }
+
+    .back-note-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.32;
+      margin-bottom: 4px;
+    }
+
+    .back-note-sender {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.4px;
+    }
+
+    .back-footer {
+      font-size: 10.5px;
+      color: #7c7194;
+      margin-top: 4px;
+    }
+
+    /* Below-card flip hint & actions */
+    .flip-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 10px;
+      transition: color 0.15s ease;
+    }
+
+    .flip-hint:hover {
+      color: var(--gold);
+    }
+
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3dca4, #cfa75c);
+      color: #161026;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      border: none;
-      transition: transform 0.15s, opacity 0.15s, background 0.2s;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
     }
 
-    .btn:active {
-      transform: scale(0.99);
+    .btn-gold:hover {
+      transform: translateY(-1px);
     }
 
-    .btn:disabled {
+    .btn-gold:disabled {
       opacity: 0.65;
       cursor: wait;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #f0d79a, #cfa75c);
-      color: #161026;
-    }
-
-    .btn-secondary {
-      background: transparent;
-      border: 1px solid var(--gold-soft);
-      color: var(--gold);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(231, 201, 136, 0.1);
-    }
-
-    .card-footer {
-      margin-top: 11px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      opacity: 0.82;
-    }
-
-    .customiser {
+    .gift-only-controls {
       display: none;
-      width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      border: 1px solid var(--gold-soft);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      scroll-margin-top: 16px;
-    }
-
-    .customiser.open {
-      display: block;
-    }
-
-    .customiser-head {
-      display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      margin-bottom: 6px;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .customiser-head-btns {
+    body.gift-mode .gift-only-controls,
+    body.preview-mode .gift-only-controls {
       display: flex;
-      gap: 6px;
     }
 
-    .customiser h2 {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 17px;
+    body.gift-mode .discovery-only-controls,
+    body.preview-mode .discovery-only-controls {
+      display: none;
+    }
+
+    .discover-link {
       color: var(--gold);
+      font-size: 12.5px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(231, 201, 136, 0.45);
+      padding-bottom: 1px;
     }
 
-    .customiser p {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
+    /* Send as a Gift Modal (Tidekind-style clean ivory dialog) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 7, 20, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--ivory);
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px 24px 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .field {
-      margin-bottom: 11px;
+      margin-bottom: 12px;
       text-align: left;
     }
 
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--gold);
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .char-count {
+      font-size: 11px;
+      color: var(--ink-muted);
     }
 
     .field input,
     .field textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid var(--gold-soft);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
+      border: 1.5px solid #d9ccb2;
+      background: #ffffff;
+      color: var(--ink);
       font-family: inherit;
       font-size: 14px;
       outline: none;
@@ -604,44 +760,94 @@
 
     .field input:focus,
     .field textarea:focus {
-      border-color: var(--gold);
-      background: rgba(255, 255, 255, 0.08);
+      border-color: #b58d3c;
     }
 
     .field textarea {
       resize: vertical;
-      min-height: 74px;
+      min-height: 82px;
     }
 
-    .editor-error {
+    .modal-error {
       display: none;
-      margin-top: 10px;
       font-size: 12.5px;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
       border-radius: 10px;
-      padding: 9px 12px;
-      text-align: left;
+      padding: 8px 11px;
+      margin-bottom: 12px;
     }
 
-    .editor-error.show {
+    .modal-error.show {
       display: block;
     }
 
-    .test-mode-note {
-      margin-top: 9px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      text-align: center;
-      opacity: 0.85;
+    .modal-links-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
-    .editor-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
+    .text-link-btn {
+      background: none;
+      border: none;
+      color: #231942;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .modal-primary-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: none;
+      background: #1b1433;
+      color: #fcf7ec;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 9px;
+      transition: background 0.15s ease;
+    }
+
+    .modal-primary-btn:hover {
+      background: #2b2050;
+    }
+
+    .modal-primary-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .modal-secondary-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #1b1433;
+      background: transparent;
+      color: #1b1433;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-secondary-btn:hover {
+      background: rgba(27, 20, 51, 0.06);
+    }
+
+    .modal-footnote {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
     }
 
     .toast {
@@ -669,207 +875,209 @@
     }
 
     @media (max-width: 480px) {
-      .gift-btn-row {
+      .brand {
+        font-size: 16px;
+      }
+
+      .gift-cta-pill {
+        padding: 8px 13px;
+        font-size: 12.5px;
+      }
+
+      .modal-row {
         grid-template-columns: 1fr;
       }
-    }
 
-    @media (min-width: 860px) {
-      .mobile-only-btn {
-        display: none;
-      }
-
-      .card {
-        max-width: 880px;
-        grid-template-columns: 375px 1fr;
-        min-height: 510px;
-      }
-
-      .art-wrapper {
-        aspect-ratio: auto;
-        height: 100%;
-      }
-
-      .art-fade {
-        background: linear-gradient(
-          to right,
-          transparent 76%,
-          var(--card-bg) 100%
-        );
-      }
-
-      .card-body {
-        padding: 18px 28px;
-      }
-
-      .stage.editing {
-        max-width: 1160px;
-        display: grid;
-        grid-template-columns: 1fr 355px;
-        align-items: start;
-        gap: 20px;
-      }
-
-      .stage.editing .card {
-        max-width: none;
-        grid-template-columns: 340px 1fr;
-        min-height: 505px;
-      }
-
-      .stage.editing .card-body {
-        padding: 18px 24px;
-      }
-
-      .stage.editing .customiser {
-        max-width: none;
-        position: sticky;
-        top: 16px;
+      .flip-scene {
+        height: min(545px, 68dvh);
+        min-height: 465px;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="status-banner" id="recipientPreviewBanner">
-    <span>Preview Mode: This is how your finished keepsake link will look to the recipient.</span>
-    <button class="pill-btn" id="exitPreviewBtn" type="button">Back to Editor</button>
-  </div>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-star">&#10022;</span>
+      <span>Birth Month Dogs</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="gift-cta-pill" id="openGiftModalBtn" type="button">
+        <span>&#127873;</span>
+        <span>Send as a gift</span>
+      </button>
+    </div>
+  </header>
 
-  <div class="status-banner success" id="giftSuccessBanner">
-    <span>Gift created! (Stripe Test Mode) Your permanent keepsake link is ready to share.</span>
-    <div class="banner-actions">
-      <button class="pill-btn solid" id="copyGiftLinkTopBtn" type="button">Copy Gift Link</button>
-      <a class="pill-btn" href="./" style="text-decoration:none;">Make Another Card</a>
+  <!-- Preview Mode Banner -->
+  <div class="status-banner" id="previewBanner">
+    <span>Previewing your personalised gift! Flip the card to see both sides.</span>
+    <div class="banner-btns">
+      <button class="ghost-pill" id="backToModalBtn" type="button">Edit or Pay A$4.95</button>
+      <button class="ghost-pill" id="exitPreviewBtn" type="button">Reset</button>
     </div>
   </div>
 
-  <header class="site-header">
-    <div class="site-kicker">Discover Your Birth Month Dog</div>
-    <h1 class="site-title">Which Dog Matches Your Birth Month?</h1>
+  <!-- Paid Success Banner -->
+  <div class="status-banner success" id="giftSuccessBanner">
+    <span>Gift created! (Stripe Test Mode) Copy this permanent link to send.</span>
+    <div class="banner-btns">
+      <button class="btn-gold" id="copyGiftLinkTopBtn" type="button" style="padding:6px 14px; font-size:12px;">Copy Gift Link</button>
+      <a class="ghost-pill" href="./">Make Another</a>
+    </div>
+  </div>
+
+  <!-- 12-Month Picker -->
+  <div class="month-wrap">
     <nav class="month-nav" id="monthNav" aria-label="Choose birth month"></nav>
-  </header>
+  </div>
 
-  <main class="stage" id="stage">
+  <!-- Main 3D Flip Card Stage -->
+  <main class="card-stage">
 
-    <article class="card" id="birthCard">
-      <div class="art-wrapper">
-        <img id="cardArt" src="" alt="" crossorigin="anonymous" />
-        <div class="art-placeholder" id="artPlaceholder">
-          <div class="placeholder-ring">
-            <div class="placeholder-star">&#10022;</div>
-            <div class="placeholder-breed" id="placeholderBreed">Breed</div>
+    <div class="flip-scene" id="flipScene" role="button" tabindex="0" aria-label="Flip birth month dog card">
+      <div class="flip-card" id="flipCard">
+
+        <!-- FRONT OF CARD -->
+        <section class="card-face card-front">
+          <img id="cardArt" src="" alt="" crossorigin="anonymous" />
+          <div class="front-scrim"></div>
+          <div class="front-frame"></div>
+
+          <div class="front-top">
+            <div class="month-tag" id="monthBadge">February Birth Dog</div>
+            <div class="front-gift-ribbon" id="frontGiftRibbon">Happy Birthday, Sarah</div>
           </div>
-          <div class="placeholder-note">Artwork coming soon! Upload this image file to GitHub and it appears automatically:</div>
-          <div class="placeholder-file" id="placeholderFile"></div>
-        </div>
-        <div class="art-fade"></div>
-        <div class="top-badge" id="monthBadge">February Birth Dog</div>
-      </div>
 
-      <div class="card-body">
-        <div class="personal-header" id="personalHeader">
-          <div class="personal-occasion" id="displayOccasion">Happy Birthday</div>
-          <div class="personal-recipient" id="displayRecipient">For Someone Special</div>
-        </div>
-
-        <h2 class="breed-title" id="breedTitle">Chihuahua</h2>
-        <div class="archetype" id="archetypeTitle">The Giant Heart</div>
-        <div class="traits" id="traitsLine">Devoted &middot; Spirited &middot; Full of Love</div>
-
-        <div class="divider"></div>
-
-        <p class="bio" id="bioText"></p>
-
-        <div class="highlights">
-          <p><strong>What people love about you:</strong> <span id="lovedForText"></span></p>
-          <p><strong>Happiness is:</strong> <span id="happinessText"></span></p>
-        </div>
-
-        <div class="personal-note-box" id="personalNoteBox">
-          <div class="personal-note-text" id="displayMessage"></div>
-          <div class="personal-note-sender" id="displaySender"></div>
-        </div>
-
-        <div class="actions">
-          <button class="btn btn-primary" id="toggleCustomiserBtn" type="button">
-            Personalise This Card as a Gift (A$4.95)
-          </button>
-          <button class="btn btn-secondary" id="shareBtn" type="button">
-            Share This Free Card
-          </button>
-        </div>
-
-        <div class="gift-footer-actions">
-          <div class="gift-btn-row">
-            <button class="btn btn-primary" id="downloadKeepsakeBtn" type="button">
-              Download Keepsake Image
-            </button>
-            <button class="btn btn-secondary" id="shareGiftBtn" type="button">
-              Share Keepsake Link
-            </button>
+          <div class="front-bottom">
+            <h1 class="front-breed" id="frontBreed">Chihuahua</h1>
+            <div class="front-archetype" id="frontArchetype">The Giant Heart</div>
           </div>
-          <a class="discover-link" href="./">Discover your own birth month dog &rarr;</a>
-        </div>
+        </section>
 
-        <div class="card-footer">
-          Free to discover. Delightful to share. Personal to give.
-        </div>
+        <!-- BACK OF CARD (Warm Ivory Stationery) -->
+        <section class="card-face card-back">
+          <div class="back-inner">
+            <div>
+              <!-- High-contrast Dedication Box -->
+              <div class="back-personal-header" id="backPersonalHeader">
+                <div class="back-occasion" id="displayOccasion">Happy Birthday</div>
+                <div class="back-recipient" id="displayRecipient">Sun</div>
+              </div>
+
+              <div class="back-kicker" id="backKicker">February &middot; Chihuahua</div>
+              <h2 class="back-archetype" id="backArchetype">The Giant Heart</h2>
+              <div class="back-traits" id="backTraits">Devoted &middot; Spirited &middot; Full of Love</div>
+              <div class="back-ornament">&#10022;</div>
+
+              <p class="back-bio" id="backBio"></p>
+
+              <div class="back-highlights">
+                <p><strong>What people love about you:</strong> <span id="lovedForText"></span></p>
+                <p><strong>Happiness is:</strong> <span id="happinessText"></span></p>
+              </div>
+            </div>
+
+            <div>
+              <!-- High-contrast Personal Message Note -->
+              <div class="back-personal-note" id="backPersonalNote">
+                <div class="back-note-text" id="displayMessage"></div>
+                <div class="back-note-sender" id="displaySender"></div>
+              </div>
+
+              <div class="back-footer">Free to discover &middot; Personal to give</div>
+            </div>
+          </div>
+        </section>
+
       </div>
-    </article>
+    </div>
 
-    <section class="customiser" id="customiserPanel">
-      <div class="customiser-head">
-        <h2>Personalise Gift</h2>
-        <div class="customiser-head-btns">
-          <button class="pill-btn mobile-only-btn" id="scrollToCardBtn" type="button">&uarr; View Card</button>
-          <button class="pill-btn" id="sampleBtn" type="button">Fill Sample</button>
-        </div>
+    <!-- Flip Cue -->
+    <button class="flip-hint" id="flipHintBtn" type="button">
+      <span>&#8635;</span>
+      <span id="flipHintText">Click or swipe card to flip</span>
+    </button>
+
+    <!-- Discovery Controls -->
+    <div class="bottom-actions discovery-only-controls">
+      <button class="btn-gold" id="openGiftBottomBtn" type="button">Personalise &amp; Send (A$4.95)</button>
+      <button class="ghost-pill" id="shareFreeBtn" type="button">Share Free Card</button>
+    </div>
+
+    <!-- Paid Gift / Preview Controls -->
+    <div class="gift-only-controls">
+      <div class="bottom-actions">
+        <button class="btn-gold" id="downloadKeepsakeBtn" type="button">Download Keepsake Image</button>
+        <button class="ghost-pill" id="shareGiftBtn" type="button">Share Keepsake Link</button>
       </div>
-      <p>Type below and watch your personalised card update live.</p>
-
-      <div class="field">
-        <label for="occasionInput">Occasion</label>
-        <input id="occasionInput" type="text" value="Happy Birthday" placeholder="e.g. Happy 40th Birthday" />
-      </div>
-
-      <div class="field">
-        <label for="recipientInput">Recipient's Name</label>
-        <input id="recipientInput" type="text" placeholder="e.g. For Sarah" />
-      </div>
-
-      <div class="field">
-        <label for="messageInput">Personal Message</label>
-        <textarea id="messageInput" placeholder="Write a warm note they will want to keep..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="senderInput">Sign-off</label>
-        <input id="senderInput" type="text" placeholder="e.g. With love, Vit" />
-      </div>
-
-      <div class="editor-error" id="editorError"></div>
-
-      <div class="editor-actions">
-        <button class="btn btn-primary" id="checkoutBtn" type="button">
-          Pay A$4.95 &amp; Create Gift Link
-        </button>
-        <button class="btn btn-secondary" id="previewRecipientBtn" type="button">
-          Preview Final Gift Card
-        </button>
-        <button class="btn btn-secondary" id="resetBtn" type="button">
-          Reset to Free Card View
-        </button>
-        <button class="btn btn-secondary" id="closeEditorBtn" type="button">
-          Close Editor
-        </button>
-      </div>
-
-      <div class="test-mode-note">
-        Stripe Sandbox Test Mode: no real money is charged.
-      </div>
-    </section>
+      <a class="discover-link" href="./">Discover your own birth month dog &rarr;</a>
+    </div>
 
   </main>
+
+  <!-- Send as a Gift Modal (Tidekind-style crisp ivory popup) -->
+  <div class="modal-backdrop" id="giftModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
+
+      <h2 class="modal-title" id="modalTitle">Send as a gift</h2>
+      <p class="modal-sub" id="modalSub">Add a personal message to the back of this February Chihuahua card.</p>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label for="occasionInput">Occasion</label>
+        </div>
+        <input id="occasionInput" type="text" value="Happy Birthday" maxlength="50" placeholder="e.g. Happy Birthday" />
+      </div>
+
+      <div class="modal-row">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="recipientInput">To</label>
+          </div>
+          <input id="recipientInput" type="text" maxlength="40" placeholder="Their name" />
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="senderInput">From</label>
+          </div>
+          <input id="senderInput" type="text" maxlength="40" placeholder="Your name" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label for="messageInput">Your note</label>
+          <span class="char-count" id="charCount">0 / 240</span>
+        </div>
+        <textarea id="messageInput" maxlength="240" placeholder="I thought of you when I saw this."></textarea>
+      </div>
+
+      <div class="modal-error" id="modalError"></div>
+
+      <div class="modal-links-row">
+        <button class="text-link-btn" id="previewFlipBtn" type="button">Preview on back of card</button>
+        <button class="text-link-btn" id="sampleBtn" type="button">Fill sample</button>
+      </div>
+
+      <button class="modal-primary-btn" id="checkoutBtn" type="button">
+        Pay A$4.95 &amp; Create Gift Link
+      </button>
+
+      <button class="modal-secondary-btn" id="cancelModalBtn" type="button">
+        Keep Browsing Free Cards
+      </button>
+
+      <p class="modal-footnote">
+        Creates a permanent private flip-card link + downloadable keepsake image.
+        (Currently in Stripe Sandbox Test Mode: no real money is charged.)
+      </p>
+    </div>
+  </div>
 
   <div class="toast" id="toast">Link copied to clipboard!</div>
 
@@ -897,34 +1105,43 @@
     let activePersonal = { occasion: "", recipientName: "", personalMessage: "", signOff: "" };
     const preloadedImages = new Set();
 
-    const birthCard = document.getElementById('birthCard');
     const monthNav = document.getElementById('monthNav');
+    const flipScene = document.getElementById('flipScene');
+    const flipCard = document.getElementById('flipCard');
+    const flipHintBtn = document.getElementById('flipHintBtn');
+    const flipHintText = document.getElementById('flipHintText');
+
     const cardArt = document.getElementById('cardArt');
-    const artPlaceholder = document.getElementById('artPlaceholder');
-    const placeholderBreed = document.getElementById('placeholderBreed');
-    const placeholderFile = document.getElementById('placeholderFile');
     const monthBadge = document.getElementById('monthBadge');
-    const breedTitle = document.getElementById('breedTitle');
-    const archetypeTitle = document.getElementById('archetypeTitle');
-    const traitsLine = document.getElementById('traitsLine');
-    const bioText = document.getElementById('bioText');
-    const lovedForText = document.getElementById('lovedForText');
-    const happinessText = document.getElementById('happinessText');
-    const productSchema = document.getElementById('productSchema');
-    const toast = document.getElementById('toast');
-    const editorError = document.getElementById('editorError');
+    const frontGiftRibbon = document.getElementById('frontGiftRibbon');
+    const frontBreed = document.getElementById('frontBreed');
+    const frontArchetype = document.getElementById('frontArchetype');
 
-    const occasionInput = document.getElementById('occasionInput');
-    const recipientInput = document.getElementById('recipientInput');
-    const messageInput = document.getElementById('messageInput');
-    const senderInput = document.getElementById('senderInput');
-
-    const personalHeader = document.getElementById('personalHeader');
+    const backPersonalHeader = document.getElementById('backPersonalHeader');
     const displayOccasion = document.getElementById('displayOccasion');
     const displayRecipient = document.getElementById('displayRecipient');
-    const personalNoteBox = document.getElementById('personalNoteBox');
+    const backKicker = document.getElementById('backKicker');
+    const backArchetype = document.getElementById('backArchetype');
+    const backTraits = document.getElementById('backTraits');
+    const backBio = document.getElementById('backBio');
+    const lovedForText = document.getElementById('lovedForText');
+    const happinessText = document.getElementById('happinessText');
+    const backPersonalNote = document.getElementById('backPersonalNote');
     const displayMessage = document.getElementById('displayMessage');
     const displaySender = document.getElementById('displaySender');
+
+    const giftModal = document.getElementById('giftModal');
+    const modalSub = document.getElementById('modalSub');
+    const occasionInput = document.getElementById('occasionInput');
+    const recipientInput = document.getElementById('recipientInput');
+    const senderInput = document.getElementById('senderInput');
+    const messageInput = document.getElementById('messageInput');
+    const charCount = document.getElementById('charCount');
+    const modalError = document.getElementById('modalError');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    const productSchema = document.getElementById('productSchema');
+    const toast = document.getElementById('toast');
 
     function showToast(text) {
       toast.textContent = text;
@@ -932,15 +1149,54 @@
       setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    function showEditorError(msg) {
+    function showModalError(msg) {
       if (!msg) {
-        editorError.textContent = "";
-        editorError.classList.remove('show');
+        modalError.textContent = "";
+        modalError.classList.remove('show');
         return;
       }
-      editorError.textContent = msg;
-      editorError.classList.add('show');
+      modalError.textContent = msg;
+      modalError.classList.add('show');
     }
+
+    function setFlipped(flipped) {
+      flipCard.classList.toggle('is-flipped', flipped);
+      if (document.body.classList.contains('gift-mode') && !flipped) {
+        flipHintText.textContent = 'Click or swipe to flip & read your message';
+      } else {
+        flipHintText.textContent = flipped ? 'Click or swipe to see front' : 'Click or swipe card to flip';
+      }
+    }
+
+    function toggleFlip() {
+      setFlipped(!flipCard.classList.contains('is-flipped'));
+    }
+
+    // Click and swipe to flip
+    flipScene.addEventListener('click', toggleFlip);
+    flipScene.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+    flipHintBtn.addEventListener('click', toggleFlip);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    flipScene.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    flipScene.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
 
     function preloadAllImages() {
       allCards.forEach((card) => {
@@ -982,19 +1238,23 @@
       };
 
       if (recipient) {
-        displayOccasion.textContent = occasion || 'A Special Keepsake';
+        const occText = occasion || 'A Special Keepsake';
+        displayOccasion.textContent = occText;
         displayRecipient.textContent = recipient;
-        personalHeader.classList.add('active');
+        backPersonalHeader.classList.add('active');
+        frontGiftRibbon.textContent = `${occText}: ${recipient}`;
+        frontGiftRibbon.classList.add('active');
       } else {
-        personalHeader.classList.remove('active');
+        backPersonalHeader.classList.remove('active');
+        frontGiftRibbon.classList.remove('active');
       }
 
       if (message || sender) {
         displayMessage.textContent = message ? `"${message}"` : '';
         displaySender.textContent = sender || '';
-        personalNoteBox.classList.add('active');
+        backPersonalNote.classList.add('active');
       } else {
-        personalNoteBox.classList.remove('active');
+        backPersonalNote.classList.remove('active');
       }
     }
 
@@ -1007,28 +1267,23 @@
       });
 
       monthBadge.textContent = `${card.month} Birth Dog`;
-      breedTitle.textContent = card.breed;
-      archetypeTitle.textContent = card.archetype;
-      traitsLine.innerHTML = card.traits.join(' &middot; ');
-      bioText.textContent = card.bio;
+      frontBreed.textContent = card.breed;
+      frontArchetype.textContent = card.archetype;
+
+      backKicker.innerHTML = `${card.month} &middot; ${card.breed}`;
+      backArchetype.textContent = card.archetype;
+      backTraits.innerHTML = card.traits.join(' &middot; ');
+      backBio.textContent = card.bio;
       lovedForText.textContent = card.lovedFor;
       happinessText.textContent = card.happinessIs;
+
+      modalSub.textContent = `Add a personal touch to the back of this ${card.month} ${card.breed} card.`;
       document.title = `${card.month} Birth Dog: ${card.breed} | ${card.archetype}`;
 
-      placeholderBreed.textContent = card.breed;
-      placeholderFile.textContent = card.image;
-      cardArt.style.display = 'block';
-      artPlaceholder.classList.remove('visible');
       cardArt.alt = `${card.month} Birth Dog: ${card.breed} celestial illustration`;
-
       cardArt.classList.add('loading');
       cardArt.onload = () => cardArt.classList.remove('loading');
-      cardArt.onerror = () => {
-        cardArt.classList.remove('loading');
-        cardArt.style.display = 'none';
-        artPlaceholder.classList.add('visible');
-      };
-
+      cardArt.onerror = () => cardArt.classList.remove('loading');
       cardArt.src = card.image;
 
       if (updateUrl && window.location.protocol !== 'file:') {
@@ -1051,7 +1306,10 @@
         btn.dataset.slug = card.slug;
         btn.textContent = card.shortMonth;
         btn.title = `${card.month}: ${card.breed}`;
-        btn.addEventListener('click', () => renderCard(card.slug));
+        btn.addEventListener('click', () => {
+          setFlipped(false);
+          renderCard(card.slug);
+        });
         monthNav.appendChild(btn);
       });
     }
@@ -1085,6 +1343,11 @@
         document.body.classList.add('gift-mode');
         if (sessionId) {
           document.body.classList.add('gift-success');
+          // Show back immediately to the buyer right after payment so they verify their message
+          setFlipped(true);
+        } else {
+          // Recipients start on the gorgeous front face with a prompt to flip open
+          setFlipped(false);
         }
       } catch (err) {
         showToast('Could not connect to the gift server.');
@@ -1115,83 +1378,83 @@
 
       const requestedMonth = (params.get('month') || 'february').toLowerCase();
       renderCard(requestedMonth, false);
+      setFlipped(false);
       setTimeout(preloadAllImages, 400);
     }
 
-    // Personalisation Studio Logic
-    const stage = document.getElementById('stage');
-    const toggleBtn = document.getElementById('toggleCustomiserBtn');
-    const closeEditorBtn = document.getElementById('closeEditorBtn');
-    const panel = document.getElementById('customiserPanel');
-    const checkoutBtn = document.getElementById('checkoutBtn');
-
-    function setEditorOpen(isOpen, scrollMobile = true) {
-      panel.classList.toggle('open', isOpen);
-      stage.classList.toggle('editing', isOpen);
-      toggleBtn.textContent = isOpen
-        ? 'Hide Personalisation Editor'
-        : 'Personalise This Card as a Gift (A$4.95)';
-
-      // On mobile phones, smoothly scroll straight to the editor so it is unmistakable
-      if (isOpen && scrollMobile && window.innerWidth < 860) {
-        setTimeout(() => {
-          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 60);
-      }
+    // Gift Modal Controls
+    function openModal() {
+      showModalError("");
+      giftModal.classList.add('open');
+      giftModal.setAttribute('aria-hidden', 'false');
     }
 
-    toggleBtn.addEventListener('click', () => {
-      setEditorOpen(!panel.classList.contains('open'));
+    function closeModal() {
+      giftModal.classList.remove('open');
+      giftModal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('openGiftModalBtn').addEventListener('click', openModal);
+    document.getElementById('openGiftBottomBtn').addEventListener('click', openModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+    giftModal.addEventListener('click', (e) => {
+      if (e.target === giftModal) closeModal();
     });
 
-    closeEditorBtn.addEventListener('click', () => {
-      setEditorOpen(false, false);
-      if (window.innerWidth < 860) {
-        birthCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    messageInput.addEventListener('input', () => {
+      charCount.textContent = `${messageInput.value.length} / 240`;
+      showModalError("");
+    });
+
+    [occasionInput, recipientInput, senderInput].forEach((el) => {
+      el.addEventListener('input', () => showModalError(""));
+    });
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      occasionInput.value = 'Happy Birthday';
+      recipientInput.value = 'Sun';
+      senderInput.value = 'With love, Vit';
+      messageInput.value = 'Thank you for filling every room with warmth and laughter. Have a wonderful day!';
+      charCount.textContent = `${messageInput.value.length} / 240`;
+      showModalError("");
+    });
+
+    // Preview on back of card
+    document.getElementById('previewFlipBtn').addEventListener('click', () => {
+      if (!recipientInput.value.trim() && !messageInput.value.trim()) {
+        document.getElementById('sampleBtn').click();
       }
-    });
-
-    document.getElementById('scrollToCardBtn').addEventListener('click', () => {
-      birthCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    function updatePreviewFromInputs() {
-      showEditorError("");
       applyPersonalisation(
         occasionInput.value.trim(),
         recipientInput.value.trim(),
         messageInput.value.trim(),
         senderInput.value.trim()
       );
-    }
-
-    [occasionInput, recipientInput, messageInput, senderInput].forEach((el) => {
-      el.addEventListener('input', updatePreviewFromInputs);
+      closeModal();
+      document.body.classList.add('preview-mode');
+      setFlipped(true);
     });
 
-    document.getElementById('sampleBtn').addEventListener('click', () => {
-      occasionInput.value = 'Happy Birthday';
-      recipientInput.value = 'For Sarah';
-      messageInput.value = 'Thank you for filling every room with warmth and laughter. Wishing you a wonderful year ahead!';
-      senderInput.value = 'With love, Vit';
-      updatePreviewFromInputs();
+    document.getElementById('backToModalBtn').addEventListener('click', () => {
+      openModal();
     });
 
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      recipientInput.value = '';
-      messageInput.value = '';
-      senderInput.value = '';
-      occasionInput.value = 'Happy Birthday';
-      updatePreviewFromInputs();
+    document.getElementById('exitPreviewBtn').addEventListener('click', () => {
+      document.body.classList.remove('preview-mode');
+      applyPersonalisation("", "", "", "");
+      setFlipped(false);
     });
 
+    // Real Stripe Test Mode Checkout
     checkoutBtn.addEventListener('click', async () => {
-      showEditorError("");
+      showModalError("");
       const recipientName = recipientInput.value.trim();
       const personalMessage = messageInput.value.trim();
 
       if (!recipientName && !personalMessage) {
-        showEditorError("Please enter a recipient name or personal message first (or tap Fill Sample).");
+        showModalError("Please enter a recipient name or personal note first (or tap Fill sample).");
         return;
       }
 
@@ -1221,27 +1484,13 @@
 
         window.location.href = data.checkoutUrl;
       } catch (err) {
-        showEditorError(err.message || 'Something went wrong connecting to the payment server.');
+        showModalError(err.message || 'Could not connect to the payment server.');
         checkoutBtn.disabled = false;
         checkoutBtn.textContent = originalText;
       }
     });
 
-    document.getElementById('previewRecipientBtn').addEventListener('click', () => {
-      if (!recipientInput.value.trim() && !messageInput.value.trim()) {
-        document.getElementById('sampleBtn').click();
-      }
-      stage.classList.remove('editing');
-      document.body.classList.add('recipient-mode');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    document.getElementById('exitPreviewBtn').addEventListener('click', () => {
-      document.body.classList.remove('recipient-mode');
-      setEditorOpen(true, false);
-    });
-
-    // High-resolution Keepsake Image Generator (1080 x 1720 JPG)
+    // High-resolution Keepsake Image Generator (1080 x 1760 JPG with warm ivory bottom stationery)
     function drawRoundedRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -1294,148 +1543,164 @@
         });
 
         const W = 1080;
-        const H = 1720;
+        const H = 1760;
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // Cosmic background gradient
+        // Cosmic background
         const bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, '#211842');
-        bg.addColorStop(0.5, '#130f26');
-        bg.addColorStop(1, '#0d0b1d');
+        bg.addColorStop(0, '#221747');
+        bg.addColorStop(0.55, '#120e25');
+        bg.addColorStop(1, '#0c0a1b');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
         // Outer gold border
-        ctx.strokeStyle = 'rgba(231, 201, 136, 0.38)';
+        ctx.strokeStyle = 'rgba(231, 201, 136, 0.42)';
         ctx.lineWidth = 2;
-        drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 36);
+        drawRoundedRect(ctx, 26, 26, W - 52, H - 52, 34);
         ctx.stroke();
 
-        // Top month badge text
+        // Top month header
         ctx.textAlign = 'center';
         ctx.fillStyle = '#e7c988';
         ctx.font = '600 24px Cinzel, Georgia, serif';
-        ctx.fillText(`${currentCard.month.toUpperCase()} BIRTH DOG`, W / 2, 86);
+        ctx.fillText(`${currentCard.month.toUpperCase()} BIRTH DOG`, W / 2, 80);
 
         // Framed uncropped 2:3 dog portrait
-        const artW = 520;
-        const artH = 780;
+        const artW = 490;
+        const artH = 735;
         const artX = (W - artW) / 2;
-        const artY = 112;
+        const artY = 102;
 
         ctx.save();
-        drawRoundedRect(ctx, artX, artY, artW, artH, 26);
+        drawRoundedRect(ctx, artX, artY, artW, artH, 24);
         ctx.clip();
         ctx.drawImage(img, artX, artY, artW, artH);
         ctx.restore();
 
-        ctx.strokeStyle = 'rgba(231, 201, 136, 0.45)';
+        ctx.strokeStyle = 'rgba(231, 201, 136, 0.55)';
         ctx.lineWidth = 2;
-        drawRoundedRect(ctx, artX, artY, artW, artH, 26);
+        drawRoundedRect(ctx, artX, artY, artW, artH, 24);
         ctx.stroke();
 
-        let y = artY + artH + 56;
+        // Warm Ivory Stationery Panel underneath (high contrast!)
+        const panelX = 64;
+        const panelY = artY + artH + 34;
+        const panelW = W - 128;
+        const panelH = H - panelY - 66;
 
-        // Personal header (Occasion + Recipient)
+        ctx.fillStyle = '#fcf7ec';
+        drawRoundedRect(ctx, panelX, panelY, panelW, panelH, 28);
+        ctx.fill();
+
+        ctx.strokeStyle = '#d5b268';
+        ctx.lineWidth = 3;
+        drawRoundedRect(ctx, panelX, panelY, panelW, panelH, 28);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(180, 140, 62, 0.42)';
+        ctx.lineWidth = 1.5;
+        drawRoundedRect(ctx, panelX + 14, panelY + 14, panelW - 28, panelH - 28, 20);
+        ctx.stroke();
+
+        let y = panelY + 64;
+
+        // High-contrast Dedication Box
         if (activePersonal.recipientName) {
-          ctx.fillStyle = '#e7c988';
-          ctx.font = '500 22px Inter, sans-serif';
-          ctx.fillText((activePersonal.occasion || 'A SPECIAL KEEPSAKE').toUpperCase(), W / 2, y);
-          y += 48;
+          const dedW = panelW - 120;
+          const dedX = (W - dedW) / 2;
+          const dedH = 104;
 
-          ctx.fillStyle = '#f6f1e7';
-          ctx.font = '600 44px Cinzel, Georgia, serif';
-          ctx.fillText(activePersonal.recipientName, W / 2, y);
-          y += 56;
+          ctx.fillStyle = '#ffffff';
+          drawRoundedRect(ctx, dedX, y - 34, dedW, dedH, 18);
+          ctx.fill();
+          ctx.strokeStyle = '#d6b267';
+          ctx.lineWidth = 2;
+          drawRoundedRect(ctx, dedX, y - 34, dedW, dedH, 18);
+          ctx.stroke();
+
+          ctx.fillStyle = '#947129';
+          ctx.font = '600 20px Inter, sans-serif';
+          ctx.fillText((activePersonal.occasion || 'A SPECIAL KEEPSAKE').toUpperCase(), W / 2, y + 4);
+
+          ctx.fillStyle = '#1b1433';
+          ctx.font = '600 38px Cinzel, Georgia, serif';
+          ctx.fillText(activePersonal.recipientName, W / 2, y + 50);
+
+          y += dedH + 22;
         }
 
         // Breed & Archetype
-        ctx.fillStyle = '#e7c988';
-        ctx.font = '600 46px Cinzel, Georgia, serif';
-        ctx.fillText(currentCard.breed.toUpperCase(), W / 2, y);
-        y += 38;
+        ctx.fillStyle = '#947129';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText(`${currentCard.month.toUpperCase()}  ·  ${currentCard.breed.toUpperCase()}`, W / 2, y);
+        y += 48;
 
-        ctx.fillStyle = '#f6f1e7';
-        ctx.font = '500 24px Inter, sans-serif';
-        ctx.fillText(currentCard.archetype.toUpperCase(), W / 2, y);
+        ctx.fillStyle = '#1b1433';
+        ctx.font = '600 50px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(currentCard.archetype, W / 2, y);
         y += 36;
 
-        ctx.fillStyle = 'rgba(231, 201, 136, 0.92)';
-        ctx.font = '400 22px Inter, sans-serif';
+        ctx.fillStyle = '#6b4e8d';
+        ctx.font = '500 22px Inter, sans-serif';
         ctx.fillText(currentCard.traits.join('  ·  '), W / 2, y);
-        y += 28;
+        y += 40;
 
-        // Subtle gold divider
-        const divGrad = ctx.createLinearGradient(W / 2 - 90, y, W / 2 + 90, y);
-        divGrad.addColorStop(0, 'rgba(231, 201, 136, 0)');
-        divGrad.addColorStop(0.5, 'rgba(231, 201, 136, 0.9)');
-        divGrad.addColorStop(1, 'rgba(231, 201, 136, 0)');
-        ctx.strokeStyle = divGrad;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 90, y);
-        ctx.lineTo(W / 2 + 90, y);
-        ctx.stroke();
-        y += 42;
-
-        // Feel-good bio
-        ctx.fillStyle = '#f6f1e7';
-        ctx.font = '300 24px Inter, sans-serif';
-        const bioLines = wrapText(ctx, currentCard.bio, 860);
+        // Bio
+        ctx.fillStyle = '#241c40';
+        ctx.font = '500 28px "Cormorant Garamond", Georgia, serif';
+        const bioLines = wrapText(ctx, currentCard.bio, panelW - 110);
         for (const line of bioLines) {
           ctx.fillText(line, W / 2, y);
-          y += 34;
+          y += 36;
         }
-        y += 24;
+        y += 22;
 
-        // Personal Note Box
+        // Personal Message Box
         if (activePersonal.personalMessage || activePersonal.signOff) {
-          ctx.font = 'italic 400 26px Inter, sans-serif';
+          ctx.font = 'italic 600 30px "Cormorant Garamond", Georgia, serif';
           const msgLines = activePersonal.personalMessage
-            ? wrapText(ctx, `"${activePersonal.personalMessage}"`, 780)
+            ? wrapText(ctx, `"${activePersonal.personalMessage}"`, panelW - 170)
             : [];
-          const boxHeight = 54 + (msgLines.length * 36) + (activePersonal.signOff ? 40 : 0);
-          const boxX = 100;
-          const boxW = W - 200;
+          const noteH = 44 + (msgLines.length * 38) + (activePersonal.signOff ? 40 : 0);
+          const noteW = panelW - 110;
+          const noteX = (W - noteW) / 2;
 
-          ctx.fillStyle = 'rgba(231, 201, 136, 0.11)';
-          drawRoundedRect(ctx, boxX, y, boxW, boxHeight, 22);
+          ctx.fillStyle = '#ffffff';
+          drawRoundedRect(ctx, noteX, y, noteW, noteH, 18);
           ctx.fill();
-
-          ctx.strokeStyle = 'rgba(231, 201, 136, 0.35)';
-          ctx.lineWidth = 1.5;
-          drawRoundedRect(ctx, boxX, y, boxW, boxHeight, 22);
+          ctx.strokeStyle = '#d6b267';
+          ctx.lineWidth = 2;
+          drawRoundedRect(ctx, noteX, y, noteW, noteH, 18);
           ctx.stroke();
 
-          let noteY = y + 48;
-          ctx.fillStyle = '#f6f1e7';
-          ctx.font = 'italic 400 26px Inter, sans-serif';
+          let noteY = y + 42;
+          ctx.fillStyle = '#1b1433';
           for (const line of msgLines) {
             ctx.fillText(line, W / 2, noteY);
-            noteY += 36;
+            noteY += 38;
           }
-
           if (activePersonal.signOff) {
-            ctx.fillStyle = '#e7c988';
-            ctx.font = '500 24px Inter, sans-serif';
-            ctx.fillText(activePersonal.signOff, W / 2, noteY + 8);
+            ctx.fillStyle = '#947129';
+            ctx.font = '600 22px Inter, sans-serif';
+            ctx.fillText(activePersonal.signOff, W / 2, noteY + 4);
           }
         }
 
-        // Subtle preview watermark if not a verified paid gift
-        if (document.body.classList.contains('recipient-mode') && !document.body.classList.contains('gift-mode')) {
-          ctx.fillStyle = 'rgba(231, 201, 136, 0.45)';
-          ctx.font = '600 22px Inter, sans-serif';
-          ctx.fillText('PREVIEW SAMPLE', W / 2, H - 92);
+        // Preview watermark if unpaid preview
+        if (document.body.classList.contains('preview-mode') && !document.body.classList.contains('gift-mode')) {
+          ctx.fillStyle = 'rgba(148, 113, 41, 0.55)';
+          ctx.font = '600 20px Inter, sans-serif';
+          ctx.fillText('PREVIEW SAMPLE', W / 2, panelY + panelH - 28);
         }
 
-        // Footer tagline
-        ctx.fillStyle = 'rgba(200, 191, 216, 0.72)';
+        // Bottom cosmic tagline
+        ctx.fillStyle = 'rgba(200, 191, 216, 0.78)';
         ctx.font = '400 20px Inter, sans-serif';
-        ctx.fillText('Free to discover. Delightful to share. Personal to give.', W / 2, H - 54);
+        ctx.fillText('Free to discover. Delightful to share. Personal to give.', W / 2, H - 30);
 
         const safeName = (activePersonal.recipientName || currentCard.breed)
           .toLowerCase()
@@ -1474,12 +1739,12 @@
       }
     }
 
-    document.getElementById('shareBtn').addEventListener('click', () => {
+    document.getElementById('shareFreeBtn').addEventListener('click', () => {
       if (!currentCard) return;
       shareLink(
         window.location.href,
         `${currentCard.month} Birth Dog: ${currentCard.breed}`,
-        `My birth month dog is the ${currentCard.breed} (${currentCard.archetype})! Discover yours:`
+        `My birth month dog is the ${currentCard.breed} (${currentCard.archetype})! Flip yours:`
       );
     });
 
@@ -1487,7 +1752,7 @@
       shareLink(
         activeGiftUrl || window.location.href,
         document.title,
-        'I made a personalised Birth Month Dog keepsake card for you:'
+        'I made a personalised Birth Month Dog flip card for you:'
       );
     });
 
