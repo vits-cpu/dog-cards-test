@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# AI Discovery Guide
+# https://twelvepassions.com/llms.txt
+# https://twelvepassions.com/dogs.json

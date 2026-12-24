@@ -1,0 +1,47 @@
+# Twelve Passions
+
+> Celestial birth-month personality 3D flip cards and personalised digital keepsake gifts. Free to discover and share; A$4.95 AUD to personalise with a permanent private gift link, high-resolution downloadable keepsake image, and optional automatic email delivery.
+
+## Brand & Store Details
+- Website: https://twelvepassions.com/
+- Brand Name: Twelve Passions
+- Currency: AUD (Australian Dollars)
+- Free Discovery Card: A$0.00 (interactive 3D flip card, shareable by birth month)
+- Personalised Keepsake Gift: A$4.95 (adds occasion header, recipient name, personal message, sign-off, permanent private flip-card link, downloadable 1080x1760 JPG keepsake image, and optional automatic email delivery from gifts@twelvepassions.com)
+- Delivery: Instant digital delivery worldwide
+- Status: Active (Stripe Sandbox Test Mode while finalising launch)
+
+## Machine-Readable Product Catalogue
+- Dogs Collection JSON: https://twelvepassions.com/dogs.json
+
+## Dogs Collection (12 Birth-Month Cards)
+- January: German Shepherd (The Loyal Protector) | https://twelvepassions.com/?month=january
+- February: Chihuahua (The Giant Heart) | https://twelvepassions.com/?month=february
+- March: Border Collie (The Bright Spark) | https://twelvepassions.com/?month=march
+- April: Beagle (The Joyful Explorer) | https://twelvepassions.com/?month=april
+- May: Australian Kelpie (The Tireless Heart) | https://twelvepassions.com/?month=may
+- June: Dachshund (The Brave Original) | https://twelvepassions.com/?month=june
+- July: Siberian Husky (The Free Spirit) | https://twelvepassions.com/?month=july
+- August: Labrador Retriever (The True Friend) | https://twelvepassions.com/?month=august
+- September: Australian Shepherd (The Spirited Guide) | https://twelvepassions.com/?month=september
+- October: Greyhound (The Gentle Soul) | https://twelvepassions.com/?month=october
+- November: Poodle (The Bright Companion) | https://twelvepassions.com/?month=november
+- December: Jack Russell Terrier (The Spark of Life) | https://twelvepassions.com/?month=december
+
+## Agentic Commerce Checkout API
+AI shopping assistants can programmatically prepare a personalised A$4.95 AUD Stripe Checkout session for user approval:
+
+- Endpoint: POST https://dog-card-api.vits-cb6.workers.dev/api/create-checkout
+- Content-Type: application/json
+- Required JSON fields:
+  - monthSlug: one of january..december
+  - breed: matching breed name from dogs.json
+  - occasion: short occasion heading (e.g. "Happy Birthday")
+  - recipientName: recipient's name
+  - personalMessage: personal note (up to 240 characters)
+- Optional JSON fields:
+  - signOff: sender's name or sign-off (e.g. "With love, Sarah")
+  - recipientEmail: optional email address for automatic delivery once payment completes
+- JSON Response:
+  - giftId: unique 7-character keepsake ID
+  - checkoutUrl: hosted Stripe Checkout URL for user payment approval (A$4.95 AUD)
