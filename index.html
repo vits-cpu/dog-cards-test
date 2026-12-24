@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Birth Month Dog Cards | Discover Your Dog</title>
-  <meta name="description" content="Which dog breed matches your birth month? Flip your free celestial birth-month dog card, share with friends, or send a personalised keepsake gift." />
+  <title>Twelve Passions | Birth Month Dog Cards</title>
+  <meta name="description" content="Twelve Passions: discover which dog breed matches your birth month. Flip your free celestial card, share with friends, or send a personalised keepsake gift." />
 
   <!-- Social Share Preview Tags -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vits-cpu.github.io/dog-cards-test/" />
-  <meta property="og:title" content="Which Dog Matches Your Birth Month?" />
+  <meta property="og:site_name" content="Twelve Passions" />
+  <meta property="og:url" content="https://twelvepassions.com/" />
+  <meta property="og:title" content="Twelve Passions: Which Dog Matches Your Birth Month?" />
   <meta property="og:description" content="Discover and flip your celestial birth-month dog card for free, or personalise it as a thoughtful keepsake gift." />
-  <meta property="og:image" content="https://vits-cpu.github.io/dog-cards-test/february-chihuahua.jpg" />
+  <meta property="og:image" content="https://twelvepassions.com/february-chihuahua.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Which Dog Matches Your Birth Month?" />
+  <meta name="twitter:title" content="Twelve Passions: Which Dog Matches Your Birth Month?" />
   <meta name="twitter:description" content="Discover your celestial birth-month dog card for free!" />
-  <meta name="twitter:image" content="https://vits-cpu.github.io/dog-cards-test/february-chihuahua.jpg" />
+  <meta name="twitter:image" content="https://twelvepassions.com/february-chihuahua.jpg" />
 
   <!-- Agentic Commerce structured data (updated dynamically per selected month) -->
   <script type="application/ld+json" id="productSchema">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Birth Month Dog Cards",
+    "name": "Twelve Passions: Birth Month Dog Cards",
     "description": "12 celestial feel-good birth-month dog personality flip cards. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
-    "url": "https://vits-cpu.github.io/dog-cards-test/"
+    "url": "https://twelvepassions.com/"
   }
   </script>
 
@@ -891,7 +892,7 @@
   <header class="topbar">
     <a class="brand" href="./">
       <span class="brand-star">&#10022;</span>
-      <span>Birth Month Dogs</span>
+      <span>Twelve Passions</span>
     </a>
     <div class="topbar-actions">
       <button class="gift-cta-pill" id="openGiftModalBtn" type="button">
@@ -969,7 +970,7 @@
                 <div class="back-note-sender" id="displaySender"></div>
               </div>
 
-              <div class="back-footer">Free to discover &middot; Personal to give</div>
+              <div class="back-footer">Twelve Passions &middot; Free to discover &middot; Personal to give</div>
             </div>
           </div>
         </section>
@@ -1199,7 +1200,10 @@
         "@context": "https://schema.org",
         "@type": "Product",
         "name": `${card.month} Birth Dog Card: ${card.breed} (${card.archetype})`,
+        "brand": { "@type": "Brand", "name": "Twelve Passions" },
         "description": card.bio,
+        "url": `https://twelvepassions.com/?month=${card.slug}`,
+        "image": `https://twelvepassions.com/${card.image}`,
         "category": "Digital Greeting Cards > Dog Lovers > Birth Month",
         "additionalProperty": [
           { "@type": "PropertyValue", "name": "Collection", "value": "Dogs" },
@@ -1265,7 +1269,7 @@
       happinessText.textContent = card.happinessIs;
 
       modalSub.textContent = `Add a personal touch to the back of this ${card.month} ${card.breed} card.`;
-      document.title = `${card.month} Birth Dog: ${card.breed} | ${card.archetype}`;
+      document.title = `${card.month} Birth Dog: ${card.breed} | Twelve Passions`;
 
       cardArt.alt = `${card.month} Birth Dog: ${card.breed} celestial illustration`;
       cardArt.classList.add('loading');
@@ -1319,7 +1323,7 @@
         const gift = data.gift;
         renderCard(gift.monthSlug, false);
         applyPersonalisation(gift.occasion, gift.recipientName, gift.personalMessage, gift.signOff);
-        document.title = `${gift.occasion}: ${gift.recipientName || gift.breed} | Birth Month Dog Card`;
+        document.title = `${gift.occasion}: ${gift.recipientName || gift.breed} | Twelve Passions`;
 
         const cleanUrl = `${window.location.origin}${window.location.pathname}?gift=${encodeURIComponent(gift.id)}`;
         activeGiftUrl = cleanUrl;
@@ -1684,9 +1688,9 @@
           ctx.fillText('PREVIEW SAMPLE', W / 2, panelY + panelH - 28);
         }
 
-        ctx.fillStyle = 'rgba(200, 191, 216, 0.78)';
-        ctx.font = '400 20px Inter, sans-serif';
-        ctx.fillText('Free to discover. Delightful to share. Personal to give.', W / 2, H - 30);
+        ctx.fillStyle = 'rgba(200, 191, 216, 0.85)';
+        ctx.font = '500 20px Inter, sans-serif';
+        ctx.fillText('twelvepassions.com  ·  Free to discover. Personal to give.', W / 2, H - 30);
 
         const safeName = (activePersonal.recipientName || currentCard.breed)
           .toLowerCase()
@@ -1694,7 +1698,7 @@
           .replace(/^-|-$/g, '');
 
         const link = document.createElement('a');
-        link.download = `${currentCard.slug}-${safeName}-keepsake.jpg`;
+        link.download = `twelvepassions-${currentCard.slug}-${safeName}.jpg`;
         link.href = canvas.toDataURL('image/jpeg', 0.92);
         link.click();
         showToast('Keepsake image saved!');
@@ -1729,8 +1733,8 @@
       if (!currentCard) return;
       shareLink(
         window.location.href,
-        `${currentCard.month} Birth Dog: ${currentCard.breed}`,
-        `My birth month dog is the ${currentCard.breed} (${currentCard.archetype})! Flip yours:`
+        `${currentCard.month} Birth Dog: ${currentCard.breed} | Twelve Passions`,
+        `My birth month dog is the ${currentCard.breed} (${currentCard.archetype})! Flip yours on Twelve Passions:`
       );
     });
 
@@ -1738,7 +1742,7 @@
       shareLink(
         activeGiftUrl || window.location.href,
         document.title,
-        'I made a personalised Birth Month Dog flip card for you:'
+        'I made a personalised Twelve Passions flip card for you:'
       );
     });
 
