@@ -66,10 +66,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px 16px 26px;
+      padding: 14px 16px 20px;
       overflow-x: hidden;
     }
 
+    /* Top Bar */
     .topbar {
       width: 100%;
       max-width: 980px;
@@ -77,11 +78,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       text-decoration: none;
@@ -90,11 +91,14 @@
       font-size: 18px;
       font-weight: 600;
       letter-spacing: 0.6px;
+      min-height: 44px;
     }
 
-    .brand-star {
+    .brand-icon {
+      width: 20px;
+      height: 20px;
       color: var(--gold);
-      font-size: 20px;
+      flex-shrink: 0;
     }
 
     .topbar-actions {
@@ -107,17 +111,26 @@
       background: var(--ivory);
       color: var(--ink);
       border: 1px solid var(--gold);
-      padding: 9px 16px;
+      min-height: 44px;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 8px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       transition: transform 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .gift-cta-pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .gift-cta-pill:hover {
@@ -129,13 +142,17 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--gold);
       border: 1px solid rgba(231, 201, 136, 0.35);
-      padding: 8px 14px;
+      min-height: 42px;
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.15s ease;
     }
 
@@ -143,6 +160,7 @@
       background: rgba(231, 201, 136, 0.16);
     }
 
+    /* Status Banners */
     .status-banner {
       display: none;
       width: 100%;
@@ -154,8 +172,8 @@
       background: rgba(252, 247, 236, 0.12);
       border: 1px solid var(--gold-line);
       border-radius: 14px;
-      padding: 9px 14px;
-      margin-bottom: 10px;
+      padding: 10px 15px;
+      margin-bottom: 12px;
       font-size: 12.5px;
       color: var(--gold);
     }
@@ -180,13 +198,14 @@
       display: flex;
     }
 
+    /* Month Selector (accessible touch targets) */
     .month-wrap {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     body.gift-mode .month-wrap,
@@ -200,19 +219,24 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .month-btn {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(231, 201, 136, 0.22);
+      border: 1px solid rgba(231, 201, 136, 0.24);
       color: var(--text-muted);
-      padding: 5px 11px;
+      min-height: 40px;
+      min-width: 48px;
+      padding: 8px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.16s ease;
     }
 
@@ -228,6 +252,7 @@
       font-weight: 600;
     }
 
+    /* Main 3D Flip Card Stage */
     .card-stage {
       flex: 1;
       width: 100%;
@@ -235,17 +260,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
     }
 
     .flip-scene {
       width: min(385px, 90vw);
-      height: min(565px, 70dvh);
-      min-height: 495px;
+      height: min(560px, 67dvh);
+      min-height: 485px;
       perspective: 1500px;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      /* Extra clearance underneath so the swinging 3D edge never overlaps the flip hint */
+      margin-bottom: 28px;
     }
 
     .flip-card {
@@ -270,10 +296,21 @@
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6), 0 0 42px rgba(130, 88, 196, 0.22);
     }
 
+    /* Soft animated cosmic shimmer while portrait loads */
+    @keyframes portraitShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
     .card-front {
-      background: #140f28;
+      background: linear-gradient(110deg, #15102b 25%, #2c2058 50%, #15102b 75%);
+      background-size: 200% 100%;
       border: 1.5px solid var(--gold-line);
       pointer-events: auto;
+    }
+
+    .card-front.is-loading {
+      animation: portraitShimmer 1.6s linear infinite;
     }
 
     .flip-card.is-flipped .card-front {
@@ -286,11 +323,11 @@
       object-fit: cover;
       object-position: center 45%;
       display: block;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.28s ease;
     }
 
     .card-front img.loading {
-      opacity: 0.25;
+      opacity: 0;
     }
 
     .front-frame {
@@ -403,6 +440,7 @@
       background: rgba(231, 201, 136, 0.65);
     }
 
+    /* Card Back (Warm Ivory Stationery) */
     .card-back {
       transform: rotateY(180deg);
       background: var(--ivory);
@@ -491,10 +529,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       color: #c29b4b;
-      font-size: 11px;
       margin-bottom: 10px;
+    }
+
+    .back-ornament svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
 
     .back-ornament::before,
@@ -572,6 +615,7 @@
       margin-top: 4px;
     }
 
+    /* Below-card flip hint & buttons */
     .flip-hint {
       display: inline-flex;
       align-items: center;
@@ -582,8 +626,16 @@
       font-family: inherit;
       font-size: 13px;
       cursor: pointer;
-      padding: 4px 10px;
+      min-height: 40px;
+      padding: 6px 14px;
+      margin-bottom: 12px;
       transition: color 0.15s ease;
+    }
+
+    .flip-hint svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .flip-hint:hover {
@@ -602,14 +654,18 @@
       background: linear-gradient(135deg, #f3dca4, #cfa75c);
       color: #161026;
       border: none;
-      padding: 10px 18px;
+      min-height: 44px;
+      padding: 11px 20px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       transition: transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-gold:hover {
@@ -625,7 +681,7 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     body.gift-mode .gift-only-controls,
@@ -643,9 +699,59 @@
       font-size: 12.5px;
       text-decoration: none;
       border-bottom: 1px solid rgba(231, 201, 136, 0.45);
-      padding-bottom: 1px;
+      padding-bottom: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
+    .discover-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Trust Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 760px;
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(231, 201, 136, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 16px;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(200, 191, 216, 0.58);
+    }
+
+    /* Modals (Gift + Trust Info) */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -678,19 +784,25 @@
 
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 16px;
+      top: 12px;
+      right: 14px;
       background: transparent;
       border: none;
+      width: 36px;
+      height: 36px;
       font-size: 24px;
       color: var(--ink-muted);
       cursor: pointer;
       line-height: 1;
-      padding: 4px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .modal-close:hover {
       color: var(--ink);
+      background: rgba(27, 20, 51, 0.06);
     }
 
     .modal-title {
@@ -699,12 +811,51 @@
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 3px;
+      padding-right: 32px;
     }
 
     .modal-sub {
       font-size: 12.5px;
       color: var(--ink-muted);
       margin-bottom: 14px;
+    }
+
+    .info-body {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #2d2449;
+    }
+
+    .info-body p + p {
+      margin-top: 10px;
+    }
+
+    .info-body h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-top: 14px;
+      margin-bottom: 3px;
+    }
+
+    .info-contact-box {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1.5px solid #d6b267;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .info-email {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+      text-decoration: none;
     }
 
     .modal-row {
@@ -740,7 +891,7 @@
     .field input,
     .field textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid #d9ccb2;
       background: #ffffff;
@@ -791,10 +942,12 @@
       font-weight: 600;
       text-decoration: underline;
       cursor: pointer;
+      min-height: 36px;
     }
 
     .modal-primary-btn {
       width: 100%;
+      min-height: 46px;
       padding: 13px 16px;
       border-radius: 999px;
       border: none;
@@ -819,6 +972,7 @@
 
     .modal-secondary-btn {
       width: 100%;
+      min-height: 44px;
       padding: 10px 16px;
       border-radius: 999px;
       border: 1.5px solid #1b1433;
@@ -866,13 +1020,19 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
+      .month-btn {
+        min-height: 44px;
+        min-width: 50px;
+        padding: 10px 13px;
+      }
+
       .brand {
         font-size: 16px;
       }
 
       .gift-cta-pill {
-        padding: 8px 13px;
+        padding: 10px 15px;
         font-size: 12.5px;
       }
 
@@ -881,8 +1041,9 @@
       }
 
       .flip-scene {
-        height: min(545px, 68dvh);
-        min-height: 465px;
+        height: min(535px, 66dvh);
+        min-height: 460px;
+        margin-bottom: 30px;
       }
     }
   </style>
@@ -891,12 +1052,19 @@
 
   <header class="topbar">
     <a class="brand" href="./">
-      <span class="brand-star">&#10022;</span>
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+      </svg>
       <span>Twelve Passions</span>
     </a>
     <div class="topbar-actions">
       <button class="gift-cta-pill" id="openGiftModalBtn" type="button">
-        <span>&#127873;</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="4" rx="1" />
+          <path d="M12 8v13" />
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 4.8 0 0 1 12 8a4.8 4.8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+        </svg>
         <span>Send as a gift</span>
       </button>
     </div>
@@ -913,8 +1081,8 @@
   <div class="status-banner success" id="giftSuccessBanner">
     <span id="giftSuccessText">Gift created! (Stripe Test Mode) Copy this permanent link to send.</span>
     <div class="banner-btns">
-      <button class="btn-gold" id="copyGiftLinkTopBtn" type="button" style="padding:6px 14px; font-size:12px;">Copy Gift Link</button>
-      <a class="ghost-pill" href="./">Make Another</a>
+      <button class="btn-gold" id="copyGiftLinkTopBtn" type="button" style="min-height:38px; padding:6px 14px; font-size:12px;">Copy Gift Link</button>
+      <a class="ghost-pill" href="./" style="min-height:38px;">Make Another</a>
     </div>
   </div>
 
@@ -927,8 +1095,8 @@
     <div class="flip-scene" id="flipScene" role="button" tabindex="0" aria-label="Flip birth month dog card">
       <div class="flip-card" id="flipCard">
 
-        <section class="card-face card-front">
-          <img id="cardArt" src="" alt="" crossorigin="anonymous" />
+        <section class="card-face card-front is-loading" id="cardFront">
+          <img id="cardArt" class="loading" src="" alt="" crossorigin="anonymous" />
           <div class="front-scrim"></div>
           <div class="front-frame"></div>
 
@@ -954,7 +1122,11 @@
               <div class="back-kicker" id="backKicker">February &middot; Chihuahua</div>
               <h2 class="back-archetype" id="backArchetype">The Giant Heart</h2>
               <div class="back-traits" id="backTraits">Devoted &middot; Spirited &middot; Full of Love</div>
-              <div class="back-ornament">&#10022;</div>
+              <div class="back-ornament" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+                </svg>
+              </div>
 
               <p class="back-bio" id="backBio"></p>
 
@@ -979,7 +1151,10 @@
     </div>
 
     <button class="flip-hint" id="flipHintBtn" type="button">
-      <span>&#8635;</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
       <span id="flipHintText">Click or swipe card to flip</span>
     </button>
 
@@ -993,11 +1168,29 @@
         <button class="btn-gold" id="downloadKeepsakeBtn" type="button">Download Keepsake Image</button>
         <button class="ghost-pill" id="shareGiftBtn" type="button">Share Keepsake Link</button>
       </div>
-      <a class="discover-link" href="./">Discover your own birth month dog &rarr;</a>
+      <a class="discover-link" href="./">
+        <span>Discover your own birth month dog</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
     </div>
 
   </main>
 
+  <footer class="site-footer" aria-label="Site information">
+    <div class="footer-links">
+      <button class="footer-link" type="button" data-info="about">About</button>
+      <button class="footer-link" type="button" data-info="faq">FAQ</button>
+      <button class="footer-link" type="button" data-info="privacy">Privacy</button>
+      <button class="footer-link" type="button" data-info="terms">Terms</button>
+      <button class="footer-link" type="button" data-info="contact">Contact</button>
+    </div>
+    <div class="footer-copy">&copy; Twelve Passions &middot; Made in Australia &middot; twelvepassions.com</div>
+  </footer>
+
+  <!-- Send as a Gift Modal -->
   <div class="modal-backdrop" id="giftModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
@@ -1066,10 +1259,81 @@
     </div>
   </div>
 
+  <!-- Info Modal (About, FAQ, Privacy, Terms, Contact) -->
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <button class="modal-close" id="closeInfoModalBtn" type="button" aria-label="Close">&times;</button>
+      <h2 class="modal-title" id="infoModalTitle">About</h2>
+      <div class="info-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Link copied to clipboard!</div>
 
   <script>
     const API_URL = "https://dog-card-api.vits-cb6.workers.dev";
+    const SUPPORT_EMAIL = "support@twelvepassions.com";
+
+    const INFO_CONTENT = {
+      about: {
+        title: "About Twelve Passions",
+        html: `
+          <p>Twelve Passions creates feel-good celestial birth-month flip cards designed to celebrate the people you care about.</p>
+          <p>Every card is free to discover and share so friends can look up their own birth month. For A$4.95 AUD, you can personalise any card with an occasion, recipient name, and personal note delivered as a permanent interactive flip-card link, a high-resolution keepsake JPG image, and optional automatic email delivery.</p>
+          <p>Based in Australia, starting with our 12-breed Dogs collection with more passions to come.</p>
+        `
+      },
+      faq: {
+        title: "Frequently Asked Questions",
+        html: `
+          <h3>How does the recipient receive their gift?</h3>
+          <p>You get three easy options right after checkout: share the permanent clickable link via WhatsApp, SMS, or Messenger; download the 1080x1760 keepsake JPG image; or enter the recipient's email during personalisation and we will email it automatically from gifts@twelvepassions.com.</p>
+          <h3>How long does delivery take?</h3>
+          <p>Digital delivery is instant as soon as payment completes.</p>
+          <h3>Do they need to download an app or create an account?</h3>
+          <p>No. Any phone, tablet, or computer opens and flips the card straight in the browser.</p>
+          <h3>How are payments handled?</h3>
+          <p>All payments are processed securely by Stripe. Twelve Passions never sees or stores your card details.</p>
+          <h3>What if I make a typo or need help?</h3>
+          <p>Reach out to us via the Contact link below with your gift link and we will gladly help fix it or arrange a refund.</p>
+        `
+      },
+      privacy: {
+        title: "Privacy Policy",
+        html: `
+          <p>We keep data collection strictly minimal to deliver your personalised card.</p>
+          <h3>What we store</h3>
+          <p>For paid personalised cards, we store only the card selection (month and breed), occasion, recipient name, personal message, sender sign-off, and optional email addresses needed to send your gift link.</p>
+          <h3>Payment information</h3>
+          <p>Payments are handled exclusively by Stripe. Credit card numbers and billing details never touch our servers.</p>
+          <h3>Tracking &amp; sharing</h3>
+          <p>We do not sell your personal information or run third-party advertising trackers. Gift cards are accessible only via their unique random gift link.</p>
+        `
+      },
+      terms: {
+        title: "Terms of Use",
+        html: `
+          <p>Twelve Passions digital cards are created for personal, non-commercial gifting and lighthearted personality discovery.</p>
+          <h3>Digital keepsakes</h3>
+          <p>Each A$4.95 AUD purchase provides one personalised digital flip-card link and a downloadable keepsake image. Please ensure any email address you enter belongs to someone happy to receive your message.</p>
+          <h3>Refunds &amp; consumer rights</h3>
+          <p>If a technical issue prevents your gift card from opening or delivering, please contact us and we will fix it promptly or provide a full refund in line with Australian Consumer Law.</p>
+          <h3>Artwork &amp; content</h3>
+          <p>Card illustrations and copy are provided for personal enjoyment and may not be resold or redistributed commercially without permission.</p>
+        `
+      },
+      contact: {
+        title: "Contact Us",
+        html: `
+          <p>Have a question about an order, spotted a typo on a card, or want to suggest the next Twelve Passions collection? We would love to hear from you.</p>
+          <div class="info-contact-box">
+            <a class="info-email" href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>
+            <button class="modal-secondary-btn" id="copySupportEmailBtn" type="button" style="width:auto; min-height:36px; padding:6px 14px; font-size:12px;">Copy Email</button>
+          </div>
+          <p style="margin-top:12px; font-size:12px; color:#5a5073;">Twelve Passions &middot; Australia</p>
+        `
+      }
+    };
 
     const FALLBACK_CARDS = [
       { monthNumber: 1, slug: "january", month: "January", shortMonth: "Jan", breed: "German Shepherd", archetype: "The Loyal Protector", traits: ["Steady", "Dependable", "Deeply Devoted"], bio: "You are the person everyone turns to when it really matters. Calm under pressure and true to your word, you bring a quiet sense of safety into every room you enter. Once someone earns a place in your heart, they have a friend for life.", lovedFor: "You always show up, without needing to be asked twice.", happinessIs: "Knowing the people you care about are safe and well.", image: "january-german-shepherd.jpg" },
@@ -1099,6 +1363,7 @@
     const flipHintText = document.getElementById('flipHintText');
     const giftSuccessText = document.getElementById('giftSuccessText');
 
+    const cardFront = document.getElementById('cardFront');
     const cardArt = document.getElementById('cardArt');
     const monthBadge = document.getElementById('monthBadge');
     const frontGiftRibbon = document.getElementById('frontGiftRibbon');
@@ -1119,6 +1384,10 @@
     const displaySender = document.getElementById('displaySender');
 
     const giftModal = document.getElementById('giftModal');
+    const infoModal = document.getElementById('infoModal');
+    const infoModalTitle = document.getElementById('infoModalTitle');
+    const infoModalBody = document.getElementById('infoModalBody');
+
     const modalSub = document.getElementById('modalSub');
     const occasionInput = document.getElementById('occasionInput');
     const recipientInput = document.getElementById('recipientInput');
@@ -1249,6 +1518,11 @@
       }
     }
 
+    function markArtReady() {
+      cardArt.classList.remove('loading');
+      cardFront.classList.remove('is-loading');
+    }
+
     function renderCard(slug, updateUrl = true) {
       const card = allCards.find((c) => c.slug === slug) || allCards[1];
       currentCard = card;
@@ -1273,9 +1547,13 @@
 
       cardArt.alt = `${card.month} Birth Dog: ${card.breed} celestial illustration`;
       cardArt.classList.add('loading');
-      cardArt.onload = () => cardArt.classList.remove('loading');
-      cardArt.onerror = () => cardArt.classList.remove('loading');
+      cardFront.classList.add('is-loading');
+      cardArt.onload = markArtReady;
+      cardArt.onerror = markArtReady;
       cardArt.src = card.image;
+      if (cardArt.complete && cardArt.naturalWidth > 0) {
+        markArtReady();
+      }
 
       if (updateUrl && window.location.protocol !== 'file:') {
         const url = new URL(window.location.href);
@@ -1380,6 +1658,7 @@
       setTimeout(preloadAllImages, 400);
     }
 
+    // Gift Modal Controls
     function openModal() {
       showModalError("");
       giftModal.classList.add('open');
@@ -1395,9 +1674,47 @@
     document.getElementById('openGiftBottomBtn').addEventListener('click', openModal);
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
-
     giftModal.addEventListener('click', (e) => {
       if (e.target === giftModal) closeModal();
+    });
+
+    // Trust Info Modal Controls
+    function openInfoModal(key) {
+      const content = INFO_CONTENT[key];
+      if (!content) return;
+      infoModalTitle.textContent = content.title;
+      infoModalBody.innerHTML = content.html;
+      const copyEmailBtn = document.getElementById('copySupportEmailBtn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(SUPPORT_EMAIL);
+            showToast('Support email copied!');
+          }
+        });
+      }
+      infoModal.classList.add('open');
+      infoModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeInfoModal() {
+      infoModal.classList.remove('open');
+      infoModal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.footer-link').forEach((btn) => {
+      btn.addEventListener('click', () => openInfoModal(btn.dataset.info));
+    });
+    document.getElementById('closeInfoModalBtn').addEventListener('click', closeInfoModal);
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) closeInfoModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeInfoModal();
+      }
     });
 
     messageInput.addEventListener('input', () => {
