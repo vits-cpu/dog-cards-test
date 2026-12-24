@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://dog-card-api.vits-cb6.workers.dev/",
+      "service-desc": [
+        {
+          "href": "https://twelvepassions.com/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://twelvepassions.com/llms.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://dog-card-api.vits-cb6.workers.dev/",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}
