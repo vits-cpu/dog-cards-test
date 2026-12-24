@@ -1,0 +1,106 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Twelve Passions API",
+    "version": "1.0.0",
+    "description": "Agentic commerce API for Twelve Passions personalised celestial birth-month flip cards (A$4.95 AUD). Full product catalogue available at https://twelvepassions.com/dogs.json."
+  },
+  "servers": [
+    {
+      "url": "https://dog-card-api.vits-cb6.workers.dev",
+      "description": "Production Cloudflare Worker API"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getApiStatus",
+        "summary": "Check API health and email readiness",
+        "responses": {
+          "200": {
+            "description": "API is online",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": { "type": "boolean" },
+                    "service": { "type": "string" },
+                    "emailEnabled": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/create-checkout": {
+      "post": {
+        "operationId": "createPersonalisedCardCheckout",
+        "summary": "Create a personalised birth-month flip card and Stripe Checkout URL (A$4.95 AUD)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["monthSlug", "breed"],
+                "properties": {
+                  "monthSlug": {
+                    "type": "string",
+                    "enum": ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+                  },
+                  "breed": { "type": "string", "example": "Siberian Husky" },
+                  "occasion": { "type": "string", "example": "Happy Birthday" },
+                  "recipientName": { "type": "string", "example": "Sarah" },
+                  "personalMessage": { "type": "string", "maxLength": 240, "example": "Wishing you a wonderful year of adventures!" },
+                  "signOff": { "type": "string", "example": "With love, Mark" },
+                  "recipientEmail": { "type": "string", "format": "email", "description": "Optional recipient email for automatic delivery upon payment." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Checkout session created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "giftId": { "type": "string" },
+                    "checkoutUrl": { "type": "string", "format": "uri" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gift": {
+      "get": {
+        "operationId": "getPaidGiftCard",
+        "summary": "Retrieve a verified paid personalised gift card by giftId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified paid gift card details"
+          },
+          "404": {
+            "description": "Gift card not found"
+          }
+        }
+      }
+    }
+  }
+}
