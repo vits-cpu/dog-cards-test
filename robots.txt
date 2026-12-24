@@ -1,6 +1,5 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
-# AI Discovery Guide
-# https://twelvepassions.com/llms.txt
-# https://twelvepassions.com/dogs.json
+Sitemap: https://twelvepassions.com/sitemap.xml
