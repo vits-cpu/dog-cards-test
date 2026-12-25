@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Twelve Passions | Birth Month Dog Cards</title>
-  <meta name="description" content="Twelve Passions: discover which dog breed matches your birth month. Flip your free celestial card, share with friends, or send a personalised keepsake gift." />
+  <title>Twelve Passions | Birth Month Cards</title>
+  <meta name="description" content="Twelve Passions: discover which dog or fish matches your birth month. Flip your free celestial card, share with friends, or send a personalised keepsake gift." />
 
   <!-- Social Share Preview Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Twelve Passions" />
   <meta property="og:url" content="https://twelvepassions.com/" />
-  <meta property="og:title" content="Twelve Passions: Which Dog Matches Your Birth Month?" />
-  <meta property="og:description" content="Discover and flip your celestial birth-month dog card for free, or personalise it as a thoughtful keepsake gift." />
+  <meta property="og:title" content="Twelve Passions: Birth Month Cards (Dogs &amp; Fish)" />
+  <meta property="og:description" content="Discover and flip your birth-month Dog or Fish card for free, or personalise it as a thoughtful keepsake gift." />
   <meta property="og:image" content="https://twelvepassions.com/february-chihuahua.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Twelve Passions: Which Dog Matches Your Birth Month?" />
-  <meta name="twitter:description" content="Discover your celestial birth-month dog card for free!" />
+  <meta name="twitter:title" content="Twelve Passions: Birth Month Cards" />
+  <meta name="twitter:description" content="Discover your birth-month Dog or Fish card for free!" />
   <meta name="twitter:image" content="https://twelvepassions.com/february-chihuahua.jpg" />
 
-  <!-- Agentic Commerce structured data (updated dynamically per selected month) -->
+  <!-- Agentic Commerce structured data (updated dynamically per selected card) -->
   <script type="application/ld+json" id="productSchema">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Twelve Passions: Birth Month Dog Cards",
-    "description": "12 celestial feel-good birth-month dog personality flip cards. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
+    "name": "Twelve Passions: Birth Month Cards",
+    "description": "Feel-good birth-month personality flip cards across Dogs and Fish collections. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
     "url": "https://twelvepassions.com/"
   }
   </script>
@@ -68,6 +68,16 @@
       align-items: center;
       padding: 14px 16px 20px;
       overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    body.collection-fish {
+      --bg-deep: #06141d;
+      --bg-glow: #0f3a4a;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(36, 145, 168, 0.26), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(231, 201, 136, 0.14), transparent 45%),
+        radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg-deep) 72%);
     }
 
     /* Top Bar */
@@ -198,7 +208,7 @@
       display: flex;
     }
 
-    /* Month Selector (accessible touch targets) */
+    /* Collection Switcher + Month Selector */
     .month-wrap {
       width: 100%;
       max-width: 780px;
@@ -213,6 +223,52 @@
     body.preview-mode .month-wrap,
     body.preview-mode #openGiftModalBtn {
       display: none !important;
+    }
+
+    .collection-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(231, 201, 136, 0.28);
+      margin-bottom: 11px;
+    }
+
+    .collection-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      min-height: 40px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .collection-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .collection-btn:hover {
+      color: var(--gold);
+    }
+
+    .collection-btn.active {
+      background: linear-gradient(135deg, #f3dca4, #cfa75c);
+      color: #161026;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .month-nav {
@@ -270,7 +326,6 @@
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      /* Extra clearance underneath so the swinging 3D edge never overlaps the flip hint */
       margin-bottom: 28px;
     }
 
@@ -296,7 +351,10 @@
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6), 0 0 42px rgba(130, 88, 196, 0.22);
     }
 
-    /* Soft animated cosmic shimmer while portrait loads */
+    body.collection-fish .card-face {
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.62), 0 0 42px rgba(32, 134, 156, 0.24);
+    }
+
     @keyframes portraitShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
@@ -307,6 +365,11 @@
       background-size: 200% 100%;
       border: 1.5px solid var(--gold-line);
       pointer-events: auto;
+    }
+
+    body.collection-fish .card-front {
+      background: linear-gradient(110deg, #09202b 25%, #134456 50%, #09202b 75%);
+      background-size: 200% 100%;
     }
 
     .card-front.is-loading {
@@ -418,6 +481,7 @@
       letter-spacing: 0.8px;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
       margin-bottom: 4px;
+      line-height: 1.15;
     }
 
     .front-archetype {
@@ -1021,6 +1085,11 @@
     }
 
     @media (max-width: 640px) {
+      .collection-btn {
+        min-height: 44px;
+        padding: 10px 20px;
+      }
+
       .month-btn {
         min-height: 44px;
         min-width: 50px;
@@ -1044,6 +1113,10 @@
         height: min(535px, 66dvh);
         min-height: 460px;
         margin-bottom: 30px;
+      }
+
+      .front-breed {
+        font-size: 24px;
       }
     }
   </style>
@@ -1087,16 +1160,32 @@
   </div>
 
   <div class="month-wrap">
+    <div class="collection-nav" id="collectionNav" role="tablist" aria-label="Choose collection">
+      <button class="collection-btn active" type="button" role="tab" aria-selected="true" data-collection="dogs">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+        </svg>
+        <span>Dogs</span>
+      </button>
+      <button class="collection-btn" type="button" role="tab" aria-selected="false" data-collection="fish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z" />
+          <path d="M22 6v12l-4-6 4-6Z" />
+          <circle cx="8" cy="11" r="1" fill="currentColor" />
+        </svg>
+        <span>Fish</span>
+      </button>
+    </div>
     <nav class="month-nav" id="monthNav" aria-label="Choose birth month"></nav>
   </div>
 
   <main class="card-stage">
 
-    <div class="flip-scene" id="flipScene" role="button" tabindex="0" aria-label="Flip birth month dog card">
+    <div class="flip-scene" id="flipScene" role="button" tabindex="0" aria-label="Flip birth month card">
       <div class="flip-card" id="flipCard">
 
         <section class="card-face card-front is-loading" id="cardFront">
-          <img id="cardArt" class="loading" src="" alt="" crossorigin="anonymous" />
+          <img id="cardArt" class="loading" src="" alt="" />
           <div class="front-scrim"></div>
           <div class="front-frame"></div>
 
@@ -1169,7 +1258,7 @@
         <button class="ghost-pill" id="shareGiftBtn" type="button">Share Keepsake Link</button>
       </div>
       <a class="discover-link" href="./">
-        <span>Discover your own birth month dog</span>
+        <span id="discoverLinkText">Discover your own birth month card</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />
@@ -1196,7 +1285,7 @@
       <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
 
       <h2 class="modal-title" id="modalTitle">Send as a gift</h2>
-      <p class="modal-sub" id="modalSub">Add a personal message to the back of this February Chihuahua card.</p>
+      <p class="modal-sub" id="modalSub">Add a personal message to the back of this card.</p>
 
       <div class="field">
         <div class="field-label-row">
@@ -1274,13 +1363,34 @@
     const API_URL = "https://dog-card-api.vits-cb6.workers.dev";
     const SUPPORT_EMAIL = "support@twelvepassions.com";
 
+    const COLLECTION_META = {
+      dogs: {
+        key: "dogs",
+        label: "Dogs",
+        noun: "Birth Dog",
+        defaultMonth: "february",
+        jsonPath: "./dogs.json",
+        category: "Digital Greeting Cards > Dog Lovers > Birth Month",
+        propertyLabel: "Breed"
+      },
+      fish: {
+        key: "fish",
+        label: "Fish",
+        noun: "Birth Fish",
+        defaultMonth: "january",
+        jsonPath: "./fish.json",
+        category: "Digital Greeting Cards > Ocean & Fish Lovers > Birth Month",
+        propertyLabel: "Species"
+      }
+    };
+
     const INFO_CONTENT = {
       about: {
         title: "About Twelve Passions",
         html: `
-          <p>Twelve Passions creates feel-good celestial birth-month flip cards designed to celebrate the people you care about.</p>
+          <p>Twelve Passions creates feel-good birth-month flip cards designed to celebrate the people you care about.</p>
           <p>Every card is free to discover and share so friends can look up their own birth month. For A$4.95 AUD, you can personalise any card with an occasion, recipient name, and personal note delivered as a permanent interactive flip-card link, a high-resolution keepsake JPG image, and optional automatic email delivery.</p>
-          <p>Based in Australia, starting with our 12-breed Dogs collection with more passions to come.</p>
+          <p>Based in Australia, featuring our 12-breed Dogs collection and our 12-species Fish collection, with more passions to come.</p>
         `
       },
       faq: {
@@ -1303,7 +1413,7 @@
         html: `
           <p>We keep data collection strictly minimal to deliver your personalised card.</p>
           <h3>What we store</h3>
-          <p>For paid personalised cards, we store only the card selection (month and breed), occasion, recipient name, personal message, sender sign-off, and optional email addresses needed to send your gift link.</p>
+          <p>For paid personalised cards, we store only the card selection (collection, month, and animal), occasion, recipient name, personal message, sender sign-off, and optional email addresses needed to send your gift link.</p>
           <h3>Payment information</h3>
           <p>Payments are handled exclusively by Stripe. Credit card numbers and billing details never touch our servers.</p>
           <h3>Tracking &amp; sharing</h3>
@@ -1335,33 +1445,55 @@
       }
     };
 
-    const FALLBACK_CARDS = [
-      { monthNumber: 1, slug: "january", month: "January", shortMonth: "Jan", breed: "German Shepherd", archetype: "The Loyal Protector", traits: ["Steady", "Dependable", "Deeply Devoted"], bio: "You are the person everyone turns to when it really matters. Calm under pressure and true to your word, you bring a quiet sense of safety into every room you enter. Once someone earns a place in your heart, they have a friend for life.", lovedFor: "You always show up, without needing to be asked twice.", happinessIs: "Knowing the people you care about are safe and well.", image: "january-german-shepherd.jpg" },
-      { monthNumber: 2, slug: "february", month: "February", shortMonth: "Feb", breed: "Chihuahua", archetype: "The Giant Heart", traits: ["Devoted", "Spirited", "Full of Love"], bio: "You prove that the biggest hearts come in the most unforgettable packages. Deeply affectionate and fiercely loyal to the people you cherish, you bring warmth, personality, and undeniable spark into every room. When you love someone, you love them completely and without hesitation.", lovedFor: "Your wholehearted devotion and the vibrant joy you bring to the people closest to you.", happinessIs: "Being curled up somewhere warm with your favourite people.", image: "february-chihuahua.jpg" },
-      { monthNumber: 3, slug: "march", month: "March", shortMonth: "Mar", breed: "Border Collie", archetype: "The Bright Spark", traits: ["Clever", "Attentive", "Full of Purpose"], bio: "Your mind is sharp, curious, and always looking for better ways to help the people around you. You notice things others miss and bring energy and clarity to whatever you set your hand to. When you care about something, you give it your whole heart.", lovedFor: "You have a knack for solving problems and lifting everyone up.", happinessIs: "A rewarding project and fresh air at the end of the day.", image: "march-border-collie.jpg" },
-      { monthNumber: 4, slug: "april", month: "April", shortMonth: "Apr", breed: "Beagle", archetype: "The Joyful Explorer", traits: ["Cheerful", "Curious", "Easy to Love"], bio: "You bring lightness and curiosity wherever you go. Always ready to follow a good story, a new path, or a spontaneous invitation, you remind everyone not to take life too seriously. Being around you feels like a breath of fresh air.", lovedFor: "Your easygoing spirit and the way you make ordinary days feel like an adventure.", happinessIs: "Good company, good food, and something new to discover.", image: "april-beagle.jpg" },
-      { monthNumber: 5, slug: "may", month: "May", shortMonth: "May", breed: "Australian Kelpie", archetype: "The Tireless Heart", traits: ["Dedicated", "Capable", "Fiercely Loyal"], bio: "You have quiet grit and a heart built for the long haul. Humble and hardworking, you never make a fuss about how much you carry for the people you love. You are the steady strength behind the scenes, and everyone who knows you is grateful to have you on their team.", lovedFor: "Your reliability and the quiet pride you take in doing things properly.", happinessIs: "Wide open spaces and the satisfaction of a day well spent.", image: "may-kelpie.jpg" },
-      { monthNumber: 6, slug: "june", month: "June", shortMonth: "Jun", breed: "Dachshund", archetype: "The Brave Original", traits: ["Bold", "Warmhearted", "Unmistakably Yourself"], bio: "You carry a big spirit and a wonderful sense of self. You are funny, deeply affectionate with your favourite people, and brave enough to walk your own path with confidence. You bring character and warmth to every gathering you join.", lovedFor: "Your honesty, your humour, and the fierce loyalty you show your inner circle.", happinessIs: "Cosy evenings and laughing with the people who know you best.", image: "june-dachshund.jpg" },
-      { monthNumber: 7, slug: "july", month: "July", shortMonth: "Jul", breed: "Siberian Husky", archetype: "The Free Spirit", traits: ["Adventurous", "Expressive", "Full of Wonder"], bio: "You were made for wide horizons and a life lived with enthusiasm. Independent yet deeply connected to your pack, you inspire others to stay curious, dream bigger, and enjoy the journey. Your energy is contagious in the very best way.", lovedFor: "You bring excitement, honesty, and a spark of adventure into their lives.", happinessIs: "Exploring somewhere new with the people you trust most.", image: "july-husky.jpg" },
-      { monthNumber: 8, slug: "august", month: "August", shortMonth: "Aug", breed: "Labrador Retriever", archetype: "The True Friend", traits: ["Generous", "Upbeat", "Always Welcome"], bio: "You are pure warmth in human form. Friendly, loyal, and quick to see the good in others, you have a natural way of turning strangers into friends and everyday moments into fond memories. Wherever you go, people are genuinely glad to see you walk through the door.", lovedFor: "Your big smile, your generous nature, and your gift for putting everyone at ease.", happinessIs: "Sunshine, good laughs, and a full table of friends and family.", image: "august-labrador.jpg" },
-      { monthNumber: 9, slug: "september", month: "September", shortMonth: "Sep", breed: "Australian Shepherd", archetype: "The Spirited Guide", traits: ["Vibrant", "Thoughtful", "Deeply Connected"], bio: "You balance bright energy with genuine care for the people around you. Creative, perceptive, and always ready to lend a hand, you bring momentum and heart to every group you belong to. You notice when someone needs encouragement and never hesitate to offer it.", lovedFor: "Your enthusiasm and the way you bring people together.", happinessIs: "Moving outdoors and sharing the trail with someone you love.", image: "september-australian-shepherd.jpg" },
-      { monthNumber: 10, slug: "october", month: "October", shortMonth: "Oct", breed: "Greyhound", archetype: "The Gentle Soul", traits: ["Calm", "Graceful", "Quietly Brilliant"], bio: "You have a peaceful presence that instantly slows down a busy room. Thoughtful and perceptive, you know when to give your all and when to savour a quiet moment. Your affection may be gentle, but it runs deep and lasts a lifetime.", lovedFor: "Your soothing nature and the calm wisdom you share without ever needing to shout.", happinessIs: "A peaceful afternoon, warm sunshine, and the comfort of home.", image: "october-greyhound.jpg" },
-      { monthNumber: 11, slug: "november", month: "November", shortMonth: "Nov", breed: "Poodle", archetype: "The Bright Companion", traits: ["Graceful", "Sharp", "Warmly Attentive"], bio: "You blend quick intelligence with genuine charm and good taste. Thoughtful, adaptable, and delightfully witty, you make life richer for the people lucky enough to share it with you. Beneath your polished style is a playful, affectionate heart that loves deeply.", lovedFor: "Your clever humour, your thoughtfulness, and the effortless warmth you bring to every room.", happinessIs: "Great conversation, a touch of beauty, and time with your favourite people.", image: "november-poodle.jpg" },
-      { monthNumber: 12, slug: "december", month: "December", shortMonth: "Dec", breed: "Jack Russell Terrier", archetype: "The Spark of Life", traits: ["Lively", "Courageous", "Endlessly Young at Heart"], bio: "You pack more heart, curiosity, and joy into a single day than most people manage in a week. Bold, cheerful, and endlessly resourceful, you greet life with bright eyes and a ready laugh. You remind everyone around you to stay playful and never stop exploring.", lovedFor: "Your fearless optimism and the way you light up a room the moment you arrive.", happinessIs: "A new adventure, a good laugh, and staying curious every single day.", image: "december-jack-russell.jpg" }
-    ];
+    const FALLBACK_COLLECTIONS = {
+      dogs: [
+        { monthNumber: 1, slug: "january", month: "January", shortMonth: "Jan", breed: "German Shepherd", archetype: "The Loyal Protector", traits: ["Steady", "Dependable", "Deeply Devoted"], bio: "You are the person everyone turns to when it really matters. Calm under pressure and true to your word, you bring a quiet sense of safety into every room you enter. Once someone earns a place in your heart, they have a friend for life.", lovedFor: "You always show up, without needing to be asked twice.", happinessIs: "Knowing the people you care about are safe and well.", image: "january-german-shepherd.jpg" },
+        { monthNumber: 2, slug: "february", month: "February", shortMonth: "Feb", breed: "Chihuahua", archetype: "The Giant Heart", traits: ["Devoted", "Spirited", "Full of Love"], bio: "You prove that the biggest hearts come in the most unforgettable packages. Deeply affectionate and fiercely loyal to the people you cherish, you bring warmth, personality, and undeniable spark into every room. When you love someone, you love them completely and without hesitation.", lovedFor: "Your wholehearted devotion and the vibrant joy you bring to the people closest to you.", happinessIs: "Being curled up somewhere warm with your favourite people.", image: "february-chihuahua.jpg" },
+        { monthNumber: 3, slug: "march", month: "March", shortMonth: "Mar", breed: "Border Collie", archetype: "The Bright Spark", traits: ["Clever", "Attentive", "Full of Purpose"], bio: "Your mind is sharp, curious, and always looking for better ways to help the people around you. You notice things others miss and bring energy and clarity to whatever you set your hand to. When you care about something, you give it your whole heart.", lovedFor: "You have a knack for solving problems and lifting everyone up.", happinessIs: "A rewarding project and fresh air at the end of the day.", image: "march-border-collie.jpg" },
+        { monthNumber: 4, slug: "april", month: "April", shortMonth: "Apr", breed: "Beagle", archetype: "The Joyful Explorer", traits: ["Cheerful", "Curious", "Easy to Love"], bio: "You bring lightness and curiosity wherever you go. Always ready to follow a good story, a new path, or a spontaneous invitation, you remind everyone not to take life too seriously. Being around you feels like a breath of fresh air.", lovedFor: "Your easygoing spirit and the way you make ordinary days feel like an adventure.", happinessIs: "Good company, good food, and something new to discover.", image: "april-beagle.jpg" },
+        { monthNumber: 5, slug: "may", month: "May", shortMonth: "May", breed: "Australian Kelpie", archetype: "The Tireless Heart", traits: ["Dedicated", "Capable", "Fiercely Loyal"], bio: "You have quiet grit and a heart built for the long haul. Humble and hardworking, you never make a fuss about how much you carry for the people you love. You are the steady strength behind the scenes, and everyone who knows you is grateful to have you on their team.", lovedFor: "Your reliability and the quiet pride you take in doing things properly.", happinessIs: "Wide open spaces and the satisfaction of a day well spent.", image: "may-kelpie.jpg" },
+        { monthNumber: 6, slug: "june", month: "June", shortMonth: "Jun", breed: "Dachshund", archetype: "The Brave Original", traits: ["Bold", "Warmhearted", "Unmistakably Yourself"], bio: "You carry a big spirit and a wonderful sense of self. You are funny, deeply affectionate with your favourite people, and brave enough to walk your own path with confidence. You bring character and warmth to every gathering you join.", lovedFor: "Your honesty, your humour, and the fierce loyalty you show your inner circle.", happinessIs: "Cosy evenings and laughing with the people who know you best.", image: "june-dachshund.jpg" },
+        { monthNumber: 7, slug: "july", month: "July", shortMonth: "Jul", breed: "Siberian Husky", archetype: "The Free Spirit", traits: ["Adventurous", "Expressive", "Full of Wonder"], bio: "You were made for wide horizons and a life lived with enthusiasm. Independent yet deeply connected to your pack, you inspire others to stay curious, dream bigger, and enjoy the journey. Your energy is contagious in the very best way.", lovedFor: "You bring excitement, honesty, and a spark of adventure into their lives.", happinessIs: "Exploring somewhere new with the people you trust most.", image: "july-husky.jpg" },
+        { monthNumber: 8, slug: "august", month: "August", shortMonth: "Aug", breed: "Labrador Retriever", archetype: "The True Friend", traits: ["Generous", "Upbeat", "Always Welcome"], bio: "You are pure warmth in human form. Friendly, loyal, and quick to see the good in others, you have a natural way of turning strangers into friends and everyday moments into fond memories. Wherever you go, people are genuinely glad to see you walk through the door.", lovedFor: "Your big smile, your generous nature, and your gift for putting everyone at ease.", happinessIs: "Sunshine, good laughs, and a full table of friends and family.", image: "august-labrador.jpg" },
+        { monthNumber: 9, slug: "september", month: "September", shortMonth: "Sep", breed: "Australian Shepherd", archetype: "The Spirited Guide", traits: ["Vibrant", "Thoughtful", "Deeply Connected"], bio: "You balance bright energy with genuine care for the people around you. Creative, perceptive, and always ready to lend a hand, you bring momentum and heart to every group you belong to. You notice when someone needs encouragement and never hesitate to offer it.", lovedFor: "Your enthusiasm and the way you bring people together.", happinessIs: "Moving outdoors and sharing the trail with someone you love.", image: "september-australian-shepherd.jpg" },
+        { monthNumber: 10, slug: "october", month: "October", shortMonth: "Oct", breed: "Greyhound", archetype: "The Gentle Soul", traits: ["Calm", "Graceful", "Quietly Brilliant"], bio: "You have a peaceful presence that instantly slows down a busy room. Thoughtful and perceptive, you know when to give your all and when to savour a quiet moment. Your affection may be gentle, but it runs deep and lasts a lifetime.", lovedFor: "Your soothing nature and the calm wisdom you share without ever needing to shout.", happinessIs: "A peaceful afternoon, warm sunshine, and the comfort of home.", image: "october-greyhound.jpg" },
+        { monthNumber: 11, slug: "november", month: "November", shortMonth: "Nov", breed: "Poodle", archetype: "The Bright Companion", traits: ["Graceful", "Sharp", "Warmly Attentive"], bio: "You blend quick intelligence with genuine charm and good taste. Thoughtful, adaptable, and delightfully witty, you make life richer for the people lucky enough to share it with you. Beneath your polished style is a playful, affectionate heart that loves deeply.", lovedFor: "Your clever humour, your thoughtfulness, and the effortless warmth you bring to every room.", happinessIs: "Great conversation, a touch of beauty, and time with your favourite people.", image: "november-poodle.jpg" },
+        { monthNumber: 12, slug: "december", month: "December", shortMonth: "Dec", breed: "Jack Russell Terrier", archetype: "The Spark of Life", traits: ["Lively", "Courageous", "Endlessly Young at Heart"], bio: "You pack more heart, curiosity, and joy into a single day than most people manage in a week. Bold, cheerful, and endlessly resourceful, you greet life with bright eyes and a ready laugh. You remind everyone around you to stay playful and never stop exploring.", lovedFor: "Your fearless optimism and the way you light up a room the moment you arrive.", happinessIs: "A new adventure, a good laugh, and staying curious every single day.", image: "december-jack-russell.jpg" }
+      ],
+      fish: [
+        { monthNumber: 1, slug: "january", month: "January", shortMonth: "Jan", species: "Great White Shark", archetype: "The Quiet Leader", traits: ["Composed", "Independent", "Deeply Observant"], bio: "You move through life with natural authority and a quiet sense of purpose. Beneath your calm exterior lies sharp intuition, patience, and the courage to chart your own course. Those who truly know you discover a thoughtful, fiercely capable soul.", lovedFor: "Your steady composure and the quiet reassurance you bring when waters get rough.", happinessIs: "Open horizons, unhurried time, and trusting your own instincts.", image: "january-great-white-shark.jpg" },
+        { monthNumber: 2, slug: "february", month: "February", shortMonth: "Feb", species: "Electric Eel", archetype: "The Bright Original", traits: ["Electric", "Creative", "Unmistakably You"], bio: "You carry a rare spark that instantly wakes up any room you enter. Curious, inventive, and refreshingly original, you see connections others miss and bring fresh energy to everyday life. You remind people that being different is a quiet superpower.", lovedFor: "Your lively mind, quick wit, and the bright spark you bring to every conversation.", happinessIs: "Good ideas flowing freely and sharing laughs with people who get you.", image: "february-electric-eel.jpg" },
+        { monthNumber: 3, slug: "march", month: "March", shortMonth: "Mar", species: "Seahorse", archetype: "The Gentle Dreamer", traits: ["Graceful", "Devoted", "Quietly Strong"], bio: "You prove that gentleness and strength belong together. Thoughtful, artistic, and deeply loyal to the people you hold dear, you move to your own unhurried rhythm in a noisy world. Once you anchor your heart to someone, your care is steady and lasting.", lovedFor: "Your tender presence and the way you make loved ones feel cherished.", happinessIs: "Peaceful mornings, creative quiet, and holding close to home.", image: "march-seahorse.jpg" },
+        { monthNumber: 4, slug: "april", month: "April", shortMonth: "Apr", species: "Siamese Fighting Fish", archetype: "The Vibrant Trailblazer", traits: ["Bold", "Expressive", "Full of Spirit"], bio: "You were never meant to blend into the background. Passionate, proud, and rich in character, you bring colour, confidence, and heart into everything you choose to do. Beneath your striking style is a surprisingly tender soul who defends the people you love.", lovedFor: "Your fearless spirit and the vibrant energy you bring wherever you go.", happinessIs: "Room to shine, honest expression, and chasing a bold new goal.", image: "april-siamese-fighting-fish.jpg" },
+        { monthNumber: 5, slug: "may", month: "May", shortMonth: "May", species: "Goldfish", archetype: "The Bright Heart", traits: ["Warm", "Cheerful", "Endlessly Kind"], bio: "You turn ordinary moments into golden memories without even trying. Easy to be around, thoughtful, and full of simple warmth, you notice the small joys that make life sweet. People leave your company feeling lighter, calmer, and genuinely cared for.", lovedFor: "Your sunny nature and the comforting warmth you share so freely.", happinessIs: "Warm sunlight, familiar faces, and savouring life's simple pleasures.", image: "may-goldfish.jpg" },
+        { monthNumber: 6, slug: "june", month: "June", shortMonth: "Jun", species: "Clownfish", archetype: "The Loyal Optimist", traits: ["Playful", "Courageous", "Deeply Devoted"], bio: "You are the kind of person who makes others feel right at home. Your cheerful spirit often hides a quiet grit and an unexpected courage when standing up for the people you love. Where others see obstacles, you spot possibilities and brighten the whole room.", lovedFor: "Your playful warmth and the way you stand by your favourite people.", happinessIs: "Shared laughter, a strong sense of belonging, and bright company.", image: "june-clownfish.jpg" },
+        { monthNumber: 7, slug: "july", month: "July", shortMonth: "Jul", species: "Blue Tang", archetype: "The Devoted Companion", traits: ["Warmhearted", "Resilient", "Always Encouraging"], bio: "You bring kindness, optimism, and open-hearted loyalty to every friendship. Even when life feels messy or unpredictable, you keep swimming forward with humour and grace. Your gift is reminding the people around you that better days are always just ahead.", lovedFor: "Your big heart, gentle humour, and unwavering encouragement.", happinessIs: "Blue skies, warm water, and drifting happily alongside good friends.", image: "july-blue-tang.jpg" },
+        { monthNumber: 8, slug: "august", month: "August", shortMonth: "Aug", species: "Koi Carp", archetype: "The Noble Striver", traits: ["Resilient", "Graceful", "Rich in Wisdom"], bio: "You carry quiet dignity and remarkable staying power. Patient yet ambitious, you flow around obstacles rather than letting them wear you down, growing stronger and wiser with every turn. Friends admire both your poise and your generous, encouraging heart.", lovedFor: "Your steady grace and the quiet inspiration you give to others.", happinessIs: "Calm waters, purposeful progress, and sharing abundance with loved ones.", image: "august-koi-carp.jpg" },
+        { monthNumber: 9, slug: "september", month: "September", shortMonth: "Sep", species: "Swordfish", archetype: "The Focused Navigator", traits: ["Sharp", "Decisive", "Honourable"], bio: "You have a clear mind and a natural gift for cutting straight to what matters. Perceptive, capable, and quietly driven, you set high standards for yourself while staying fair and thoughtful with everyone else. When things get complicated, people trust your sense of direction.", lovedFor: "Your clear thinking, dependability, and straightforward kindness.", happinessIs: "A clear horizon, meaningful work, and a well-earned sense of progress.", image: "september-swordfish.jpg" },
+        { monthNumber: 10, slug: "october", month: "October", shortMonth: "Oct", species: "Pufferfish", archetype: "The Cheerful Guardian", traits: ["Charming", "Resourceful", "Big-Hearted"], bio: "You blend easygoing charm with surprising cleverness and protective warmth. Approachable, funny, and wonderfully observant, you keep the peace effortlessly while always looking out for your inner circle. Nobody expects just how resourceful you are until it really counts.", lovedFor: "Your disarming humour and your quiet readiness to protect the people you love.", happinessIs: "Good company, easy balance, and peaceful days with your inner circle.", image: "october-pufferfish.jpg" },
+        { monthNumber: 11, slug: "november", month: "November", shortMonth: "Nov", species: "Anglerfish", archetype: "The Guiding Light", traits: ["Intuitive", "Deeply Wise", "Quietly Magnetic"], bio: "You are not afraid of deep waters or big questions. Thoughtful, perceptive, and fiercely authentic, you bring a steady inner glow that helps others find their way through uncertain times. Beneath your intriguing mystery lives an extraordinarily loyal and caring friend.", lovedFor: "Your depth, honesty, and the reassuring light you offer when things feel dark.", happinessIs: "Late-night heart-to-hearts, quiet discovery, and real connection.", image: "november-anglerfish.jpg" },
+        { monthNumber: 12, slug: "december", month: "December", shortMonth: "Dec", species: "Piranha", archetype: "The Spirited Adventurer", traits: ["Lively", "Fiercely Loyal", "Full of Drive"], bio: "You live life at full volume and never do anything by halves. Energetic, candid, and wonderfully protective of your crew, you turn every gathering into a memory worth keeping. Your enthusiasm is infectious, and your loyalty runs deeper than anyone expects.", lovedFor: "Your lively spirit, straight-up honesty, and fierce devotion to your crew.", happinessIs: "Big adventures, shared feasts, and diving straight into good times.", image: "december-piranha.jpg" }
+      ]
+    };
 
-    let allCards = [];
+    let collectionsData = {
+      dogs: FALLBACK_COLLECTIONS.dogs,
+      fish: FALLBACK_COLLECTIONS.fish
+    };
+    let activeCollection = "dogs";
     let currentCard = null;
     let activeGiftUrl = "";
     let activePersonal = { occasion: "", recipientName: "", personalMessage: "", signOff: "" };
     const preloadedImages = new Set();
 
+    const collectionNav = document.getElementById('collectionNav');
     const monthNav = document.getElementById('monthNav');
     const flipScene = document.getElementById('flipScene');
     const flipCard = document.getElementById('flipCard');
     const flipHintBtn = document.getElementById('flipHintBtn');
     const flipHintText = document.getElementById('flipHintText');
     const giftSuccessText = document.getElementById('giftSuccessText');
+    const discoverLinkText = document.getElementById('discoverLinkText');
 
     const cardFront = document.getElementById('cardFront');
     const cardArt = document.getElementById('cardArt');
@@ -1400,6 +1532,18 @@
 
     const productSchema = document.getElementById('productSchema');
     const toast = document.getElementById('toast');
+
+    function getCardName(card) {
+      return card ? (card.species || card.breed || '') : '';
+    }
+
+    function getMeta() {
+      return COLLECTION_META[activeCollection] || COLLECTION_META.dogs;
+    }
+
+    function getCards() {
+      return collectionsData[activeCollection] || collectionsData.dogs;
+    }
 
     function showToast(text) {
       toast.textContent = text;
@@ -1456,7 +1600,7 @@
     });
 
     function preloadAllImages() {
-      allCards.forEach((card) => {
+      getCards().forEach((card) => {
         if (preloadedImages.has(card.image)) return;
         const img = new Image();
         img.src = card.image;
@@ -1465,19 +1609,25 @@
     }
 
     function updateStructuredData(card) {
+      const meta = getMeta();
+      const cardName = getCardName(card);
+      const schemaUrl = activeCollection === 'dogs'
+        ? `https://twelvepassions.com/?month=${card.slug}`
+        : `https://twelvepassions.com/?collection=${activeCollection}&month=${card.slug}`;
+
       const schema = {
         "@context": "https://schema.org",
         "@type": "Product",
-        "name": `${card.month} Birth Dog Card: ${card.breed} (${card.archetype})`,
+        "name": `${card.month} ${meta.noun} Card: ${cardName} (${card.archetype})`,
         "brand": { "@type": "Brand", "name": "Twelve Passions" },
         "description": card.bio,
-        "url": `https://twelvepassions.com/?month=${card.slug}`,
+        "url": schemaUrl,
         "image": `https://twelvepassions.com/${card.image}`,
-        "category": "Digital Greeting Cards > Dog Lovers > Birth Month",
+        "category": meta.category,
         "additionalProperty": [
-          { "@type": "PropertyValue", "name": "Collection", "value": "Dogs" },
+          { "@type": "PropertyValue", "name": "Collection", "value": meta.label },
           { "@type": "PropertyValue", "name": "BirthMonth", "value": card.month },
-          { "@type": "PropertyValue", "name": "Breed", "value": card.breed },
+          { "@type": "PropertyValue", "name": meta.propertyLabel, "value": cardName },
           { "@type": "PropertyValue", "name": "Archetype", "value": card.archetype },
           { "@type": "PropertyValue", "name": "Traits", "value": card.traits.join(", ") }
         ],
@@ -1523,29 +1673,63 @@
       cardFront.classList.remove('is-loading');
     }
 
+    function syncCollectionUI() {
+      document.body.classList.toggle('collection-fish', activeCollection === 'fish');
+      document.querySelectorAll('.collection-btn').forEach((btn) => {
+        const isActive = btn.dataset.collection === activeCollection;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      discoverLinkText.textContent = activeCollection === 'fish'
+        ? 'Discover your own birth month fish'
+        : 'Discover your own birth month dog';
+    }
+
+    function buildMonthNav() {
+      const cards = getCards();
+      monthNav.innerHTML = '';
+      cards.forEach((card) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'month-btn';
+        btn.dataset.slug = card.slug;
+        btn.textContent = card.shortMonth;
+        btn.title = `${card.month}: ${getCardName(card)}`;
+        btn.addEventListener('click', () => {
+          setFlipped(false);
+          renderCard(card.slug);
+        });
+        monthNav.appendChild(btn);
+      });
+    }
+
     function renderCard(slug, updateUrl = true) {
-      const card = allCards.find((c) => c.slug === slug) || allCards[1];
+      const meta = getMeta();
+      const cards = getCards();
+      const fallbackIndex = activeCollection === 'dogs' ? 1 : 0;
+      const card = cards.find((c) => c.slug === slug) || cards[fallbackIndex];
       currentCard = card;
+      const cardName = getCardName(card);
 
       document.querySelectorAll('.month-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.slug === card.slug);
       });
 
-      monthBadge.textContent = `${card.month} Birth Dog`;
-      frontBreed.textContent = card.breed;
+      monthBadge.textContent = `${card.month} ${meta.noun}`;
+      frontBreed.textContent = cardName;
       frontArchetype.textContent = card.archetype;
 
-      backKicker.innerHTML = `${card.month} &middot; ${card.breed}`;
+      backKicker.innerHTML = `${card.month} &middot; ${cardName}`;
       backArchetype.textContent = card.archetype;
       backTraits.innerHTML = card.traits.join(' &middot; ');
       backBio.textContent = card.bio;
       lovedForText.textContent = card.lovedFor;
       happinessText.textContent = card.happinessIs;
 
-      modalSub.textContent = `Add a personal touch to the back of this ${card.month} ${card.breed} card.`;
-      document.title = `${card.month} Birth Dog: ${card.breed} | Twelve Passions`;
+      modalSub.textContent = `Add a personal touch to the back of this ${card.month} ${cardName} card.`;
+      document.title = `${card.month} ${meta.noun}: ${cardName} | Twelve Passions`;
 
-      cardArt.alt = `${card.month} Birth Dog: ${card.breed} celestial illustration`;
+      cardArt.alt = `${card.month} ${meta.noun}: ${cardName} illustration`;
       cardArt.classList.add('loading');
       cardFront.classList.add('is-loading');
       cardArt.onload = markArtReady;
@@ -1557,6 +1741,11 @@
 
       if (updateUrl && window.location.protocol !== 'file:') {
         const url = new URL(window.location.href);
+        if (activeCollection === 'dogs') {
+          url.searchParams.delete('collection');
+        } else {
+          url.searchParams.set('collection', activeCollection);
+        }
         url.searchParams.set('month', card.slug);
         url.searchParams.delete('gift');
         url.searchParams.delete('session_id');
@@ -1566,21 +1755,30 @@
       updateStructuredData(card);
     }
 
-    function buildMonthNav() {
-      monthNav.innerHTML = '';
-      allCards.forEach((card) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'month-btn';
-        btn.dataset.slug = card.slug;
-        btn.textContent = card.shortMonth;
-        btn.title = `${card.month}: ${card.breed}`;
-        btn.addEventListener('click', () => {
-          setFlipped(false);
-          renderCard(card.slug);
-        });
-        monthNav.appendChild(btn);
-      });
+    function switchCollection(collectionKey) {
+      if (!COLLECTION_META[collectionKey] || collectionKey === activeCollection) return;
+      activeCollection = collectionKey;
+      syncCollectionUI();
+      buildMonthNav();
+      setFlipped(false);
+      const targetSlug = currentCard ? currentCard.slug : COLLECTION_META[collectionKey].defaultMonth;
+      renderCard(targetSlug, true);
+      setTimeout(preloadAllImages, 200);
+    }
+
+    collectionNav.querySelectorAll('.collection-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchCollection(btn.dataset.collection));
+    });
+
+    function detectGiftCollection(gift) {
+      if (gift.collection && COLLECTION_META[gift.collection]) {
+        return gift.collection;
+      }
+      const targetName = String(gift.species || gift.breed || '').toLowerCase();
+      if (targetName && collectionsData.fish.some((c) => getCardName(c).toLowerCase() === targetName)) {
+        return 'fish';
+      }
+      return 'dogs';
     }
 
     async function loadGiftView(giftId, sessionId) {
@@ -1599,9 +1797,14 @@
         }
 
         const gift = data.gift;
+        activeCollection = detectGiftCollection(gift);
+        syncCollectionUI();
+        buildMonthNav();
+
         renderCard(gift.monthSlug, false);
         applyPersonalisation(gift.occasion, gift.recipientName, gift.personalMessage, gift.signOff);
-        document.title = `${gift.occasion}: ${gift.recipientName || gift.breed} | Twelve Passions`;
+        const cardName = getCardName(currentCard) || gift.breed;
+        document.title = `${gift.occasion}: ${gift.recipientName || cardName} | Twelve Passions`;
 
         const cleanUrl = `${window.location.origin}${window.location.pathname}?gift=${encodeURIComponent(gift.id)}`;
         activeGiftUrl = cleanUrl;
@@ -1631,17 +1834,21 @@
       }
     }
 
-    async function init() {
+    async function loadCollectionJson(key) {
       try {
-        const response = await fetch('./dogs.json');
-        if (!response.ok) throw new Error('Could not load dogs.json');
-        const data = await response.json();
-        allCards = data.cards;
+        const res = await fetch(COLLECTION_META[key].jsonPath);
+        if (!res.ok) throw new Error(`Could not load ${key}`);
+        const data = await res.json();
+        if (Array.isArray(data.cards) && data.cards.length) {
+          collectionsData[key] = data.cards;
+        }
       } catch (err) {
-        allCards = FALLBACK_CARDS;
+        collectionsData[key] = FALLBACK_COLLECTIONS[key];
       }
+    }
 
-      buildMonthNav();
+    async function init() {
+      await Promise.all([loadCollectionJson('dogs'), loadCollectionJson('fish')]);
 
       const params = new URLSearchParams(window.location.search);
       const giftId = params.get('gift');
@@ -1652,7 +1859,13 @@
         return;
       }
 
-      const requestedMonth = (params.get('month') || 'february').toLowerCase();
+      const requestedCollection = (params.get('collection') || 'dogs').toLowerCase();
+      activeCollection = COLLECTION_META[requestedCollection] ? requestedCollection : 'dogs';
+      syncCollectionUI();
+      buildMonthNav();
+
+      const defaultMonth = getMeta().defaultMonth;
+      const requestedMonth = (params.get('month') || defaultMonth).toLowerCase();
       renderCard(requestedMonth, false);
       setFlipped(false);
       setTimeout(preloadAllImages, 400);
@@ -1785,8 +1998,9 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            collection: activeCollection,
             monthSlug: currentCard.slug,
-            breed: currentCard.breed,
+            breed: getCardName(currentCard),
             occasion: occasionInput.value.trim() || 'Happy Birthday',
             recipientName,
             personalMessage,
@@ -1860,6 +2074,8 @@
           img.src = currentCard.image;
         });
 
+        const meta = getMeta();
+        const cardName = getCardName(currentCard);
         const W = 1080;
         const H = 1760;
         const canvas = document.createElement('canvas');
@@ -1868,9 +2084,15 @@
         const ctx = canvas.getContext('2d');
 
         const bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, '#221747');
-        bg.addColorStop(0.55, '#120e25');
-        bg.addColorStop(1, '#0c0a1b');
+        if (activeCollection === 'fish') {
+          bg.addColorStop(0, '#0f3a4a');
+          bg.addColorStop(0.55, '#09222d');
+          bg.addColorStop(1, '#06141d');
+        } else {
+          bg.addColorStop(0, '#221747');
+          bg.addColorStop(0.55, '#120e25');
+          bg.addColorStop(1, '#0c0a1b');
+        }
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
@@ -1882,7 +2104,7 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = '#e7c988';
         ctx.font = '600 24px Cinzel, Georgia, serif';
-        ctx.fillText(`${currentCard.month.toUpperCase()} BIRTH DOG`, W / 2, 80);
+        ctx.fillText(`${currentCard.month.toUpperCase()} ${meta.noun.toUpperCase()}`, W / 2, 80);
 
         const artW = 490;
         const artH = 735;
@@ -1947,7 +2169,7 @@
 
         ctx.fillStyle = '#947129';
         ctx.font = '600 22px Inter, sans-serif';
-        ctx.fillText(`${currentCard.month.toUpperCase()}  ·  ${currentCard.breed.toUpperCase()}`, W / 2, y);
+        ctx.fillText(`${currentCard.month.toUpperCase()}  ·  ${cardName.toUpperCase()}`, W / 2, y);
         y += 48;
 
         ctx.fillStyle = '#1b1433';
@@ -2009,7 +2231,7 @@
         ctx.font = '500 20px Inter, sans-serif';
         ctx.fillText('twelvepassions.com  ·  Free to discover. Personal to give.', W / 2, H - 30);
 
-        const safeName = (activePersonal.recipientName || currentCard.breed)
+        const safeName = (activePersonal.recipientName || cardName)
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-|-$/g, '');
@@ -2048,10 +2270,13 @@
 
     document.getElementById('shareFreeBtn').addEventListener('click', () => {
       if (!currentCard) return;
+      const meta = getMeta();
+      const cardName = getCardName(currentCard);
+      const subject = activeCollection === 'fish' ? 'fish' : 'dog';
       shareLink(
         window.location.href,
-        `${currentCard.month} Birth Dog: ${currentCard.breed} | Twelve Passions`,
-        `My birth month dog is the ${currentCard.breed} (${currentCard.archetype})! Flip yours on Twelve Passions:`
+        `${currentCard.month} ${meta.noun}: ${cardName} | Twelve Passions`,
+        `My birth month ${subject} is the ${cardName} (${currentCard.archetype})! Flip yours on Twelve Passions:`
       );
     });
 
