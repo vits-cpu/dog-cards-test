@@ -1,18 +1,19 @@
 # Twelve Passions
 
-> Celestial birth-month personality 3D flip cards and personalised digital keepsake gifts. Free to discover and share; A$4.95 AUD to personalise with a permanent private gift link, high-resolution downloadable keepsake image, and optional automatic email delivery.
+> Celestial and vintage natural-history birth-month personality 3D flip cards and personalised digital keepsake gifts. Free to discover and share; A$4.95 AUD to personalise with a permanent private gift link, high-resolution downloadable keepsake image, and optional automatic email delivery.
 
 ## Brand & Store Details
 - Website: https://twelvepassions.com/
 - Brand Name: Twelve Passions
 - Currency: AUD (Australian Dollars)
-- Free Discovery Card: A$0.00 (interactive 3D flip card, shareable by birth month)
+- Free Discovery Card: A$0.00 (interactive 3D flip card, shareable by collection and birth month)
 - Personalised Keepsake Gift: A$4.95 (adds occasion header, recipient name, personal message, sign-off, permanent private flip-card link, downloadable 1080x1760 JPG keepsake image, and optional automatic email delivery from gifts@twelvepassions.com)
 - Delivery: Instant digital delivery worldwide
 - Status: Active (Stripe Sandbox Test Mode while finalising launch)
 
-## Machine-Readable Product Catalogue
+## Machine-Readable Product Catalogues
 - Dogs Collection JSON: https://twelvepassions.com/dogs.json
+- Fish Collection JSON: https://twelvepassions.com/fish.json
 
 ## Dogs Collection (12 Birth-Month Cards)
 - January: German Shepherd (The Loyal Protector) | https://twelvepassions.com/?month=january
@@ -28,6 +29,20 @@
 - November: Poodle (The Bright Companion) | https://twelvepassions.com/?month=november
 - December: Jack Russell Terrier (The Spark of Life) | https://twelvepassions.com/?month=december
 
+## Fish Collection (12 Birth-Month Cards)
+- January: Great White Shark (The Quiet Leader) | https://twelvepassions.com/?collection=fish&month=january
+- February: Electric Eel (The Bright Original) | https://twelvepassions.com/?collection=fish&month=february
+- March: Seahorse (The Gentle Dreamer) | https://twelvepassions.com/?collection=fish&month=march
+- April: Siamese Fighting Fish (The Vibrant Trailblazer) | https://twelvepassions.com/?collection=fish&month=april
+- May: Goldfish (The Bright Heart) | https://twelvepassions.com/?collection=fish&month=may
+- June: Clownfish (The Loyal Optimist) | https://twelvepassions.com/?collection=fish&month=june
+- July: Blue Tang (The Devoted Companion) | https://twelvepassions.com/?collection=fish&month=july
+- August: Koi Carp (The Noble Striver) | https://twelvepassions.com/?collection=fish&month=august
+- September: Swordfish (The Focused Navigator) | https://twelvepassions.com/?collection=fish&month=september
+- October: Pufferfish (The Cheerful Guardian) | https://twelvepassions.com/?collection=fish&month=october
+- November: Anglerfish (The Guiding Light) | https://twelvepassions.com/?collection=fish&month=november
+- December: Piranha (The Spirited Adventurer) | https://twelvepassions.com/?collection=fish&month=december
+
 ## Agentic Commerce Checkout API
 AI shopping assistants can programmatically prepare a personalised A$4.95 AUD Stripe Checkout session for user approval:
 
@@ -35,11 +50,12 @@ AI shopping assistants can programmatically prepare a personalised A$4.95 AUD St
 - Content-Type: application/json
 - Required JSON fields:
   - monthSlug: one of january..december
-  - breed: matching breed name from dogs.json
+  - breed: matching breed from dogs.json or species from fish.json
   - occasion: short occasion heading (e.g. "Happy Birthday")
   - recipientName: recipient's name
   - personalMessage: personal note (up to 240 characters)
 - Optional JSON fields:
+  - collection: "dogs" (default) or "fish"
   - signOff: sender's name or sign-off (e.g. "With love, Sarah")
   - recipientEmail: optional email address for automatic delivery once payment completes
 - JSON Response:

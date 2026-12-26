@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Twelve Passions API",
-    "version": "1.0.0",
-    "description": "Agentic commerce API for Twelve Passions personalised celestial birth-month flip cards (A$4.95 AUD). Full product catalogue available at https://twelvepassions.com/dogs.json."
+    "version": "1.1.0",
+    "description": "Agentic commerce API for Twelve Passions personalised birth-month flip cards (A$4.95 AUD) across Dogs and Fish collections. Full product catalogues available at https://twelvepassions.com/dogs.json and https://twelvepassions.com/fish.json."
   },
   "servers": [
     {
@@ -15,7 +15,7 @@
     "/": {
       "get": {
         "operationId": "getApiStatus",
-        "summary": "Check API health and email readiness",
+        "summary": "Check API health, collections, and email readiness",
         "responses": {
           "200": {
             "description": "API is online",
@@ -26,6 +26,10 @@
                   "properties": {
                     "ok": { "type": "boolean" },
                     "service": { "type": "string" },
+                    "collections": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
                     "emailEnabled": { "type": "boolean" }
                   }
                 }
@@ -47,11 +51,21 @@
                 "type": "object",
                 "required": ["monthSlug", "breed"],
                 "properties": {
+                  "collection": {
+                    "type": "string",
+                    "enum": ["dogs", "fish"],
+                    "default": "dogs",
+                    "description": "Card collection ('dogs' or 'fish')."
+                  },
                   "monthSlug": {
                     "type": "string",
                     "enum": ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
                   },
-                  "breed": { "type": "string", "example": "Siberian Husky" },
+                  "breed": {
+                    "type": "string",
+                    "description": "Matching dog breed from dogs.json or fish species from fish.json.",
+                    "example": "Clownfish"
+                  },
                   "occasion": { "type": "string", "example": "Happy Birthday" },
                   "recipientName": { "type": "string", "example": "Sarah" },
                   "personalMessage": { "type": "string", "maxLength": 240, "example": "Wishing you a wonderful year of adventures!" },
