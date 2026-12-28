@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Twelve Passions | Birth Month Cards</title>
-  <meta name="description" content="Twelve Passions: discover which dog or fish matches your birth month. Flip your free celestial card, share with friends, or send a personalised keepsake gift." />
+  <meta name="description" content="Twelve Passions: discover which dog, fish, or cat matches your birth month. Flip your free card, share with friends, or send a personalised keepsake gift." />
 
   <!-- Social Share Preview Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Twelve Passions" />
   <meta property="og:url" content="https://twelvepassions.com/" />
-  <meta property="og:title" content="Twelve Passions: Birth Month Cards (Dogs &amp; Fish)" />
-  <meta property="og:description" content="Discover and flip your birth-month Dog or Fish card for free, or personalise it as a thoughtful keepsake gift." />
+  <meta property="og:title" content="Twelve Passions: Birth Month Cards (Dogs, Fish &amp; Cats)" />
+  <meta property="og:description" content="Discover and flip your birth-month Dog, Fish, or Cat card for free, or personalise it as a thoughtful keepsake gift." />
   <meta property="og:image" content="https://twelvepassions.com/february-chihuahua.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Twelve Passions: Birth Month Cards" />
-  <meta name="twitter:description" content="Discover your birth-month Dog or Fish card for free!" />
+  <meta name="twitter:description" content="Discover your birth-month Dog, Fish, or Cat card for free!" />
   <meta name="twitter:image" content="https://twelvepassions.com/february-chihuahua.jpg" />
 
   <!-- Agentic Commerce structured data (updated dynamically per selected card) -->
@@ -24,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Twelve Passions: Birth Month Cards",
-    "description": "Feel-good birth-month personality flip cards across Dogs and Fish collections. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
+    "description": "Feel-good birth-month personality flip cards across Dogs, Fish, and Cats collections. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
     "url": "https://twelvepassions.com/"
   }
   </script>
@@ -77,6 +77,15 @@
       background:
         radial-gradient(circle at 20% 15%, rgba(36, 145, 168, 0.26), transparent 45%),
         radial-gradient(circle at 80% 80%, rgba(231, 201, 136, 0.14), transparent 45%),
+        radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg-deep) 72%);
+    }
+
+    body.collection-cats {
+      --bg-deep: #0b1120;
+      --bg-glow: #1f2e4d;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(196, 98, 67, 0.26), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(45, 86, 140, 0.28), transparent 48%),
         radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg-deep) 72%);
     }
 
@@ -241,7 +250,7 @@
       border: none;
       color: var(--text-muted);
       min-height: 40px;
-      padding: 8px 20px;
+      padding: 8px 18px;
       border-radius: 999px;
       font-family: 'Cinzel', Georgia, serif;
       font-size: 13px;
@@ -355,6 +364,10 @@
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.62), 0 0 42px rgba(32, 134, 156, 0.24);
     }
 
+    body.collection-cats .card-face {
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.62), 0 0 42px rgba(196, 98, 67, 0.24);
+    }
+
     @keyframes portraitShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
@@ -369,6 +382,11 @@
 
     body.collection-fish .card-front {
       background: linear-gradient(110deg, #09202b 25%, #134456 50%, #09202b 75%);
+      background-size: 200% 100%;
+    }
+
+    body.collection-cats .card-front {
+      background: linear-gradient(110deg, #10192b 25%, #243859 50%, #10192b 75%);
       background-size: 200% 100%;
     }
 
@@ -1087,7 +1105,8 @@
     @media (max-width: 640px) {
       .collection-btn {
         min-height: 44px;
-        padding: 10px 20px;
+        padding: 10px 14px;
+        font-size: 12px;
       }
 
       .month-btn {
@@ -1174,6 +1193,15 @@
           <circle cx="8" cy="11" r="1" fill="currentColor" />
         </svg>
         <span>Fish</span>
+      </button>
+      <button class="collection-btn" type="button" role="tab" aria-selected="false" data-collection="cats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 10V4l4.5 3.5h7L20 4v6c0 5.5-3.6 9.5-8 9.5S4 15.5 4 10Z" />
+          <circle cx="9.5" cy="12" r="1" fill="currentColor" />
+          <circle cx="14.5" cy="12" r="1" fill="currentColor" />
+          <path d="M10.5 15l1.5 1 1.5-1" />
+        </svg>
+        <span>Cats</span>
       </button>
     </div>
     <nav class="month-nav" id="monthNav" aria-label="Choose birth month"></nav>
@@ -1381,6 +1409,15 @@
         jsonPath: "./fish.json",
         category: "Digital Greeting Cards > Ocean & Fish Lovers > Birth Month",
         propertyLabel: "Species"
+      },
+      cats: {
+        key: "cats",
+        label: "Cats",
+        noun: "Birth Cat",
+        defaultMonth: "january",
+        jsonPath: "./cats.json",
+        category: "Digital Greeting Cards > Cat Lovers > Birth Month",
+        propertyLabel: "Breed"
       }
     };
 
@@ -1390,7 +1427,7 @@
         html: `
           <p>Twelve Passions creates feel-good birth-month flip cards designed to celebrate the people you care about.</p>
           <p>Every card is free to discover and share so friends can look up their own birth month. For A$4.95 AUD, you can personalise any card with an occasion, recipient name, and personal note delivered as a permanent interactive flip-card link, a high-resolution keepsake JPG image, and optional automatic email delivery.</p>
-          <p>Based in Australia, featuring our 12-breed Dogs collection and our 12-species Fish collection, with more passions to come.</p>
+          <p>Based in Australia, featuring our 12-breed Dogs collection, 12-species Fish collection, and 12-breed Cats collection, with more passions to come.</p>
         `
       },
       faq: {
@@ -1473,12 +1510,27 @@
         { monthNumber: 10, slug: "october", month: "October", shortMonth: "Oct", species: "Pufferfish", archetype: "The Cheerful Guardian", traits: ["Charming", "Resourceful", "Big-Hearted"], bio: "You blend easygoing charm with surprising cleverness and protective warmth. Approachable, funny, and wonderfully observant, you keep the peace effortlessly while always looking out for your inner circle. Nobody expects just how resourceful you are until it really counts.", lovedFor: "Your disarming humour and your quiet readiness to protect the people you love.", happinessIs: "Good company, easy balance, and peaceful days with your inner circle.", image: "october-pufferfish.jpg" },
         { monthNumber: 11, slug: "november", month: "November", shortMonth: "Nov", species: "Anglerfish", archetype: "The Guiding Light", traits: ["Intuitive", "Deeply Wise", "Quietly Magnetic"], bio: "You are not afraid of deep waters or big questions. Thoughtful, perceptive, and fiercely authentic, you bring a steady inner glow that helps others find their way through uncertain times. Beneath your intriguing mystery lives an extraordinarily loyal and caring friend.", lovedFor: "Your depth, honesty, and the reassuring light you offer when things feel dark.", happinessIs: "Late-night heart-to-hearts, quiet discovery, and real connection.", image: "november-anglerfish.jpg" },
         { monthNumber: 12, slug: "december", month: "December", shortMonth: "Dec", species: "Piranha", archetype: "The Spirited Adventurer", traits: ["Lively", "Fiercely Loyal", "Full of Drive"], bio: "You live life at full volume and never do anything by halves. Energetic, candid, and wonderfully protective of your crew, you turn every gathering into a memory worth keeping. Your enthusiasm is infectious, and your loyalty runs deeper than anyone expects.", lovedFor: "Your lively spirit, straight-up honesty, and fierce devotion to your crew.", happinessIs: "Big adventures, shared feasts, and diving straight into good times.", image: "december-piranha.jpg" }
+      ],
+      cats: [
+        { monthNumber: 1, slug: "january", month: "January", shortMonth: "Jan", species: "Maine Coon", archetype: "The Gentle Giant", traits: ["Steady", "Warmhearted", "Quietly Regal"], bio: "You carry a calm, reassuring strength that makes everyone around you feel safe. Thoughtful, capable, and surprisingly playful beneath your dignified poise, you lead with quiet kindness rather than noise. The people lucky enough to know you treasure your steady heart.", lovedFor: "Your comforting presence and the generous warmth behind your calm strength.", happinessIs: "Unhurried mornings, cosy spaces, and quiet time with your favourite people.", image: "january-maine-coon.jpg" },
+        { monthNumber: 2, slug: "february", month: "February", shortMonth: "Feb", species: "Ragdoll", archetype: "The Devoted Heart", traits: ["Affectionate", "Gentle", "Deeply Loyal"], bio: "You have a gift for softening any room the moment you arrive. Tender, trusting, and effortlessly sweet, you value real closeness and show your love through patience and quiet presence. Being near you feels like exhaling after a long day.", lovedFor: "Your open heart and the gentle way you make people feel truly cherished.", happinessIs: "Warm blankets, heartfelt company, and slow afternoons close to home.", image: "february-ragdoll.jpg" },
+        { monthNumber: 3, slug: "march", month: "March", shortMonth: "Mar", species: "Siamese", archetype: "The Expressive Muse", traits: ["Clever", "Expressive", "Full of Grace"], bio: "You notice every detail and have a voice people remember. Bright, curious, and deeply attuned to the moods around you, you bring lively conversation and artistic warmth wherever you go. Once you bond with someone, your loyalty is unmistakable.", lovedFor: "Your quick wit, honest voice, and the sparkling energy you bring to conversations.", happinessIs: "Meaningful chats, sunlit corners, and feeling truly heard by those you love.", image: "march-siamese.jpg" },
+        { monthNumber: 4, slug: "april", month: "April", shortMonth: "Apr", species: "Bengal", archetype: "The Spirited Explorer", traits: ["Bold", "Curious", "Playfully Bright"], bio: "You meet life with bright eyes and an appetite for wonder. Energetic, resourceful, and full of natural charm, you turn ordinary days into little adventures and inspire others to stay curious. Beneath your wild spark lives a remarkably affectionate companion.", lovedFor: "Your contagious zest for life and your fearless, playful spirit.", happinessIs: "Fresh trails to explore, lively play, and room to follow your curiosity.", image: "april-bengal.jpg" },
+        { monthNumber: 5, slug: "may", month: "May", shortMonth: "May", species: "British Shorthair", archetype: "The Cosy Classic", traits: ["Calm", "Dependable", "Quietly Witty"], bio: "You know the art of taking life at the right pace. Grounded, self-assured, and wonderfully easy to be around, you bring calm stability and a dry little sense of humour to every circle. You remind people that simple comfort is one of life's greatest luxuries.", lovedFor: "Your steady nature, comforting loyalty, and understated sense of humour.", happinessIs: "Good food, peaceful evenings, and enjoying the company of people you trust.", image: "may-british-shorthair.jpg" },
+        { monthNumber: 6, slug: "june", month: "June", shortMonth: "Jun", species: "Abyssinian", archetype: "The Sunlit Curious", traits: ["Agile", "Lively", "Endlessly Interested"], bio: "You move through the world with sunlit grace and an unstoppable curiosity. Alert, warm, and always up for learning something new, you bring lightness and clever energy into every day. Friends adore your upbeat spirit and the interest you genuinely take in their lives.", lovedFor: "Your bright curiosity and the buoyant, uplifting energy you share so freely.", happinessIs: "Warm afternoon light, new discoveries, and lively company.", image: "june-abyssinian.jpg" },
+        { monthNumber: 7, slug: "july", month: "July", shortMonth: "Jul", species: "Russian Blue", archetype: "The Serene Confidant", traits: ["Poised", "Intuitive", "Fiercely Loyal"], bio: "You keep a quiet garden inside your heart and open the gate only for the right people. Thoughtful, observant, and deeply sensitive, you offer a calm, trustworthy friendship that lasts for years. Your quiet affection means everything to those in your inner circle.", lovedFor: "Your peaceful presence, sharp intuition, and deeply faithful heart.", happinessIs: "Quiet evenings, gentle routines, and sharing trust with your closest few.", image: "july-russian-blue.jpg" },
+        { monthNumber: 8, slug: "august", month: "August", shortMonth: "Aug", species: "Ginger Tabby", archetype: "The Golden Optimist", traits: ["Sunny", "Friendly", "Full of Charm"], bio: "You are pure sunshine wrapped in warmth and good humour. Approachable, affectionate, and wonderfully easy to love, you have a knack for finding the bright side and cheering up anyone around you. Ordinary days simply feel warmer whenever you are there.", lovedFor: "Your radiant warmth, easy laugh, and big, welcoming heart.", happinessIs: "Bright sunny spots, shared laughter, and feeling right at home anywhere.", image: "august-ginger-tabby.jpg" },
+        { monthNumber: 9, slug: "september", month: "September", shortMonth: "Sep", species: "Persian", archetype: "The Peaceful Soul", traits: ["Graceful", "Kind", "Harmonious"], bio: "You bring softness, beauty, and quiet poise into a busy world. Gentle by nature and thoughtful in every choice, you appreciate harmony, good manners, and peaceful surroundings. People treasure your sweet temperament and the serene calm you bring to any room.", lovedFor: "Your gentle grace, refined kindness, and soothing, peaceful spirit.", happinessIs: "Calm surroundings, soft comfort, and unhurried time with loved ones.", image: "september-persian.jpg" },
+        { monthNumber: 10, slug: "october", month: "October", shortMonth: "Oct", species: "Sphynx", archetype: "The Unforgettable Original", traits: ["Warm", "Boldly Authentic", "Endlessly Affectionate"], bio: "You are unmistakably yourself, and people love you for it. Expressive, clever, and full of surprising warmth, you skip small talk and go straight for real connection. Behind your striking, artistic style is one of the most loving and playful hearts around.", lovedFor: "Your unapologetic originality, lively charm, and wonderfully warm heart.", happinessIs: "Warm sunshine, close cuddles, and celebrating being completely yourself.", image: "october-sphynx.jpg" },
+        { monthNumber: 11, slug: "november", month: "November", shortMonth: "Nov", species: "Scottish Fold", archetype: "The Sweet Observer", traits: ["Tender", "Thoughtful", "Quietly Joyful"], bio: "You see the world with soft, wondering eyes and notice the small mercies others rush past. Gentle, adaptable, and endlessly endearing, you blend quiet wisdom with a playful streak that catches people off guard. Everyone feels a little more at peace in your company.", lovedFor: "Your tender heart, thoughtful patience, and irresistibly sweet charm.", happinessIs: "Quiet joy, soft afternoons, and noticing the beauty in little moments.", image: "november-scottish-fold.jpg" },
+        { monthNumber: 12, slug: "december", month: "December", shortMonth: "Dec", species: "Norwegian Forest Cat", archetype: "The Winter Spirit", traits: ["Resilient", "Warmhearted", "Independent"], bio: "You carry the magic of crisp winter skies and a warm hearth inside. Capable, adventurous, and deeply affectionate with your chosen family, you handle life's seasons with steady grace. People admire both your independent spirit and your generous, protective heart.", lovedFor: "Your quiet resilience, festive warmth, and loyal, open-hearted spirit.", happinessIs: "Crisp fresh air, cosy gatherings, and watching the seasons turn with loved ones.", image: "december-norwegian-forest-cat.jpg" }
       ]
     };
 
     let collectionsData = {
       dogs: FALLBACK_COLLECTIONS.dogs,
-      fish: FALLBACK_COLLECTIONS.fish
+      fish: FALLBACK_COLLECTIONS.fish,
+      cats: FALLBACK_COLLECTIONS.cats
     };
     let activeCollection = "dogs";
     let currentCard = null;
@@ -1675,14 +1727,19 @@
 
     function syncCollectionUI() {
       document.body.classList.toggle('collection-fish', activeCollection === 'fish');
+      document.body.classList.toggle('collection-cats', activeCollection === 'cats');
       document.querySelectorAll('.collection-btn').forEach((btn) => {
         const isActive = btn.dataset.collection === activeCollection;
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
-      discoverLinkText.textContent = activeCollection === 'fish'
-        ? 'Discover your own birth month fish'
-        : 'Discover your own birth month dog';
+      if (activeCollection === 'fish') {
+        discoverLinkText.textContent = 'Discover your own birth month fish';
+      } else if (activeCollection === 'cats') {
+        discoverLinkText.textContent = 'Discover your own birth month cat';
+      } else {
+        discoverLinkText.textContent = 'Discover your own birth month dog';
+      }
     }
 
     function buildMonthNav() {
@@ -1778,6 +1835,9 @@
       if (targetName && collectionsData.fish.some((c) => getCardName(c).toLowerCase() === targetName)) {
         return 'fish';
       }
+      if (targetName && collectionsData.cats.some((c) => getCardName(c).toLowerCase() === targetName)) {
+        return 'cats';
+      }
       return 'dogs';
     }
 
@@ -1848,7 +1908,7 @@
     }
 
     async function init() {
-      await Promise.all([loadCollectionJson('dogs'), loadCollectionJson('fish')]);
+      await Promise.all([loadCollectionJson('dogs'), loadCollectionJson('fish'), loadCollectionJson('cats')]);
 
       const params = new URLSearchParams(window.location.search);
       const giftId = params.get('gift');
@@ -2088,6 +2148,10 @@
           bg.addColorStop(0, '#0f3a4a');
           bg.addColorStop(0.55, '#09222d');
           bg.addColorStop(1, '#06141d');
+        } else if (activeCollection === 'cats') {
+          bg.addColorStop(0, '#1f2e4d');
+          bg.addColorStop(0.55, '#141f36');
+          bg.addColorStop(1, '#0b1120');
         } else {
           bg.addColorStop(0, '#221747');
           bg.addColorStop(0.55, '#120e25');
@@ -2272,7 +2336,11 @@
       if (!currentCard) return;
       const meta = getMeta();
       const cardName = getCardName(currentCard);
-      const subject = activeCollection === 'fish' ? 'fish' : 'dog';
+      const subject = activeCollection === 'fish'
+        ? 'fish'
+        : activeCollection === 'cats'
+          ? 'cat'
+          : 'dog';
       shareLink(
         window.location.href,
         `${currentCard.month} ${meta.noun}: ${cardName} | Twelve Passions`,
