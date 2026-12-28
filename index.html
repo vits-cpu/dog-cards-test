@@ -1152,7 +1152,7 @@
   </div>
 
   <div class="status-banner success" id="giftSuccessBanner">
-    <span id="giftSuccessText">Gift created! (Stripe Test Mode) Copy this permanent link to send.</span>
+    <span id="giftSuccessText">Gift created! Copy this permanent link to send.</span>
     <div class="banner-btns">
       <button class="btn-gold" id="copyGiftLinkTopBtn" type="button" style="min-height:38px; padding:6px 14px; font-size:12px;">Copy Gift Link</button>
       <a class="ghost-pill" href="./" style="min-height:38px;">Make Another</a>
@@ -1343,7 +1343,7 @@
 
       <p class="modal-footnote">
         We email the recipient automatically if you enter their email, plus give you a permanent share link &amp; keepsake image.
-        (Stripe Sandbox Test Mode: no real money is charged.)
+        Secure checkout powered by Stripe.
       </p>
     </div>
   </div>
@@ -1821,7 +1821,7 @@
           } else if (emailErrors.length > 0) {
             giftSuccessText.textContent = `Gift created! Copy link below. (Email note: ${emailErrors[0]})`;
           } else {
-            giftSuccessText.textContent = 'Gift created! (Stripe Test Mode) Copy this permanent link to send.';
+            giftSuccessText.textContent = 'Gift created! Copy this permanent link to send.';
           }
           document.body.classList.add('gift-success');
           setFlipped(true);

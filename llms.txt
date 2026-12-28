@@ -9,7 +9,7 @@
 - Free Discovery Card: A$0.00 (interactive 3D flip card, shareable by collection and birth month)
 - Personalised Keepsake Gift: A$4.95 (adds occasion header, recipient name, personal message, sign-off, permanent private flip-card link, downloadable 1080x1760 JPG keepsake image, and optional automatic email delivery from gifts@twelvepassions.com)
 - Delivery: Instant digital delivery worldwide
-- Status: Active (Stripe Sandbox Test Mode while finalising launch)
+- Status: Live (accepting AUD payments securely via Stripe)
 
 ## Machine-Readable Product Catalogues
 - Dogs Collection JSON: https://twelvepassions.com/dogs.json
