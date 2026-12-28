@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Twelve Passions API",
-    "version": "1.1.0",
-    "description": "Agentic commerce API for Twelve Passions personalised birth-month flip cards (A$4.95 AUD) across Dogs and Fish collections. Full product catalogues available at https://twelvepassions.com/dogs.json and https://twelvepassions.com/fish.json."
+    "version": "1.2.0",
+    "description": "Agentic commerce API for Twelve Passions personalised birth-month flip cards (A$4.95 AUD) across Dogs, Fish, and Cats collections. Full product catalogues available at https://twelvepassions.com/dogs.json, https://twelvepassions.com/fish.json, and https://twelvepassions.com/cats.json."
   },
   "servers": [
     {
@@ -53,9 +53,9 @@
                 "properties": {
                   "collection": {
                     "type": "string",
-                    "enum": ["dogs", "fish"],
+                    "enum": ["dogs", "fish", "cats"],
                     "default": "dogs",
-                    "description": "Card collection ('dogs' or 'fish')."
+                    "description": "Card collection ('dogs', 'fish', or 'cats')."
                   },
                   "monthSlug": {
                     "type": "string",
@@ -63,8 +63,8 @@
                   },
                   "breed": {
                     "type": "string",
-                    "description": "Matching dog breed from dogs.json or fish species from fish.json.",
-                    "example": "Clownfish"
+                    "description": "Matching dog breed from dogs.json, fish species from fish.json, or cat breed from cats.json.",
+                    "example": "Maine Coon"
                   },
                   "occasion": { "type": "string", "example": "Happy Birthday" },
                   "recipientName": { "type": "string", "example": "Sarah" },

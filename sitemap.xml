@@ -25,7 +25,20 @@
   <url><loc>https://twelvepassions.com/?collection=fish&amp;month=october</loc></url>
   <url><loc>https://twelvepassions.com/?collection=fish&amp;month=november</loc></url>
   <url><loc>https://twelvepassions.com/?collection=fish&amp;month=december</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=january</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=february</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=march</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=april</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=may</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=june</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=july</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=august</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=september</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=october</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=november</loc></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=december</loc></url>
   <url><loc>https://twelvepassions.com/llms.txt</loc></url>
   <url><loc>https://twelvepassions.com/dogs.json</loc></url>
   <url><loc>https://twelvepassions.com/fish.json</loc></url>
+  <url><loc>https://twelvepassions.com/cats.json</loc></url>
 </urlset>
