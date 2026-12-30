@@ -46,4 +46,18 @@
   <url><loc>https://twelvepassions.com/?collection=cats&amp;month=october</loc><priority>0.8</priority></url>
   <url><loc>https://twelvepassions.com/?collection=cats&amp;month=november</loc><priority>0.8</priority></url>
   <url><loc>https://twelvepassions.com/?collection=cats&amp;month=december</loc><priority>0.8</priority></url>
+
+  <!-- Horses Collection -->
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=january</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=february</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=march</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=april</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=may</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=june</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=july</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=august</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=september</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=october</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=november</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=horses&amp;month=december</loc><priority>0.8</priority></url>
 </urlset>

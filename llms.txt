@@ -1,6 +1,6 @@
 # Twelve Passions
 
-> Feel-good birth-month personality 3D flip cards and personalised digital keepsake gifts across Dogs, Fish, and Cats collections. Free to discover and share; A$4.95 AUD to personalise with a permanent private gift link, downloadable 1080x1760 keepsake JPG image, and optional automatic email delivery.
+> Feel-good birth-month personality 3D flip cards and personalised digital keepsake gifts across Dogs, Fish, Cats, and Horses collections. Free to discover and share; A$4.95 AUD to personalise with a permanent private gift link, downloadable 1080x1760 keepsake JPG image, and optional automatic email delivery.
 
 ## Brand & Store Details
 - Website: [https://twelvepassions.com/](https://twelvepassions.com/)
@@ -21,6 +21,7 @@
 - [Dogs Collection JSON](https://twelvepassions.com/dogs.json): Full metadata, traits, bios, and image paths for all 12 Birth Dog cards
 - [Fish Collection JSON](https://twelvepassions.com/fish.json): Full metadata, traits, bios, and image paths for all 12 Birth Fish cards
 - [Cats Collection JSON](https://twelvepassions.com/cats.json): Full metadata, traits, bios, and image paths for all 12 Birth Cat cards
+- [Horses Collection JSON](https://twelvepassions.com/horses.json): Full metadata, traits, bios, and image paths for all 12 Birth Horse cards
 
 ## Dogs Collection (12 Birth-Month Cards)
 - [January: German Shepherd — The Loyal Protector](https://twelvepassions.com/?month=january)
@@ -64,6 +65,20 @@
 - [November: Scottish Fold — The Sweet Observer](https://twelvepassions.com/?collection=cats&month=november)
 - [December: Norwegian Forest Cat — The Winter Spirit](https://twelvepassions.com/?collection=cats&month=december)
 
+## Horses Collection (12 Birth-Month Cards)
+- [January: Clydesdale — The Steadfast Giant](https://twelvepassions.com/?collection=horses&month=january)
+- [February: Arabian — The Devoted Flame](https://twelvepassions.com/?collection=horses&month=february)
+- [March: Thoroughbred — The Bold Strider](https://twelvepassions.com/?collection=horses&month=march)
+- [April: Mustang — The Wild Heart](https://twelvepassions.com/?collection=horses&month=april)
+- [May: Quarter Horse — The True Partner](https://twelvepassions.com/?collection=horses&month=may)
+- [June: Appaloosa — The Painted Original](https://twelvepassions.com/?collection=horses&month=june)
+- [July: Friesian — The Regal Soul](https://twelvepassions.com/?collection=horses&month=july)
+- [August: Palomino — The Golden Spirit](https://twelvepassions.com/?collection=horses&month=august)
+- [September: Andalusian — The Graceful Muse](https://twelvepassions.com/?collection=horses&month=september)
+- [October: Gypsy Vanner — The Gentle Wanderer](https://twelvepassions.com/?collection=horses&month=october)
+- [November: Australian Brumby — The Unbroken Spirit](https://twelvepassions.com/?collection=horses&month=november)
+- [December: Shetland Pony — The Joyful Spark](https://twelvepassions.com/?collection=horses&month=december)
+
 ## Agentic Commerce Checkout API
 AI shopping assistants can programmatically prepare a personalised A$4.95 AUD Stripe Checkout session for user approval:
 
@@ -71,12 +86,12 @@ AI shopping assistants can programmatically prepare a personalised A$4.95 AUD St
 - Content-Type: `application/json`
 - Required JSON fields:
   - `monthSlug`: one of `january`..`december`
-  - `breed`: matching breed from `dogs.json`, species from `fish.json`, or breed from `cats.json`
+  - `breed`: matching breed from `dogs.json`, species from `fish.json`, breed from `cats.json`, or breed from `horses.json`
   - `occasion`: short occasion heading, up to 50 characters (defaults to `"Happy Birthday"`)
   - `recipientName`: recipient's name, up to 40 characters
   - `personalMessage`: personal note, up to 240 characters
 - Optional JSON fields:
-  - `collection`: `"dogs"` (default), `"fish"`, or `"cats"`
+  - `collection`: `"dogs"` (default), `"fish"`, `"cats"`, or `"horses"`
   - `signOff`: sender's name or sign-off, up to 40 characters (e.g. `"With love, Sarah"`)
   - `recipientEmail`: optional email address, up to 120 characters, for automatic delivery from `gifts@twelvepassions.com` once payment completes
 - JSON Response:

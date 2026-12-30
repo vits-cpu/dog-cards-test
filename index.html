@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Twelve Passions | Birth Month Cards</title>
-  <meta name="description" content="Twelve Passions: discover which dog, fish, or cat matches your birth month. Flip your free card, share with friends, or send a personalised keepsake gift." />
+  <meta name="description" content="Twelve Passions: discover which dog, fish, cat, or horse matches your birth month. Flip your free card, share with friends, or send a personalised keepsake gift." />
   <link rel="canonical" href="https://twelvepassions.com/" />
   <meta name="theme-color" content="#0c0a1b" id="themeColorMeta" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161026'/%3E%3Cpath d='M16 4L18.9 13.1L28 16L18.9 18.9L16 28L13.1 18.9L4 16L13.1 13.1L16 4Z' fill='%23e7c988'/%3E%3C/svg%3E" />
@@ -13,12 +13,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Twelve Passions" />
   <meta property="og:url" content="https://twelvepassions.com/" />
-  <meta property="og:title" content="Twelve Passions: Birth Month Cards (Dogs, Fish &amp; Cats)" />
-  <meta property="og:description" content="Discover and flip your birth-month Dog, Fish, or Cat card for free, or personalise it as a thoughtful keepsake gift." />
+  <meta property="og:title" content="Twelve Passions: Birth Month Cards (Dogs, Fish, Cats &amp; Horses)" />
+  <meta property="og:description" content="Discover and flip your birth-month Dog, Fish, Cat, or Horse card for free, or personalise it as a thoughtful keepsake gift." />
   <meta property="og:image" content="https://twelvepassions.com/february-chihuahua.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Twelve Passions: Birth Month Cards" />
-  <meta name="twitter:description" content="Discover your birth-month Dog, Fish, or Cat card for free!" />
+  <meta name="twitter:description" content="Discover your birth-month Dog, Fish, Cat, or Horse card for free!" />
   <meta name="twitter:image" content="https://twelvepassions.com/february-chihuahua.jpg" />
 
   <!-- Agentic Commerce structured data (updated dynamically per selected card) -->
@@ -27,7 +27,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Twelve Passions: Birth Month Cards",
-    "description": "Feel-good birth-month personality flip cards across Dogs, Fish, and Cats collections. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
+    "description": "Feel-good birth-month personality flip cards across Dogs, Fish, Cats, and Horses collections. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
     "url": "https://twelvepassions.com/"
   }
   </script>
@@ -89,6 +89,15 @@
       background:
         radial-gradient(circle at 20% 15%, rgba(196, 98, 67, 0.26), transparent 45%),
         radial-gradient(circle at 80% 80%, rgba(45, 86, 140, 0.28), transparent 48%),
+        radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg-deep) 72%);
+    }
+
+    body.collection-horses {
+      --bg-deep: #091610;
+      --bg-glow: #183a2c;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(62, 148, 102, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(212, 152, 78, 0.22), transparent 48%),
         radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg-deep) 72%);
     }
 
@@ -239,6 +248,8 @@
 
     .collection-nav {
       display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
       gap: 6px;
       padding: 4px;
@@ -246,6 +257,7 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(231, 201, 136, 0.28);
       margin-bottom: 11px;
+      max-width: 100%;
     }
 
     .collection-btn {
@@ -382,6 +394,10 @@
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.62), 0 0 42px rgba(196, 98, 67, 0.24);
     }
 
+    body.collection-horses .card-face {
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.62), 0 0 42px rgba(62, 148, 102, 0.24);
+    }
+
     @keyframes portraitShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
@@ -401,6 +417,11 @@
 
     body.collection-cats .card-front {
       background: linear-gradient(110deg, #10192b 25%, #243859 50%, #10192b 75%);
+      background-size: 200% 100%;
+    }
+
+    body.collection-horses .card-front {
+      background: linear-gradient(110deg, #0c1f17 25%, #1c4735 50%, #0c1f17 75%);
       background-size: 200% 100%;
     }
 
@@ -1182,12 +1203,15 @@
 
       .collection-nav {
         margin-bottom: 8px;
+        gap: 4px;
+        border-radius: 22px;
       }
 
       .collection-btn {
-        min-height: 40px;
-        padding: 8px 14px;
-        font-size: 12px;
+        min-height: 38px;
+        padding: 7px 11px;
+        font-size: 11.5px;
+        gap: 5px;
       }
 
       .month-nav {
@@ -1301,6 +1325,14 @@
           <path d="M10.5 15l1.5 1 1.5-1" />
         </svg>
         <span>Cats</span>
+      </button>
+      <button class="collection-btn" type="button" role="tab" aria-selected="false" data-collection="horses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 4v9a6 6 0 0 0 12 0V4" />
+          <path d="M4.5 4h3" />
+          <path d="M16.5 4h3" />
+        </svg>
+        <span>Horses</span>
       </button>
     </div>
     <nav class="month-nav" id="monthNav" aria-label="Choose birth month"></nav>
@@ -1533,6 +1565,15 @@
         jsonPath: "./cats.json",
         category: "Digital Greeting Cards > Cat Lovers > Birth Month",
         propertyLabel: "Breed"
+      },
+      horses: {
+        key: "horses",
+        label: "Horses",
+        noun: "Birth Horse",
+        defaultMonth: "january",
+        jsonPath: "./horses.json",
+        category: "Digital Greeting Cards > Horse Lovers > Birth Month",
+        propertyLabel: "Breed"
       }
     };
 
@@ -1542,7 +1583,7 @@
         html: `
           <p>Twelve Passions creates feel-good birth-month flip cards designed to celebrate the people you care about.</p>
           <p>Every card is free to discover and share so friends can look up their own birth month. For A$4.95 AUD, you can personalise any card with an occasion, recipient name, and personal note delivered as a permanent interactive flip-card link, a high-resolution keepsake JPG image, and optional automatic email delivery.</p>
-          <p>Based in Australia, featuring our 12-breed Dogs collection, 12-species Fish collection, and 12-breed Cats collection, with more passions to come.</p>
+          <p>Based in Australia, featuring our 12-breed Dogs collection, 12-species Fish collection, 12-breed Cats collection, and 12-breed Horses collection, with more passions to come.</p>
         `
       },
       faq: {
@@ -1639,13 +1680,28 @@
         { monthNumber: 10, slug: "october", month: "October", shortMonth: "Oct", species: "Sphynx", archetype: "The Unforgettable Original", traits: ["Warm", "Boldly Authentic", "Endlessly Affectionate"], bio: "You are unmistakably yourself, and people love you for it. Expressive, clever, and full of surprising warmth, you skip small talk and go straight for real connection. Behind your striking, artistic style is one of the most loving and playful hearts around.", lovedFor: "Your unapologetic originality, lively charm, and wonderfully warm heart.", happinessIs: "Warm sunshine, close cuddles, and celebrating being completely yourself.", image: "october-sphynx.jpg" },
         { monthNumber: 11, slug: "november", month: "November", shortMonth: "Nov", species: "Scottish Fold", archetype: "The Sweet Observer", traits: ["Tender", "Thoughtful", "Quietly Joyful"], bio: "You see the world with soft, wondering eyes and notice the small mercies others rush past. Gentle, adaptable, and endlessly endearing, you blend quiet wisdom with a playful streak that catches people off guard. Everyone feels a little more at peace in your company.", lovedFor: "Your tender heart, thoughtful patience, and irresistibly sweet charm.", happinessIs: "Quiet joy, soft afternoons, and noticing the beauty in little moments.", image: "november-scottish-fold.jpg" },
         { monthNumber: 12, slug: "december", month: "December", shortMonth: "Dec", species: "Norwegian Forest Cat", archetype: "The Winter Spirit", traits: ["Resilient", "Warmhearted", "Independent"], bio: "You carry the magic of crisp winter skies and a warm hearth inside. Capable, adventurous, and deeply affectionate with your chosen family, you handle life's seasons with steady grace. People admire both your independent spirit and your generous, protective heart.", lovedFor: "Your quiet resilience, festive warmth, and loyal, open-hearted spirit.", happinessIs: "Crisp fresh air, cosy gatherings, and watching the seasons turn with loved ones.", image: "december-norwegian-forest-cat.jpg" }
+      ],
+      horses: [
+        { monthNumber: 1, slug: "january", month: "January", shortMonth: "Jan", breed: "Clydesdale", archetype: "The Steadfast Giant", traits: ["Steady", "Gentle", "Deeply Reliable"], bio: "You carry quiet strength and a heart big enough for everyone in your corner. Unhurried, patient, and endlessly dependable, you handle heavy loads without ever losing your warmth. People feel instantly grounded the moment you walk beside them.", lovedFor: "Your calm dependability and the gentle kindness behind your great strength.", happinessIs: "Steady work, open pastures, and knowing the people you love feel supported.", image: "january-clydesdale.jpg" },
+        { monthNumber: 2, slug: "february", month: "February", shortMonth: "Feb", breed: "Arabian", archetype: "The Devoted Flame", traits: ["Passionate", "Graceful", "Fiercely Bonded"], bio: "You bring rare beauty, spirit, and wholehearted devotion into every relationship you cherish. Perceptive and deeply expressive, you form bonds built on real trust and never love halfway. Once someone wins your loyalty, your warmth shines for a lifetime.", lovedFor: "Your glowing spirit, sharp intuition, and unforgettable devotion.", happinessIs: "Deep connection, twilight skies, and moving freely alongside someone you trust.", image: "february-arabian.jpg" },
+        { monthNumber: 3, slug: "march", month: "March", shortMonth: "Mar", breed: "Thoroughbred", archetype: "The Bold Strider", traits: ["Driven", "Courageous", "Full of Heart"], bio: "You were built to chase big dreams and meet every challenge head-on. Focused, bright, and brimming with quiet ambition, you inspire the people around you to raise their sights and keep going. Beneath your fearless pace beats a tender, deeply loyal heart.", lovedFor: "Your determination, your courage, and the spark of momentum you bring to every room.", happinessIs: "A clear track ahead, fresh morning air, and giving your whole heart to what matters.", image: "march-thoroughbred.jpg" },
+        { monthNumber: 4, slug: "april", month: "April", shortMonth: "Apr", breed: "Mustang", archetype: "The Wild Heart", traits: ["Independent", "Resourceful", "Full of Wonder"], bio: "You belong to wide horizons and refuse to live life in a box. Curious, resilient, and fiercely authentic, you trust your instincts and remind everyone around you how good it feels to be truly free. For all your wild independence, you protect your herd with everything you have.", lovedFor: "Your untamed honesty, fearless curiosity, and fierce loyalty to your chosen circle.", happinessIs: "Open skies, spontaneous roads, and feeling completely yourself.", image: "april-mustang.jpg" },
+        { monthNumber: 5, slug: "may", month: "May", shortMonth: "May", breed: "Quarter Horse", archetype: "The True Partner", traits: ["Grounded", "Versatile", "Warmhearted"], bio: "You are the friend everyone hopes to have on their side. Calm, capable, and quick to adapt to whatever the day brings, you turn up ready to help with a smile and zero fuss. Being around you feels easy, honest, and reassuringly real.", lovedFor: "Your down-to-earth nature, quick readiness to help, and steady good humour.", happinessIs: "Honest company, golden afternoons, and sharing the trail with people you love.", image: "may-quarter-horse.jpg" },
+        { monthNumber: 6, slug: "june", month: "June", shortMonth: "Jun", breed: "Appaloosa", archetype: "The Painted Original", traits: ["Distinctive", "Playful", "Sturdily Loyal"], bio: "No two days with you ever feel quite the same, and that is your magic. Colourful, clever, and unmistakably your own person, you blend creative flair with surprising grit and dependability. You bring brightness and personality wherever you go.", lovedFor: "Your unmistakable originality, playful wit, and loyal, easygoing heart.", happinessIs: "Creative freedom, sunny trails, and laughing with people who celebrate your quirks.", image: "june-appaloosa.jpg" },
+        { monthNumber: 7, slug: "july", month: "July", shortMonth: "Jul", breed: "Friesian", archetype: "The Regal Soul", traits: ["Poised", "Noble", "Deeply Kind"], bio: "You have a natural presence that turns heads without you ever needing to boast. Dignified yet surprisingly gentle and affectionate, you treat people with genuine respect and quiet grace. Those closest to you know how playful and tender your heart really is.", lovedFor: "Your timeless grace, generous spirit, and the quiet warmth you show everyone.", happinessIs: "Peaceful evenings, meaningful traditions, and being surrounded by love and beauty.", image: "july-friesian.jpg" },
+        { monthNumber: 8, slug: "august", month: "August", shortMonth: "Aug", breed: "Palomino", archetype: "The Golden Spirit", traits: ["Radiant", "Warm", "Uplifting"], bio: "You walk into a room like late-summer sunlight. Cheerful, generous, and naturally magnetic, you have a gift for brightening heavy days and making everyone feel welcome. People carry your warmth with them long after the gathering ends.", lovedFor: "Your sunny optimism, open smile, and the effortless joy you share.", happinessIs: "Warm sunshine, laughter with friends, and celebrating life's bright moments.", image: "august-palomino.jpg" },
+        { monthNumber: 9, slug: "september", month: "September", shortMonth: "Sep", breed: "Andalusian", archetype: "The Graceful Muse", traits: ["Artistic", "Proud", "Deeply Attentive"], bio: "You move through life with rhythm, thoughtfulness, and unmistakable elegance. Sensitive, intelligent, and deeply attuned to the people around you, you notice beauty in small details others hurry past. Your friendship feels both inspiring and wonderfully sincere.", lovedFor: "Your refined kindness, expressive spirit, and thoughtful attention to detail.", happinessIs: "Good music, unhurried conversations, and moving in harmony with the people you love.", image: "september-andalusian.jpg" },
+        { monthNumber: 10, slug: "october", month: "October", shortMonth: "Oct", breed: "Gypsy Vanner", archetype: "The Gentle Wanderer", traits: ["Enchanting", "Patient", "Big-Hearted"], bio: "You have an old-soul charm that makes life feel a little more magical. Gentle, steady, and endlessly kind, you welcome everyone at their own pace and bring calm comfort wherever your journey leads. There is a rare sweetness in the way you care for others.", lovedFor: "Your soothing temperament, storybook warmth, and generous, welcoming heart.", happinessIs: "Autumn light, unhurried journeys, and cosy evenings with your favourite people.", image: "october-gypsy-vanner.jpg" },
+        { monthNumber: 11, slug: "november", month: "November", shortMonth: "Nov", breed: "Australian Brumby", archetype: "The Unbroken Spirit", traits: ["Resilient", "Clever", "Fiercely True"], bio: "You have the quiet grit of the high country and a spirit that refuses to be dimmed. Resourceful, brave, and deeply loyal to your mob, you navigate rough ground with calm confidence and heart. People admire both your fearless independence and your fierce devotion.", lovedFor: "Your unstoppable resilience, straight-talking honesty, and loyalty that never wavers.", happinessIs: "Wide bushland horizons, fresh mountain air, and running true with your own mob.", image: "november-australian-brumby.jpg" },
+        { monthNumber: 12, slug: "december", month: "December", shortMonth: "Dec", breed: "Shetland Pony", archetype: "The Joyful Spark", traits: ["Lively", "Tough", "Endlessly Charming"], bio: "You prove that big character, huge courage, and boundless joy need no extra height. Cheeky, clever, and wonderfully resilient in any weather, you bring laughter and warmth to every gathering you join. Everyone knows life is simply more fun with you in it.", lovedFor: "Your playful sparkle, big-hearted loyalty, and knack for making everyone smile.", happinessIs: "Crisp festive air, good mischief, and sharing laughs with the people you adore.", image: "december-shetland-pony.jpg" }
       ]
     };
 
     let collectionsData = {
       dogs: FALLBACK_COLLECTIONS.dogs,
       fish: FALLBACK_COLLECTIONS.fish,
-      cats: FALLBACK_COLLECTIONS.cats
+      cats: FALLBACK_COLLECTIONS.cats,
+      horses: FALLBACK_COLLECTIONS.horses
     };
     let activeCollection = "dogs";
     let currentCard = null;
@@ -1844,6 +1900,7 @@
     function syncCollectionUI() {
       document.body.classList.toggle('collection-fish', activeCollection === 'fish');
       document.body.classList.toggle('collection-cats', activeCollection === 'cats');
+      document.body.classList.toggle('collection-horses', activeCollection === 'horses');
       document.querySelectorAll('.collection-btn').forEach((btn) => {
         const isActive = btn.dataset.collection === activeCollection;
         btn.classList.toggle('active', isActive);
@@ -1856,6 +1913,9 @@
       } else if (activeCollection === 'cats') {
         discoverLinkText.textContent = 'Discover your own birth month cat';
         if (themeColorMeta) themeColorMeta.setAttribute('content', '#0b1120');
+      } else if (activeCollection === 'horses') {
+        discoverLinkText.textContent = 'Discover your own birth month horse';
+        if (themeColorMeta) themeColorMeta.setAttribute('content', '#091610');
       } else {
         discoverLinkText.textContent = 'Discover your own birth month dog';
         if (themeColorMeta) themeColorMeta.setAttribute('content', '#0c0a1b');
@@ -1958,6 +2018,9 @@
       if (targetName && collectionsData.cats.some((c) => getCardName(c).toLowerCase() === targetName)) {
         return 'cats';
       }
+      if (targetName && collectionsData.horses.some((c) => getCardName(c).toLowerCase() === targetName)) {
+        return 'horses';
+      }
       return 'dogs';
     }
 
@@ -2028,7 +2091,12 @@
     }
 
     async function init() {
-      await Promise.all([loadCollectionJson('dogs'), loadCollectionJson('fish'), loadCollectionJson('cats')]);
+      await Promise.all([
+        loadCollectionJson('dogs'),
+        loadCollectionJson('fish'),
+        loadCollectionJson('cats'),
+        loadCollectionJson('horses')
+      ]);
 
       const params = new URLSearchParams(window.location.search);
       const giftId = params.get('gift');
@@ -2275,6 +2343,10 @@
           bg.addColorStop(0, '#1f2e4d');
           bg.addColorStop(0.55, '#141f36');
           bg.addColorStop(1, '#0b1120');
+        } else if (activeCollection === 'horses') {
+          bg.addColorStop(0, '#183a2c');
+          bg.addColorStop(0.55, '#0f251c');
+          bg.addColorStop(1, '#091610');
         } else {
           bg.addColorStop(0, '#221747');
           bg.addColorStop(0.55, '#120e25');
@@ -2463,7 +2535,9 @@
         ? 'fish'
         : activeCollection === 'cats'
           ? 'cat'
-          : 'dog';
+          : activeCollection === 'horses'
+            ? 'horse'
+            : 'dog';
       shareLink(
         window.location.href,
         `${currentCard.month} ${meta.noun}: ${cardName} | Twelve Passions`,
