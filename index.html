@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Twelve Passions | Birth Month Cards</title>
   <meta name="description" content="Twelve Passions: discover which dog, fish, or cat matches your birth month. Flip your free card, share with friends, or send a personalised keepsake gift." />
+  <link rel="canonical" href="https://twelvepassions.com/" />
+  <meta name="theme-color" content="#0c0a1b" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161026'/%3E%3Cpath d='M16 4L18.9 13.1L28 16L18.9 18.9L16 28L13.1 18.9L4 16L13.1 13.1L16 4Z' fill='%23e7c988'/%3E%3C/svg%3E" />
 
   <!-- Social Share Preview Tags -->
   <meta property="og:type" content="website" />
@@ -1846,12 +1849,16 @@
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
+      const themeColorMeta = document.getElementById('themeColorMeta');
       if (activeCollection === 'fish') {
         discoverLinkText.textContent = 'Discover your own birth month fish';
+        if (themeColorMeta) themeColorMeta.setAttribute('content', '#06141d');
       } else if (activeCollection === 'cats') {
         discoverLinkText.textContent = 'Discover your own birth month cat';
+        if (themeColorMeta) themeColorMeta.setAttribute('content', '#0b1120');
       } else {
         discoverLinkText.textContent = 'Discover your own birth month dog';
+        if (themeColorMeta) themeColorMeta.setAttribute('content', '#0c0a1b');
       }
     }
 

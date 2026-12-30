@@ -1,5 +1,6 @@
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
+# Sitemap & LLM Directory
 Sitemap: https://twelvepassions.com/sitemap.xml
+# AI assistant directory: https://twelvepassions.com/llms.txt

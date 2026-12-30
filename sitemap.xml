@@ -1,44 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://twelvepassions.com/</loc></url>
-  <url><loc>https://twelvepassions.com/?month=january</loc></url>
-  <url><loc>https://twelvepassions.com/?month=february</loc></url>
-  <url><loc>https://twelvepassions.com/?month=march</loc></url>
-  <url><loc>https://twelvepassions.com/?month=april</loc></url>
-  <url><loc>https://twelvepassions.com/?month=may</loc></url>
-  <url><loc>https://twelvepassions.com/?month=june</loc></url>
-  <url><loc>https://twelvepassions.com/?month=july</loc></url>
-  <url><loc>https://twelvepassions.com/?month=august</loc></url>
-  <url><loc>https://twelvepassions.com/?month=september</loc></url>
-  <url><loc>https://twelvepassions.com/?month=october</loc></url>
-  <url><loc>https://twelvepassions.com/?month=november</loc></url>
-  <url><loc>https://twelvepassions.com/?month=december</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=january</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=february</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=march</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=april</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=may</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=june</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=july</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=august</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=september</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=october</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=november</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=december</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=january</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=february</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=march</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=april</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=may</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=june</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=july</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=august</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=september</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=october</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=november</loc></url>
-  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=december</loc></url>
-  <url><loc>https://twelvepassions.com/llms.txt</loc></url>
-  <url><loc>https://twelvepassions.com/dogs.json</loc></url>
-  <url><loc>https://twelvepassions.com/fish.json</loc></url>
-  <url><loc>https://twelvepassions.com/cats.json</loc></url>
+  <url>
+    <loc>https://twelvepassions.com/</loc>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Dogs Collection -->
+  <url><loc>https://twelvepassions.com/?month=january</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=february</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=march</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=april</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=may</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=june</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=july</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=august</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=september</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=october</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=november</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?month=december</loc><priority>0.8</priority></url>
+
+  <!-- Fish Collection -->
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=january</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=february</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=march</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=april</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=may</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=june</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=july</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=august</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=september</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=october</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=november</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=fish&amp;month=december</loc><priority>0.8</priority></url>
+
+  <!-- Cats Collection -->
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=january</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=february</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=march</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=april</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=may</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=june</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=july</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=august</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=september</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=october</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=november</loc><priority>0.8</priority></url>
+  <url><loc>https://twelvepassions.com/?collection=cats&amp;month=december</loc><priority>0.8</priority></url>
 </urlset>
