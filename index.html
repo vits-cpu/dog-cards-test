@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Twelve Passions | Birth Month Cards</title>
   <meta name="description" content="Twelve Passions: discover which dog, fish, cat, or horse matches your birth month. Flip your free card, share with friends, or send a personalised keepsake gift." />
-  <link rel="canonical" href="https://twelvepassions.com/" />
   <meta name="theme-color" content="#0c0a1b" id="themeColorMeta" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161026'/%3E%3Cpath d='M16 4L18.9 13.1L28 16L18.9 18.9L16 28L13.1 18.9L4 16L13.1 13.1L16 4Z' fill='%23e7c988'/%3E%3C/svg%3E" />
 
@@ -1832,12 +1831,71 @@
       });
     }
 
-    function updateStructuredData(card) {
+    const SITE_ORIGIN = 'https://twelvepassions.com';
+    const HOME_TITLE = 'Twelve Passions | Birth Month Cards';
+    const HOME_DESCRIPTION = 'Twelve Passions: discover which dog, fish, cat, or horse matches your birth month. Flip your free card, share with friends, or send a personalised keepsake gift.';
+    const VALID_MONTHS = new Set([
+      'january', 'february', 'march', 'april', 'may', 'june',
+      'july', 'august', 'september', 'october', 'november', 'december'
+    ]);
+
+    function getCanonicalCardUrl(collection, slug) {
+      return collection === 'dogs'
+        ? `${SITE_ORIGIN}/?month=${slug}`
+        : `${SITE_ORIGIN}/?collection=${collection}&month=${slug}`;
+    }
+
+    function setMetaTag(selector, attrName, attrValue, content) {
+      let tag = document.querySelector(selector);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attrName, attrValue);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    }
+
+    function setCanonicalUrl(url) {
+      let link = document.querySelector('link[rel="canonical"]');
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'canonical';
+        document.head.appendChild(link);
+      }
+      link.href = url;
+      setMetaTag('meta[property="og:url"]', 'property', 'og:url', url);
+    }
+
+    function setRobotsMeta(content) {
+      let meta = document.querySelector('meta[name="robots"]');
+      if (!content) {
+        if (meta) meta.remove();
+        return;
+      }
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'robots';
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute('content', content);
+    }
+
+    function updateStructuredData(card, isHomepageDefault = false) {
+      if (isHomepageDefault) {
+        const homeSchema = {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Twelve Passions: Birth Month Cards",
+          "description": "Feel-good birth-month personality flip cards across Dogs, Fish, Cats, and Horses collections. Free to discover and share, or personalise as a keepsake gift for A$4.95.",
+          "url": `${SITE_ORIGIN}/`
+        };
+        productSchema.textContent = JSON.stringify(homeSchema, null, 2);
+        return;
+      }
+
       const meta = getMeta();
       const cardName = getCardName(card);
-      const schemaUrl = activeCollection === 'dogs'
-        ? `https://twelvepassions.com/?month=${card.slug}`
-        : `https://twelvepassions.com/?collection=${activeCollection}&month=${card.slug}`;
+      const schemaUrl = getCanonicalCardUrl(activeCollection, card.slug);
 
       const schema = {
         "@context": "https://schema.org",
@@ -1846,7 +1904,7 @@
         "brand": { "@type": "Brand", "name": "Twelve Passions" },
         "description": card.bio,
         "url": schemaUrl,
-        "image": `https://twelvepassions.com/${card.image}`,
+        "image": `${SITE_ORIGIN}/${card.image}`,
         "category": meta.category,
         "additionalProperty": [
           { "@type": "PropertyValue", "name": "Collection", "value": meta.label },
@@ -1940,7 +1998,8 @@
       });
     }
 
-    function renderCard(slug, updateUrl = true) {
+    function renderCard(slug, updateUrl = true, seoOptions = {}) {
+      const { isHomepageDefault = false, skipSeo = false } = seoOptions;
       const meta = getMeta();
       const cards = getCards();
       const fallbackIndex = activeCollection === 'dogs' ? 1 : 0;
@@ -1964,7 +2023,6 @@
       happinessText.textContent = card.happinessIs;
 
       modalSub.textContent = `Add a personal touch to the back of this ${card.month} ${cardName} card.`;
-      document.title = `${card.month} ${meta.noun}: ${cardName} | Twelve Passions`;
 
       cardArt.alt = `${card.month} ${meta.noun}: ${cardName} illustration`;
       cardArt.classList.add('loading');
@@ -1989,7 +2047,29 @@
         window.history.replaceState({}, '', url);
       }
 
-      updateStructuredData(card);
+      if (!skipSeo) {
+        setRobotsMeta(null);
+        if (isHomepageDefault) {
+          document.title = HOME_TITLE;
+          setCanonicalUrl(`${SITE_ORIGIN}/`);
+          setMetaTag('meta[name="description"]', 'name', 'description', HOME_DESCRIPTION);
+          setMetaTag('meta[property="og:title"]', 'property', 'og:title', 'Twelve Passions: Birth Month Cards (Dogs, Fish, Cats & Horses)');
+          setMetaTag('meta[property="og:description"]', 'property', 'og:description', 'Discover and flip your birth-month Dog, Fish, Cat, or Horse card for free, or personalise it as a thoughtful keepsake gift.');
+          setMetaTag('meta[property="og:image"]', 'property', 'og:image', `${SITE_ORIGIN}/february-chihuahua.jpg`);
+        } else {
+          const cardTitle = `${card.month} ${meta.noun}: ${cardName} | Twelve Passions`;
+          const cardDescription = `${card.month} ${meta.noun}: ${cardName} (${card.archetype}). ${card.bio}`;
+          const canonicalUrl = getCanonicalCardUrl(activeCollection, card.slug);
+          document.title = cardTitle;
+          setCanonicalUrl(canonicalUrl);
+          setMetaTag('meta[name="description"]', 'name', 'description', cardDescription);
+          setMetaTag('meta[property="og:title"]', 'property', 'og:title', cardTitle);
+          setMetaTag('meta[property="og:description"]', 'property', 'og:description', cardDescription);
+          setMetaTag('meta[property="og:image"]', 'property', 'og:image', `${SITE_ORIGIN}/${card.image}`);
+        }
+      }
+
+      updateStructuredData(card, isHomepageDefault);
     }
 
     function switchCollection(collectionKey) {
@@ -2025,6 +2105,8 @@
     }
 
     async function loadGiftView(giftId, sessionId) {
+      setRobotsMeta('noindex, nofollow');
+      setCanonicalUrl(`${SITE_ORIGIN}/`);
       try {
         showToast('Opening keepsake card...');
         const query = new URLSearchParams({ id: giftId });
@@ -2035,7 +2117,7 @@
 
         if (!res.ok || !data.gift) {
           showToast(data.error || 'Could not load this gift card.');
-          renderCard('february', false);
+          renderCard('february', false, { skipSeo: true, isHomepageDefault: true });
           return;
         }
 
@@ -2044,7 +2126,7 @@
         syncCollectionUI();
         buildMonthNav();
 
-        renderCard(gift.monthSlug, false);
+        renderCard(gift.monthSlug, false, { skipSeo: true });
         applyPersonalisation(gift.occasion, gift.recipientName, gift.personalMessage, gift.signOff);
         const cardName = getCardName(currentCard) || gift.breed;
         document.title = `${gift.occasion}: ${gift.recipientName || cardName} | Twelve Passions`;
@@ -2073,7 +2155,7 @@
         }
       } catch (err) {
         showToast('Could not connect to the gift server.');
-        renderCard('february', false);
+        renderCard('february', false, { skipSeo: true, isHomepageDefault: true });
       }
     }
 
@@ -2091,16 +2173,33 @@
     }
 
     async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const giftId = params.get('gift');
+      const sessionId = params.get('session_id');
+      const hasCardParams = params.has('month') || params.has('collection');
+
+      // Inject self-referencing canonical immediately so crawlers see it before async fetches
+      if (giftId) {
+        setRobotsMeta('noindex, nofollow');
+        setCanonicalUrl(`${SITE_ORIGIN}/`);
+      } else if (hasCardParams) {
+        const rawCol = (params.get('collection') || 'dogs').toLowerCase();
+        const resolvedCol = COLLECTION_META[rawCol] ? rawCol : 'dogs';
+        const rawMonth = (params.get('month') || '').toLowerCase();
+        const resolvedMonth = VALID_MONTHS.has(rawMonth) ? rawMonth : COLLECTION_META[resolvedCol].defaultMonth;
+        setRobotsMeta(null);
+        setCanonicalUrl(getCanonicalCardUrl(resolvedCol, resolvedMonth));
+      } else {
+        setRobotsMeta(null);
+        setCanonicalUrl(`${SITE_ORIGIN}/`);
+      }
+
       await Promise.all([
         loadCollectionJson('dogs'),
         loadCollectionJson('fish'),
         loadCollectionJson('cats'),
         loadCollectionJson('horses')
       ]);
-
-      const params = new URLSearchParams(window.location.search);
-      const giftId = params.get('gift');
-      const sessionId = params.get('session_id');
 
       if (giftId) {
         await loadGiftView(giftId, sessionId);
@@ -2114,7 +2213,7 @@
 
       const defaultMonth = getMeta().defaultMonth;
       const requestedMonth = (params.get('month') || defaultMonth).toLowerCase();
-      renderCard(requestedMonth, false);
+      renderCard(requestedMonth, false, { isHomepageDefault: !hasCardParams });
       setFlipped(false);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         flipCard.classList.add('hint-wobble');
